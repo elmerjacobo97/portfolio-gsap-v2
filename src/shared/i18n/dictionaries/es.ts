@@ -181,11 +181,14 @@ const es = {
 
   footer: {
     marquee: [
-      "Cuéntame tu caso",
-      "Landing, web, app o sistema",
-      "Sesión de consultoría",
-      "Respuesta en menos de 24 horas",
-      "Remoto desde Trujillo",
+      "Contacto",
+      "Landing",
+      "Web",
+      "App",
+      "Sistema",
+      "Consultoría",
+      "24h",
+      "Trujillo",
     ],
     localTime: "Hora local",
     social: "Redes",

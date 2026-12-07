@@ -19,7 +19,7 @@ export function Footer({
     <footer className="border-rule overflow-hidden border-t">
       <div className="footer-inner">
         <div className="hidden border-rule border-b py-8 md:block">
-          <Marquee duration={34}>
+          <Marquee duration={22}>
             {dict.marquee.map((phrase) => (
               <span key={phrase} className="text-h1 u-wide flex items-center">
                 <span className="px-8">{phrase}</span>

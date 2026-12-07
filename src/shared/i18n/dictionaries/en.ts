@@ -184,11 +184,14 @@ const en = {
 
   footer: {
     marquee: [
-      "Tell me about your case",
-      "Landing, website, app, or system",
-      "Consulting session",
-      "Reply within 24 hours",
-      "Remote from Trujillo",
+      "Contact",
+      "Landing",
+      "Web",
+      "App",
+      "System",
+      "Consulting",
+      "24h",
+      "Trujillo",
     ],
     localTime: "Local time",
     social: "Social",
