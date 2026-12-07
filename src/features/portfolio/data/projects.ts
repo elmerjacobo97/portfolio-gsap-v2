@@ -336,6 +336,75 @@ export const projects: readonly Project[] = [
     ],
   },
   {
+    slug: "ibc-admin-platform",
+    category: "experience",
+    order: 2,
+    year: 2026,
+    client: { es: "ABEHA · IBC", en: "ABEHA · IBC" },
+    liveUrl: "https://ibctechnologies.net/",
+    stack: [
+      "Laravel",
+      "Inertia",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis",
+      "Tailwind CSS",
+    ],
+    role: { es: "Desarrollador full stack", en: "Full Stack Developer" },
+    title: { es: "IBC Admin Platform", en: "IBC Admin Platform" },
+    tagline: {
+      es: "Control financiero de eventos, del gasto al cierre.",
+      en: "Financial control for events, from expense to close.",
+    },
+    summary: {
+      es: "Plataforma en desarrollo para administrar proveedores, solicitudes de pago, aprobaciones, tesorería, ingresos y el estado de resultados de cada evento.",
+      en: "A platform in development to manage suppliers, payment requests, approvals, treasury, income, and the profit and loss statement of each event.",
+    },
+    metrics: [
+      { value: "12", label: { es: "módulos planificados", en: "planned modules" } },
+      {
+        value: "2026",
+        label: { es: "en desarrollo desde", en: "in development since" },
+      },
+    ],
+    gallery: [],
+    body: [
+      {
+        kind: "heading",
+        text: { es: "Contexto", en: "Context" },
+      },
+      {
+        kind: "para",
+        text: {
+          es: "IBC necesita seguir el ciclo financiero de sus eventos y proyectos en un solo sistema. Se construye como un monolito modular en Laravel con Inertia y React.",
+          en: "IBC needs to follow the financial cycle of its events and projects in one system. It is built as a modular Laravel monolith with Inertia and React.",
+        },
+      },
+      {
+        kind: "heading",
+        text: { es: "Avance", en: "Progress" },
+      },
+      {
+        kind: "list",
+        items: [
+          {
+            es: "Administración de usuarios y empresas.",
+            en: "User and company administration.",
+          },
+          {
+            es: "Proyectos como centros de costo de cada empresa.",
+            en: "Projects as cost centers of each company.",
+          },
+          {
+            es: "Búsqueda global con una fuente por módulo.",
+            en: "Global search with one source per module.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: "tarjetly",
     category: "experience",
     order: 3,
