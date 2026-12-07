@@ -235,8 +235,8 @@ export const projects: readonly Project[] = [
       en: "Rules for organizing code, set once per technology.",
     },
     summary: {
-      es: "Instrucciones open source que fijan cómo se organizan el código, el estado, las rutas y las pruebas en Next.js, React, Nuxt y Flutter, para que el asistente no improvise en cada proyecto.",
-      en: "Open-source instructions that fix how code, state, routing, and tests are organized in Next.js, React, Nuxt, and Flutter, so the assistant does not improvise on every project.",
+      es: "Instrucciones open source que fijan cómo organizar código, estado, rutas y pruebas en Next.js, React, Nuxt y Flutter, sin que la IA improvise.",
+      en: "Open-source instructions that set how to organize code, state, routes, and tests in Next.js, React, Nuxt, and Flutter, so AI does not improvise.",
     },
     metrics: [
       { value: "4", label: { es: "stacks", en: "stacks" } },
@@ -536,8 +536,8 @@ export const projects: readonly Project[] = [
       width: 3794,
       height: 1928,
       alt: {
-        es: "Dashboard oscuro de Gastly con resumen mensual, pagos y gráficos financieros",
-        en: "Gastly dark dashboard with a monthly summary, payments, and finance charts",
+        es: "Reportes de Gastly en modo oscuro con ingresos, gastos y gráficos por categoría",
+        en: "Gastly dark mode reports with income, expenses, and category charts",
       },
     },
     gallery: [],
