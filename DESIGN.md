@@ -3,25 +3,25 @@ version: alpha
 name: Elmer Jacobo Portfolio Design System
 description: Dark-default editorial/technical visual system documented from the source code; this file is descriptive, not a redesign.
 colors:
-  primary: "#D4FF3F"
+  primary: "#E8DCC0"
   accent: "{colors.primary}"
-  accent-fill: "{colors.acid-500}"
-  acid-300: "#E9FF9B"
-  acid-400: "#DEFF6B"
-  acid-500: "{colors.primary}"
-  acid-600: "#B4E01F"
-  acid-700: "#8FB414"
-  acid-800: "#4B5F0B"
-  ink-950: "#050505"
-  ink-900: "#0A0A0A"
-  ink-850: "#101010"
-  ink-800: "#161616"
-  ink-700: "#242424"
-  ink-600: "#3A3A3A"
-  chalk-50: "#F7F7F2"
-  chalk-200: "#C9C9C2"
-  chalk-400: "#8A8A82"
-  chalk-600: "#55554F"
+  accent-fill: "{colors.bone-500}"
+  bone-300: "#F6F0E0"
+  bone-400: "#EFE6D0"
+  bone-500: "{colors.primary}"
+  bone-600: "#CDBF9E"
+  bone-700: "#A39678"
+  bone-800: "#3D372A"
+  ink-950: "#0A0A09"
+  ink-900: "#0F0F0E"
+  ink-850: "#141413"
+  ink-800: "#1A1A18"
+  ink-700: "#282825"
+  ink-600: "#3E3E39"
+  chalk-50: "#F3F0E8"
+  chalk-200: "#C8C5BC"
+  chalk-400: "#8C897F"
+  chalk-600: "#57554E"
   canvas: "{colors.ink-950}"
   surface-inset: "{colors.ink-900}"
   surface: "{colors.ink-850}"
@@ -36,19 +36,19 @@ colors:
   on-accent: "{colors.ink-950}"
   scrim: "{colors.ink-950}"
   alert-500: "#FF4A1C"
-  canvas-light: "#F7F7F2"
-  surface-inset-light: "#E9E9E2"
-  surface-light: "#E1E1D9"
+  canvas-light: "#F3F0E8"
+  surface-inset-light: "#E8E4DA"
+  surface-light: "#DFDBD0"
   surface-raised-light: "#FFFFFF"
-  rule-light: "#D6D6CE"
-  rule-strong-light: "#98988E"
-  outline-light: "#6F6F67"
-  text-light: "#050505"
-  text-secondary-light: "#24241F"
-  text-muted-light: "#55554F"
-  accent-light: "#536B00"
-  accent-fill-light: "#536B00"
-  on-accent-light: "#F7F7F2"
+  rule-light: "#D5D1C5"
+  rule-strong-light: "#999589"
+  outline-light: "#6E6B61"
+  text-light: "#0A0A09"
+  text-secondary-light: "#26251F"
+  text-muted-light: "#57554E"
+  accent-light: "#0A0A09"
+  accent-fill-light: "#0A0A09"
+  on-accent-light: "#F3F0E8"
 typography:
   mega:
     fontFamily: Sora
@@ -200,7 +200,7 @@ components:
     backgroundColor: "{colors.surface}"
     rounded: "{rounded.none}"
   route-curtain:
-    backgroundColor: "{colors.acid-800}"
+    backgroundColor: "{colors.bone-800}"
     rounded: "{rounded.none}"
   outlined-numeral:
     textColor: "{colors.outline}"
@@ -222,7 +222,7 @@ components:
 This is the implemented visual language of the Elmer Jacobo portfolio. It is a
 **dark-default editorial/technical system**: an almost-black canvas, a visible
 12-column hairline grid, oversized heavy grotesque headlines, compact monospace
-metadata, and one acid-lime interaction signal. The result is intentionally spare,
+metadata, and one bone interaction signal. The result is intentionally spare,
 high contrast, and structured like a technical portfolio rather than a card-based
 product dashboard. An explicit light theme is also supported through semantic
 runtime aliases; it preserves the same grid, typography, geometry, and interaction
@@ -239,9 +239,9 @@ formulas are recorded below.
 
 - Treat the canvas and rules as part of the composition: the grid is visible,
   not merely a layout aid.
-- Use the acid color as a single signal for action, activity, focus, and selected
-  states; in light mode, use the darker semantic accent for text and the acid
-  fill for surfaces. Neither is a general-purpose decoration color.
+- Use the bone color as a single signal for action, activity, focus, and selected
+  states; in light mode, use the darker semantic accent for both text and
+  filled surfaces. Neither is a general-purpose decoration color.
 - Prefer oversized type, open space, and hard rules over rounded cards, gradients,
   or ornamental shadows.
 - Keep content legible through tonal layering: canvas, raised panels, media wells,
@@ -256,29 +256,28 @@ formulas are recorded below.
 
 ## Colors
 
-The palette is organized as two structural ramps, an acid interaction ramp, and
+The palette is organized as two structural ramps, a bone interaction ramp, and
 semantic aliases:
 
-- **Acid / primary (`#D4FF3F`):** the interaction signal. It marks primary
+- **Bone / primary (`#E8DCC0`):** the interaction signal. It marks primary
   actions, active states, selected numerals, progress bars, availability, focus
-  rings, hover fills, required markers, and key indices. `acid-300` through
-  `acid-800` are supporting states; `acid-800` is reserved for the route curtain.
-  `accent-fill` aliases `acid-500` so filled states remain stable across themes.
-- **Ink:** the near-black structural ramp. `ink-950` (`#050505`) is the page
-  canvas; `ink-900` (`#0A0A0A`) is the inset surface and artifact bed; `ink-850`
-  (`#101010`) is used for media wells and surfaces; `ink-800` (`#161616`) is
-  used for raised cards; `ink-700` (`#242424`) is the visible rule/grid color;
-  and `ink-600` (`#3A3A3A`) is used for strong outlines and disabled data.
+  rings, hover fills, required markers, and key indices. `bone-300` through
+  `bone-800` are supporting states; `bone-800` is reserved for the route curtain.
+  `accent-fill` aliases `bone-500` in dark mode.
+- **Ink:** the near-black structural ramp. `ink-950` (`#0A0A09`) is the page
+  canvas; `ink-900` (`#0F0F0E`) is the inset surface and artifact bed; `ink-850`
+  (`#141413`) is used for media wells and surfaces; `ink-800` (`#1A1A18`) is
+  used for raised cards; `ink-700` (`#282825`) is the visible rule/grid color;
+  and `ink-600` (`#3E3E39`) is used for strong outlines and disabled data.
 - **Chalk:** warm off-white text rather than pure white. `chalk-50`
-  (`#F7F7F2`) is primary text, `chalk-200` (`#C9C9C2`) is supporting copy,
-  `chalk-400` (`#8A8A82`) is metadata, and `chalk-600` (`#55554F`) is the
+  (`#F3F0E8`) is primary text, `chalk-200` (`#C8C5BC`) is supporting copy,
+  `chalk-400` (`#8C897F`) is metadata, and `chalk-600` (`#57554E`) is the
   quietest placeholder text.
 - **Alert (`#FF4A1C`):** form validation/error feedback only. It must not become
   a second accent or be used for ordinary emphasis.
 - **Light semantic set:** `html.light` maps canvas, surfaces, rules, outlines,
-  text, and text-secondary to warm off-white values. Text accent becomes
-  `#536B00` for contrast, while `accent-fill` remains `#D4FF3F`; `on-accent`
-  remains near-black.
+  text, and text-secondary to warm off-white values. `accent` and
+  `accent-fill` become `#0A0A09`, and `on-accent` becomes `#F3F0E8`.
 
 The semantic aliases are the values components should consume: `canvas`,
 `surface-inset`, `surface`, `surface-raised`, `rule`, `rule-strong`, `outline`,
@@ -347,7 +346,7 @@ The implementation is mobile-first and uses the existing Tailwind breakpoints:
 `sm` (640px), `md` (768px), and `lg` (1024px). The behavior is structural, not
 a separate visual theme:
 
-- Below `md`, navigation links are replaced by a native full-viewport acid
+- Below `md`, navigation links are replaced by a native full-viewport bone
   `<dialog>` mobile menu; content generally uses all 12 columns and stacks
   vertically.
 - From `md`, the desktop navigation appears, the grid overlay exposes all columns,
@@ -378,16 +377,16 @@ momentum with `smoothTouch: 0`.
 This is a mostly flat system. Hierarchy comes from tonal layers and the hairline
 grid rather than conventional card shadows:
 
-1. **Canvas:** `ink-950` / `#050505`.
-2. **Inset structural panels:** `ink-900` / `#0A0A0A`.
-3. **Media wells and surfaces:** `ink-850` / `#101010`.
-4. **Raised cards and dense data plates:** `ink-800` / `#161616`.
+1. **Canvas:** `ink-950` / `#0A0A09`.
+2. **Inset structural panels:** `ink-900` / `#0F0F0E`.
+3. **Media wells and surfaces:** `ink-850` / `#141413`.
+4. **Raised cards and dense data plates:** `ink-800` / `#1A1A18`.
 5. **Rules and outlines:** `ink-700` and `ink-600`.
 
 Navigation, mobile-menu, and the calendar dialog use translucent canvas/scrim
 layers plus `backdrop-blur-md` to separate fixed chrome from content. The project
 preview's phone illustration is the exception to the flat rule: it uses a hard,
-unblurred `12px 12px` acid offset shadow as a graphic accent, not as ambient
+unblurred `12px 12px` bone offset shadow as a graphic accent, not as ambient
 elevation. There are no soft card shadows, glow systems, or background gradients
 in the application chrome.
 
@@ -404,7 +403,7 @@ The default shape language is **square and architectural**:
   to the surrounding UI system.
 - Interface icons use Lucide React at compact sizes, generally 14px to 16px, with
   `strokeWidth={1.5}`, square line caps, and miter joins. The EJ brand mark is a
-  separate 5px-stroke SVG. Focus outlines remain square with a 2px acid stroke
+  separate 5px-stroke SVG. Focus outlines remain square with a 2px bone stroke
   and 3px offset; do not round focus rings.
 
 ## Components
@@ -416,20 +415,20 @@ content.
 ### Global chrome
 
 - `src/shared/components/layout/brand-mark.tsx` renders the EJ SVG mark with a 5px square
-  stroke. The E is chalk and the J is acid; hover/focus swaps those two colors.
+  stroke. The E is chalk and the J is bone; hover/focus swaps those two colors.
 - `src/shared/components/layout/nav.tsx` provides the fixed translucent top bar, centered
   desktop links, locale switcher, theme toggle, and mobile-menu trigger. Controls
   use Geist Mono labels and generous hit-area padding. A link flagged `highlight`
   (Blog, always last) keeps the bracketed label but in `text-text` with a small
-  acid dot before it (ping x3 on load, static after, motion-safe only). The mobile menu does not mark it.
+  bone dot before it (ping x3 on load, static after, motion-safe only). The mobile menu does not mark it.
 - `src/shared/components/layout/theme-provider.tsx` and `theme-toggle.tsx` provide explicit
   dark/light switching through `next-themes`; system preference is not followed.
-- `src/shared/components/layout/mobile-menu.tsx` is a native full-viewport acid dialog below
+- `src/shared/components/layout/mobile-menu.tsx` is a native full-viewport bone dialog below
   `md`. Its numbered links use Sora and dark ink labels.
 - `src/shared/components/layout/grid-overlay.tsx` renders the fixed visible grid bed.
 - `src/shared/components/layout/footer.tsx` combines a bordered marquee band with a three-part
   grid for local time, social links, and copyright.
-- `src/shared/components/layout/skip-link.tsx` is an acid utility control that appears on
+- `src/shared/components/layout/skip-link.tsx` is an bone utility control that appears on
   keyboard focus. `ScrollProgress` is a 2px fixed rule at the top of the viewport.
   `ThemedToaster` keeps notifications aligned with the resolved theme.
 
@@ -438,15 +437,15 @@ content.
 - `src/shared/components/ui/rule.tsx` is the `rule-h` 1px horizontal motif used by section
   headers and hero baselines.
 - `src/shared/components/ui/arrow-link.tsx` is the shared text-link affordance. It uses a
-  16px Lucide `ArrowUpRight`, acid hover color, and a small diagonal translate.
+  16px Lucide `ArrowUpRight`, bone hover color, and a small diagonal translate.
   Internal routes use `TransitionLink`; external routes open in a new tab.
 - `src/shared/components/ui/pill.tsx` is the availability badge: a square outlined label,
-  Geist Mono micro type, and two-layer acid circular status dots, with the outer
+  Geist Mono micro type, and two-layer bone circular status dots, with the outer
   dot pulsing during the hero reveal.
 - `src/shared/components/ui/numeral.tsx` is the oversized transparent outlined number used
   behind process steps and similar indices.
 - `src/shared/components/ui/section-header.tsx` establishes the repeated section
-  pattern: acid monospace index, Sora title, optional chalk lead, and
+  pattern: bone monospace index, Sora title, optional chalk lead, and
   a drawn hairline.
 
 ### Content and work
@@ -463,14 +462,14 @@ content.
 ### Contact and forms
 
 - `src/features/contact/components/field.tsx` is a transparent field with a 1px rule and an
-  acid underline that draws from left to right on focus. Error state swaps the
+  bone underline that draws from left to right on focus. Error state swaps the
   rule/underline to alert red, adds a monospace error label, and uses a restrained
   horizontal shake when motion is allowed.
 - `src/features/contact/components/channel-row.tsx` is a full-width bordered row. Hover/focus
-  sweeps an acid fill across the row, inverts its text to ink, and moves the arrow
+  sweeps an bone fill across the row, inverts its text to ink, and moves the arrow
   diagonally.
-- `ContactForm` uses a 32px vertical rhythm, two columns from `sm`, outline-acid
-  submit styling, an acid 2px progress bar while sending, server-side validation,
+- `ContactForm` uses a 32px vertical rhythm, two columns from `sm`, outline-bone
+  submit styling, an bone 2px progress bar while sending, server-side validation,
   and themed toast feedback.
 - `CalButton` opens the booking embed as a portalled full-viewport native dialog;
   `WhatsAppLink` and `CalButton` both reuse `ChannelRow`. Icon affordances are
@@ -479,7 +478,7 @@ content.
 ### Interaction and motion
 
 The motion system reinforces the same visual grammar: clip-path reveals, rules that
-draw from the left, acid fills that sweep across rows, arrows that travel
+draw from the left, bone fills that sweep across rows, arrows that travel
 diagonally, and restrained vertical/opacity entrances. Shared motion vocabulary
 lives in `src/shared/lib/motion.ts`: `expo.out`/`power4.out` settles, `power3.out` sweeps,
 `power3.in` retreats, and `expo.inOut` cuts. `DUR.fast`, `DUR.base`, and `DUR.slow`
@@ -501,14 +500,14 @@ position readout, not a timed animation.
   `surface-raised`, `rule`, `outline`, `text`, `text-secondary`, `text-dim`,
   `accent`, and `accent-fill`) in component styles instead of inventing new
   colors.
-- **Do** keep the acid color focused on the important action, active state,
+- **Do** keep the bone color focused on the important action, active state,
   progress, focus, or index on a screen. Use the darker light-theme `accent` for
   text when contrast requires it; use `accent-fill` for filled states.
 - **Do** use `grid-page`/`page-pad`, 1px rules, constrained text measures, and the
   existing `SectionHeader` pattern to preserve the editorial rhythm.
 - **Do** use `u-wide` for display headlines and `u-label`/`u-meta` for technical
   labels; keep labels uppercase with their established tracking.
-- **Do** preserve the 2px acid `:focus-visible` outline and keyboard-visible hover
+- **Do** preserve the 2px bone `:focus-visible` outline and keyboard-visible hover
   equivalents. Maintain readable contrast between chalk text and ink surfaces.
 - **Do** keep all animation inside the existing reduced-motion branches, keep
   interactive feedback available as an instantaneous state change, and use

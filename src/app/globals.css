@@ -7,24 +7,24 @@
  */
 @theme static {
   /* ── COLOR ──────────────────────────────────────────────────────────── */
-  --color-ink-950: #050505; /* page canvas */
-  --color-ink-900: #0a0a0a;
-  --color-ink-850: #101010; /* raised surfaces, media wells */
-  --color-ink-800: #161616; /* cards */
-  --color-ink-700: #242424; /* hairline rules — the visible grid */
-  --color-ink-600: #3a3a3a; /* outlined numerals, disabled */
+  --color-ink-950: #0a0a09; /* page canvas */
+  --color-ink-900: #0f0f0e;
+  --color-ink-850: #141413; /* raised surfaces, media wells */
+  --color-ink-800: #1a1a18; /* cards */
+  --color-ink-700: #282825; /* hairline rules — the visible grid */
+  --color-ink-600: #3e3e39; /* outlined numerals, disabled */
 
-  --color-chalk-50: #f7f7f2; /* primary text — warm off-white, never #fff */
-  --color-chalk-200: #c9c9c2;
-  --color-chalk-400: #8a8a82; /* mono meta labels */
-  --color-chalk-600: #55554f;
+  --color-chalk-50: #f3f0e8; /* primary text — warm off-white, never #fff */
+  --color-chalk-200: #c8c5bc;
+  --color-chalk-400: #8c897f; /* mono meta labels */
+  --color-chalk-600: #57554e;
 
-  --color-acid-300: #e9ff9b;
-  --color-acid-400: #deff6b;
-  --color-acid-500: #d4ff3f; /* THE accent */
-  --color-acid-600: #b4e01f;
-  --color-acid-700: #8fb414;
-  --color-acid-800: #4b5f0b; /* route curtain — green without a lime flash */
+  --color-bone-300: #f6f0e0;
+  --color-bone-400: #efe6d0;
+  --color-bone-500: #e8dcc0; /* THE accent */
+  --color-bone-600: #cdbf9e;
+  --color-bone-700: #a39678;
+  --color-bone-800: #3d372a; /* route curtain — dark bone without a bright flash */
 
   --color-alert-500: #ff4a1c; /* form errors only — never the accent */
 
@@ -40,8 +40,8 @@
   --color-text-secondary: var(--color-chalk-200);
   --color-text-muted: var(--color-chalk-400);
   --color-text-dim: var(--color-chalk-400);
-  --color-accent: var(--color-acid-500);
-  --color-accent-fill: var(--color-acid-500);
+  --color-accent: var(--color-bone-500);
+  --color-accent-fill: var(--color-bone-500);
   --color-on-accent: var(--color-ink-950);
   --color-scrim: var(--color-ink-950);
 
@@ -350,21 +350,21 @@ html.light .post-body pre.shiki span {
   }
 
   html.light {
-    --color-canvas: #f7f7f2;
-    --color-surface-inset: #e9e9e2;
-    --color-surface: #e1e1d9;
+    --color-canvas: #f3f0e8;
+    --color-surface-inset: #e8e4da;
+    --color-surface: #dfdbd0;
     --color-surface-raised: #ffffff;
-    --color-rule: #d6d6ce;
-    --color-rule-strong: #98988e;
-    --color-outline: #6f6f67;
-    --color-text: #050505;
-    --color-text-secondary: #24241f;
-    --color-text-muted: #55554f;
-    --color-text-dim: #55554f;
-    --color-accent: #536b00;
-    --color-accent-fill: #536b00;
-    --color-on-accent: #f7f7f2;
-    --color-scrim: #050505;
+    --color-rule: #d5d1c5;
+    --color-rule-strong: #999589;
+    --color-outline: #6e6b61;
+    --color-text: #0a0a09;
+    --color-text-secondary: #26251f;
+    --color-text-muted: #57554e;
+    --color-text-dim: #57554e;
+    --color-accent: #0a0a09;
+    --color-accent-fill: #0a0a09;
+    --color-on-accent: #f3f0e8;
+    --color-scrim: #0a0a09;
     color-scheme: light;
   }
 

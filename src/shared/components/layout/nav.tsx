@@ -97,9 +97,9 @@ export function Nav({
 				data-nav
 				className="bg-canvas/80 border-rule fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md"
 			>
-				<div className="grid-page items-center py-4">
-					{/* `py-2` on every nav control: the 11–13px mono type gives a ~19px
-              hit box, under the 24px minimum touch target (axe: target-size). */}
+				<div className="grid-page items-center py-3">
+					{/* `py-3` on each nav link: 12px mono gives a ~37px hit box, above
+              the 24px minimum touch target (axe: target-size). */}
 					<TransitionLink
 						href={`/${locale}`}
 						className="group col-span-6 inline-flex w-fit items-center py-1 xl:col-span-2"
@@ -109,7 +109,7 @@ export function Nav({
 
 					<nav
 						aria-label="Primary"
-						className="relative z-10 col-span-6 hidden justify-center gap-4 xl:col-span-7 xl:flex"
+						className="relative z-10 col-span-6 hidden justify-center gap-3 xl:col-span-7 xl:flex"
 					>
 						{links.map((link) => (
 							<TransitionLink
@@ -117,7 +117,7 @@ export function Nav({
 								href={link.href}
 								aria-current={isActive(link.href) ? "location" : undefined}
 								className={cn(
-									"u-label hover:text-accent focus-visible:text-accent inline-flex items-center px-2 py-2 whitespace-nowrap transition-colors duration-200",
+									"u-label hover:text-accent focus-visible:text-accent inline-flex items-center px-3 py-3 tracking-[0.16em] text-[0.75rem] whitespace-nowrap transition-colors duration-200",
 									isActive(link.href)
 										? "text-accent"
 										: link.highlight

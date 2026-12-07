@@ -34,15 +34,15 @@ export default async function OpengraphImage({
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#050505',
-          color: '#F7F7F2',
+          background: '#0A0A09',
+          color: '#F3F0E8',
           padding: 72,
           fontFamily: 'sans-serif',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <OgLogo />
-          <span style={{ fontSize: 24, letterSpacing: 4, color: '#D4FF3F' }}>
+          <span style={{ fontSize: 24, letterSpacing: 4, color: '#E8DCC0' }}>
             {dict.hero.available.toUpperCase()}
           </span>
         </div>
@@ -54,17 +54,17 @@ export default async function OpengraphImage({
           <div style={{ fontSize: 118, fontWeight: 800, lineHeight: 0.9, letterSpacing: -4 }}>
             {dict.hero.lineTwo.toUpperCase()}
           </div>
-          <div style={{ fontSize: 40, fontWeight: 800, letterSpacing: 2, marginTop: 16, color: '#C9C9C2' }}>
+          <div style={{ fontSize: 40, fontWeight: 800, letterSpacing: 2, marginTop: 16, color: '#C8C5BC' }}>
             {dict.hero.role.toUpperCase()}
           </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <div style={{ display: 'flex', height: 2, background: '#D4FF3F' }} />
-          <div style={{ display: 'flex', fontSize: 28, color: '#C9C9C2' }}>
+          <div style={{ display: 'flex', height: 2, background: '#E8DCC0' }} />
+          <div style={{ display: 'flex', fontSize: 28, color: '#C8C5BC' }}>
             {dict.hero.statement}
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 20, letterSpacing: 3, color: '#8A8A82' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 20, letterSpacing: 3, color: '#8C897F' }}>
             <span>{socials}</span>
             <span>{site.city.toUpperCase()}, {site.country}</span>
           </div>
