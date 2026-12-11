@@ -26,8 +26,8 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["CLI", "Slash commands", "Skills", "MCP"],
 		file: "/resources/claude-code-cheatsheet.pdf",
-		sizeKb: 238,
-		pages: 3,
+		sizeKb: 283,
+		pages: 2,
 	},
 	{
 		slug: "opencode-cheatsheet",
@@ -42,8 +42,8 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["CLI", "Slash commands", "Agents", "Config"],
 		file: "/resources/opencode-cheatsheet.pdf",
-		sizeKb: 227,
-		pages: 3,
+		sizeKb: 275,
+		pages: 2,
 	},
 	{
 		slug: "laravel-13-cheatsheet",
@@ -58,7 +58,39 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["PHP", "Artisan", "Eloquent", "Testing"],
 		file: "/resources/laravel-13-cheatsheet.pdf",
-		sizeKb: 148,
-		pages: 3,
+		sizeKb: 278,
+		pages: 2,
+	},
+	{
+		slug: "react-19-cheatsheet",
+		category: "React",
+		title: {
+			es: "React 19.3: guía rápida",
+			en: "React 19.3: cheatsheet",
+		},
+		description: {
+			es: "Referencia rápida con hooks, Actions y formularios, Suspense, rendimiento, View Transitions y demás novedades de React 19.3.",
+			en: "Quick reference with hooks, Actions and forms, Suspense, performance, View Transitions, and the rest of what is new in React 19.3.",
+		},
+		tags: ["Hooks", "Actions", "Suspense", "View Transitions"],
+		file: "/resources/react-19-cheatsheet.pdf",
+		sizeKb: 295,
+		pages: 2,
+	},
+	{
+		slug: "nextjs-16-cheatsheet",
+		category: "Next.js",
+		title: {
+			es: "Next.js 16.5: guía rápida",
+			en: "Next.js 16.5: cheatsheet",
+		},
+		description: {
+			es: "Referencia rápida del App Router con Cache Components, Server Actions, Proxy, configuración y lo nuevo de Next.js 16.5.",
+			en: "Quick App Router reference with Cache Components, Server Actions, Proxy, configuration, and what is new in Next.js 16.5.",
+		},
+		tags: ["App Router", "Cache Components", "Server Actions", "Turbopack"],
+		file: "/resources/nextjs-16-cheatsheet.pdf",
+		sizeKb: 303,
+		pages: 2,
 	},
 ];

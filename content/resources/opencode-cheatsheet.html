@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>OpenCode: guía de comandos · elmerjacobo.dev</title><link rel="stylesheet" href="cheatsheet.css"></head>
+<body class="roomy">
+<div class="page"><header class="hero"><div class="top"><span>[ Referencia rápida · V2 · Español ]</span><span>elmerjacobo.dev</span></div><h1>OpenCode</h1><p>Comandos, atajos, agentes y configuración esenciales.</p></header>
+<div class="cols"><div class="col">
+<section><h2><i>01</i>Slash commands</h2>
+<div class="row"><span class="key">/new</span><span>Empieza una sesión nueva</span></div>
+<div class="row"><span class="key">/sessions</span><span>Vuelve a una sesión existente</span></div>
+<div class="row"><span class="key">/models</span><span>Elige el modelo</span></div>
+<div class="row"><span class="key">/agents</span><span>Elige el agente (build, plan o uno tuyo)</span></div>
+<div class="row"><span class="key">/undo</span><span>Revierte tu último mensaje y el trabajo que vino después</span></div>
+<div class="row"><span class="key">/redo</span><span>Restaura el trabajo revertido con /undo</span></div>
+<div class="row"><span class="key">/editor</span><span>Edita el prompt actual en tu <code>$VISUAL</code> o <code>$EDITOR</code></span></div>
+<div class="row"><span class="key">/btw &lt;pregunta&gt;</span><span>Pregunta lateral que no se añade a la conversación</span></div>
+<div class="row"><span class="key">/highlights</span><span>Vuelve a mostrar las novedades de la versión</span></div>
+<div class="row wide"><span class="key">/&lt;tu-comando&gt; args</span><span>Ejecuta un comando propio de <code>.opencode/commands/</code> (sección 05)</span></div>
+<p class="fine">Escribe <code>/</code> para listar y filtrar; Enter ejecuta el seleccionado. <code>Ctrl+P</code> abre la paleta con todas las acciones de la vista.</p>
+</section>
+<section><h2><i>02</i>Atajos del prompt</h2>
+<p class="fine">Leader = <code>Ctrl+X</code></p>
+<div class="row wide"><span class="keyset"><span class="key">@archivo</span><span class="key">@src/a.ts#20-45</span></span><span>Busca y adjunta un archivo, o solo un rango de líneas</span></div>
+<div class="row"><span class="key">! comando</span><span>Modo shell (al inicio del prompt); la salida queda en la sesión. Esc sale</span></div>
+<div class="row"><span class="key">Ctrl+P</span><span>Paleta de comandos</span></div>
+<div class="row"><span class="key">Shift+Tab</span><span>Cicla entre agentes; <code>Ctrl+X A</code> para elegir uno</span></div>
+<div class="row"><span class="keyset"><span class="key">Ctrl+X M</span><span class="key">F2</span></span><span>Elige modelo; F2 cicla los modelos usados recientemente</span></div>
+<div class="row"><span class="keyset"><span class="key">Ctrl+X N</span><span class="key">Ctrl+X L</span></span><span>Nueva sesión · volver a una sesión existente</span></div>
+<div class="row"><span class="keyset"><span class="key">Ctrl+X U</span><span class="key">Ctrl+X R</span></span><span>Deshacer · rehacer</span></div>
+<div class="row"><span class="key">Ctrl+X C</span><span>Compacta la sesión</span></div>
+<div class="row"><span class="key">Ctrl+X E</span><span>Abre el prompt en tu editor externo</span></div>
+<div class="row"><span class="key">Esc</span><span>Interrumpe la sesión en curso</span></div>
+<div class="row"><span class="keyset"><span class="key">Shift+Enter</span><span class="key">Ctrl+J</span></span><span>Nueva línea en el prompt</span></div>
+<div class="row wide"><span class="keyset"><span class="key">Ctrl+C</span><span class="key">Ctrl+D</span><span class="key">Ctrl+X Q</span></span><span>Salir de OpenCode</span></div>
+</section>
+</div>
+<div class="col">
+<section><h2><i>03</i>Comandos de la CLI</h2>
+<div class="row"><span class="key">opencode</span><span>Abre el TUI en el proyecto actual</span></div>
+<div class="row wide"><span class="key">opencode ~/code/mi-app</span><span>Abre el TUI en otro directorio</span></div>
+<div class="row wide"><span class="key">opencode run "mensaje"</span><span>Envía un mensaje y imprime la respuesta, sin TUI · scripts y CI</span></div>
+<div class="row wide"><span class="keyset"><span class="key">run --continue</span><span class="key">--session &lt;id&gt;</span></span><span>Continúa la última sesión o una sesión concreta</span></div>
+<div class="row wide"><span class="key">run --model &lt;prov/modelo&gt;</span><span>Elige el modelo para esa ejecución</span></div>
+<div class="row wide"><span class="key">run --agent &lt;nombre&gt;</span><span>Ejecuta con un agente específico</span></div>
+<div class="row wide"><span class="key">run --format json</span><span>Emite JSON delimitado por líneas</span></div>
+<div class="row"><span class="key">run --auto</span><span>Aprueba automáticamente los permisos no denegados</span></div>
+<div class="row"><span class="key">opencode mini</span><span>Interfaz interactiva mínima</span></div>
+<div class="row wide"><span class="key">opencode auth login &lt;prov&gt;</span><span>Inicia sesión en un proveedor de modelos</span></div>
+<div class="row"><span class="key">opencode models</span><span>Lista todos los modelos disponibles</span></div>
+<div class="row wide"><span class="key">opencode mcp add &lt;n&gt; --url &lt;url&gt;</span><span>Añade un servidor MCP remoto</span></div>
+<div class="row wide"><span class="key">opencode mcp add &lt;n&gt; -- &lt;cmd&gt;</span><span>Añade un servidor MCP local; tras <code>--</code> va el comando</span></div>
+<div class="row wide"><span class="key">opencode session list</span><span>Lista sesiones; también delete, export, import</span></div>
+<div class="row"><span class="key">opencode stats</span><span>Estadísticas de uso: <code>--days</code>, <code>--models</code>, <code>--cost</code></span></div>
+<div class="row"><span class="key">opencode serve</span><span>Arranca el servidor de API y web</span></div>
+<div class="row"><span class="key">opencode upgrade</span><span>Actualiza OpenCode; alias <code>update</code></span></div>
+<div class="row wide"><span class="key">opencode debug paths</span><span>Muestra rutas locales: config, db, log…</span></div>
+</section>
+<div class="tip"><small>Tip</small><b>Corrige sin frenar</b><p>Mientras OpenCode trabaja, Enter envía tu mensaje para reorientar la sesión activa. Si es para después, <code>Ctrl+X Enter</code> lo deja en cola.</p></div>
+</div></div><footer><span>OpenCode · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 1 / 2</span></footer></div>
+<div class="page"><div class="strip"><span>[ OpenCode ]</span><span>elmerjacobo.dev</span></div>
+<div class="cols"><div class="col">
+<section><h2><i>04</i>Agentes y permisos</h2>
+<div class="row"><span class="key">build</span><span>Primario. Agente por defecto para programar, con acceso amplio a herramientas</span></div>
+<div class="row"><span class="key">plan</span><span>Primario. Explora y planifica sin editar archivos del proyecto</span></div>
+<div class="row"><span class="key">general</span><span>Subagente. Investigación y trabajo de varios pasos; no lanza más subagentes</span></div>
+<div class="row"><span class="key">explore</span><span>Subagente. Busca y lee código o la web, sin editar archivos</span></div>
+<h3>Reglas de permisos · "permissions" en opencode.json</h3><div class="row"><span class="keyset"><span class="key">allow</span><span class="key">ask</span><span class="key">deny</span></span><span>Continúa sin preguntar · espera tu decisión · bloquea</span></div>
+<div class="row wide"><span class="key">{ action, resource, effect }</span><span>Cada regla; si ninguna coincide, OpenCode usa <code>ask</code></span></div>
+<div class="row wide"><span class="key">read · edit · shell · subagent</span><span>Acciones; también webfetch, websearch, external_directory…</span></div>
+<div class="row wide"><span class="key">agents.&lt;id&gt;.permissions</span><span>Reglas por agente; se evalúan en orden y gana la última</span></div>
+</section>
+<section><h2><i>05</i>Configuración y extensiones</h2>
+<div class="row"><span class="key">opencode.json(c)</span><span>Config del proyecto, en la raíz o en <code>.opencode/</code></span></div>
+<div class="row wide"><span class="key">~/.config/opencode/opencode.json</span><span>Config global: modelo, permisos, agentes, MCP…</span></div>
+<div class="row wide"><span class="key">~/.config/opencode/cli.json</span><span>Ajustes del TUI (tema, atajos, leader); solo global</span></div>
+<div class="row"><span class="key">AGENTS.md</span><span>Reglas del proyecto; <code>"instructions"</code> añade más archivos o URLs</span></div>
+<div class="row wide"><span class="key">.opencode/agents/&lt;n&gt;.md</span><span>Agente propio: frontmatter (mode, model…) y el cuerpo como prompt</span></div>
+<div class="row wide"><span class="key">.opencode/commands/&lt;n&gt;.md</span><span>Comando <code>/&lt;n&gt;</code>; <code>$ARGUMENTS</code> recibe lo que escribes después</span></div>
+<div class="row"><span class="key">.opencode/skills/</span><span>Skills descubiertas automáticamente</span></div>
+<div class="row wide"><span class="key">"mcp": { "servers": … }</span><span>Servidores MCP declarados en la configuración</span></div>
+<div class="row wide"><span class="key">opencode plugin add &lt;pkg&gt;</span><span>Instala un plugin y lo añade a la config global</span></div>
+<div class="row wide"><span class="key">~/.config/opencode/themes/</span><span>Temas JSON propios; elígelos con Ctrl+P → Open settings → Theme</span></div>
+</section>
+</div>
+<div class="col">
+<section><h2><i>06</i>Flujo recomendado</h2>
+<div class="step"><i>1</i><div><b>Planificar</b>Cambia al agente plan: explora y propone el enfoque sin editar el proyecto. Ajusta el plan conversando.<div class="keys"><span class="key">Shift+Tab</span><span class="key">@archivo</span></div></div></div>
+<div class="step"><i>2</i><div><b>Implementar</b>Vuelve a build y pide que ejecute el plan. Reorienta con Enter o interrumpe con Esc.<div class="keys"><span class="key">Shift+Tab</span><span class="key">Enter</span><span class="key">Esc</span></div></div></div>
+<div class="step"><i>3</i><div><b>Verificar</b>Pide que corra tests o el build y te muestre la salida. Si algo se torció, deshaz.<div class="keys"><span class="key">! npm test</span><span class="key">/undo</span></div></div></div>
+</section>
+<section><h2><i>07</i>Tips y errores comunes</h2>
+<div class="row wide"><span class="key text">Contexto que se desborda</span><span>Compacta con <code>Ctrl+X C</code> o abre otra sesión con <code>/new</code> al cambiar de tarea</span></div>
+<div class="row wide"><span class="key text">Investigar ensucia la sesión</span><span>Delega: “usa el subagente explore para encontrar…”</span></div>
+<div class="row wide"><span class="key text">Secretos expuestos</span><span>Añade una regla <code>deny</code> para <code>read</code> sobre <code>*.env</code></span></div>
+<div class="row wide"><span class="key text">--auto sin red de seguridad</span><span>En CI, combínalo con reglas <code>deny</code> explícitas</span></div>
+<div class="row wide"><span class="key text">“¿Dónde está mi config?”</span><span><code>opencode debug paths</code> muestra cada ruta local</span></div>
+</section>
+<div class="tip"><small>V1 → V2</small><b>Cambiaron los nombres</b><p>En la configuración V2 se usa <code>permissions</code>, <code>shell</code> y <code>subagent</code>, no <code>permission</code>, <code>bash</code> ni <code>task</code>. Revisa tu <code>opencode.json</code> si vienes de V1.</p></div>
+<div class="tip"><small>Tip</small><b>Pregunta sin ensuciar el contexto</b><p><code>/btw ¿qué hacía esta función?</code> responde al margen y no se añade a la conversación; con <code>C</code> copias la respuesta.</p></div>
+</div></div><footer><span>OpenCode · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 2 / 2</span></footer></div>
+</body></html>

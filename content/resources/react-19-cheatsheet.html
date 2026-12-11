@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>React 19.3: guía rápida · elmerjacobo.dev</title><link rel="stylesheet" href="cheatsheet.css"></head>
+<body class="roomy">
+<div class="page"><header class="hero"><div class="top"><span>[ Referencia rápida · 19.3 · Español ]</span><span>elmerjacobo.dev</span></div><h1>React</h1><p>Hooks, Actions, Suspense, rendimiento y lo nuevo de React 19.3.</p></header>
+<div class="cols"><div class="col">
+<section><h2><i>01</i>Empezar</h2>
+<div class="row wide"><span class="key">npx create-next-app@latest</span><span>App full-stack con Next.js (App Router)</span></div>
+<div class="row wide"><span class="key">npm create vite@latest my-app -- --template react-ts</span><span>App solo cliente con Vite y TypeScript</span></div>
+<div class="row wide"><span class="key">npm install react@latest react-dom@latest</span><span>Actualiza un proyecto existente</span></div>
+<div class="row wide"><span class="key">createRoot(el).render(&lt;App /&gt;)</span><span>Monta la app; importa de <code>react-dom/client</code></span></div>
+<div class="row wide"><span class="key">hydrateRoot(el, &lt;App /&gt;)</span><span>Activa HTML ya renderizado en el servidor</span></div>
+</section>
+<section><h2><i>02</i>Estado, contexto y refs</h2>
+<div class="row wide"><span class="key">const [n, setN] = useState(0)</span><span>Estado local. <code>setN(prev =&gt; prev + 1)</code> si depende del anterior</span></div>
+<div class="row wide"><span class="key">useState(() =&gt; crearInicial())</span><span>Calcula el valor inicial solo en el primer render</span></div>
+<div class="row wide"><span class="key">useReducer(reducer, inicial)</span><span>Estado con varias transiciones; devuelve <code>[state, dispatch]</code></span></div>
+<div class="row wide"><span class="key">const Tema = createContext('claro')</span><span>Crea un contexto; provee con <code>&lt;Tema value="oscuro"&gt;</code></span></div>
+<div class="row"><span class="key">use(Tema)</span><span>Lee el contexto; a diferencia de <code>useContext</code>, puede ir en un <code>if</code></span></div>
+<div class="row"><span class="key">useRef(null)</span><span>Valor mutable en <code>.current</code> que no provoca render</span></div>
+<div class="row"><span class="key">useId()</span><span>ID estable para <code>label</code> y atributos ARIA</span></div>
+<div class="row wide"><span class="key">useImperativeHandle(ref, () =&gt; api)</span><span>Expone solo algunos métodos a través de una ref</span></div>
+</section>
+<section><h2><i>03</i>Efectos</h2>
+<pre>useEffect(() =&gt; {
+  const conn = conectar(roomId);
+  <i>return () =&gt; conn.close();</i>   // limpieza
+}, <i>[roomId]</i>);</pre>
+<div class="row wide"><span class="key">useEffectEvent(fn)</span><span>Lógica del efecto que lee lo último sin re-ejecutarlo; no va en dependencias y solo se llama desde efectos</span></div>
+<div class="row"><span class="key">useLayoutEffect</span><span>Corre antes de pintar; para medir el DOM</span></div>
+<div class="row wide"><span class="key">useSyncExternalStore(subscribe, getSnapshot)</span><span>Suscribe un store externo o una API del navegador</span></div>
+<p class="fine">Si puedes calcularlo al renderizar o hacerlo en un evento, no necesitas un efecto.</p>
+</section>
+</div>
+<div class="col">
+<section><h2><i>04</i>Actions y formularios</h2>
+<pre>const [error, formAction, <i>isPending</i>] =
+  <i>useActionState</i>(async (prev, formData) =&gt; {
+    return await guardar(formData.get('nombre'));
+  }, null);
+
+&lt;form <i>action={formAction}</i>&gt;
+  &lt;input name="nombre" /&gt;
+  &lt;button disabled={isPending}&gt;Guardar&lt;/button&gt;
+&lt;/form&gt;</pre>
+<div class="row wide"><span class="key">&lt;form action={fn}&gt;</span><span>Recibe <code>FormData</code>; al terminar sin errores resetea los campos no controlados</span></div>
+<div class="row wide"><span class="key">const { pending } = useFormStatus()</span><span>Estado del <code>&lt;form&gt;</code> padre; úsalo en un componente hijo. De <code>react-dom</code></span></div>
+<div class="row wide"><span class="key">useOptimistic(valor, reducer?)</span><span>Muestra el resultado esperado mientras la Action sigue pendiente</span></div>
+<div class="row wide"><span class="key">const [isPending, startTransition] = useTransition()</span><span>Marca updates como no urgentes. Tras un <code>await</code>, envuelve el siguiente <code>setState</code> en otro <code>startTransition</code></span></div>
+</section>
+<section><h2><i>05</i>Suspense y datos</h2>
+<div class="row wide"><span class="key">&lt;Suspense fallback={&lt;Spinner /&gt;}&gt;</span><span>Muestra el fallback mientras algo de dentro carga</span></div>
+<div class="row wide"><span class="key">const datos = use(promesa)</span><span>Lee una promesa y suspende. Debe estar cacheada: no la crees en el render ni uses <code>try/catch</code></span></div>
+<div class="row wide"><span class="key">lazy(() =&gt; import('./Chart'))</span><span>Divide el código; decláralo fuera de los componentes</span></div>
+<div class="row wide"><span class="key">getDerivedStateFromError</span><span>Define un Error Boundary (componente de clase) que atrapa errores de render y promesas rechazadas</span></div>
+</section>
+<section><h2><i>06</i>Rendimiento</h2>
+<div class="row wide"><span class="key">useDeferredValue(query, '')</span><span>Retrasa una parte lenta de la UI sin bloquear el input</span></div>
+<div class="row"><span class="key">memo(Fila)</span><span>Evita renders si las props no cambian</span></div>
+<div class="row wide"><span class="keyset"><span class="key">useMemo(fn, deps)</span><span class="key">useCallback(fn, deps)</span></span><span>Memoriza un cálculo o una función. Con React Compiler casi no hacen falta</span></div>
+<div class="row wide"><span class="key">&lt;Activity mode={on ? 'visible' : 'hidden'}&gt;</span><span>Oculta conservando estado y DOM; limpia los efectos mientras está oculto</span></div>
+</section>
+</div></div><footer><span>React 19.3 · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 1 / 2</span></footer></div>
+<div class="page"><div class="strip"><span>[ React 19.3 ]</span><span>elmerjacobo.dev</span></div>
+<div class="cols"><div class="col">
+<section><h2><i>07</i>Nuevo en 19.3</h2>
+<h3>View Transitions</h3>
+<pre>import { <i>ViewTransition</i>, <i>addTransitionType</i>,
+  startTransition } from 'react';
+
+startTransition(() =&gt; {
+  <i>addTransitionType('next')</i>;
+  setSlide(s =&gt; s + 1);
+});
+
+&lt;<i>ViewTransition</i> key={slide}
+  enter={{ next: 'from-right' }}
+  exit={{ next: 'to-left' }}&gt;
+  &lt;Slide n={slide} /&gt;
+&lt;/ViewTransition&gt;</pre>
+<div class="row wide"><span class="keyset"><span class="key">enter</span><span class="key">exit</span><span class="key">update</span><span class="key">share</span><span class="key">default</span></span><span>Clase CSS por tipo de cambio, <code>"auto"</code> (cross-fade) o <code>"none"</code></span></div>
+<div class="row wide"><span class="key">name="foto-1"</span><span>Solo para transiciones de elemento compartido; debe ser único</span></div>
+<p class="fine">Anima solo cambios hechos en una Transition, un reveal de Suspense o <code>useDeferredValue</code>. Un <code>setState</code> normal no anima. React no respeta <code>reduced-motion</code> por ti:</p>
+<pre>@media (<i>prefers-reduced-motion: reduce</i>) {
+  ::view-transition-group(*) { animation: none; }
+}</pre>
+<h3>Fragment Refs</h3>
+<div class="row wide"><span class="key">&lt;Fragment ref={ref}&gt;</span><span>Actúa sobre los hijos DOM sin añadir un <code>div</code> (la forma <code>&lt;&gt;</code> no acepta ref)</span></div>
+<div class="row wide"><span class="keyset"><span class="key">addEventListener</span><span class="key">focus</span><span class="key">observeUsing</span><span class="key">scrollIntoView</span></span><span>Eventos, foco, <code>IntersectionObserver</code> / <code>ResizeObserver</code> y scroll</span></div>
+<h3>Solo en el navegador</h3>
+<div class="row wide"><span class="key">use(browser())</span><span><code>browser</code> viene de <code>react-dom</code>. En SSR muestra el fallback del <code>&lt;Suspense&gt;</code> (obligatorio); en el cliente renderiza normal</span></div>
+<h3>Además</h3>
+<div class="row wide"><span>Las Transitions se renderizan por separado: una lenta ya no frena a las demás · soporte de Trusted Types · un Server Component puede renderizar un contexto exportado desde un módulo <code>'use client'</code></span></div>
+</section>
+<section><h2><i>08</i>Errores comunes</h2>
+<div class="row wide"><span class="key text">“Too many re-renders”</span><span><code>onClick={() =&gt; abrir(id)}</code>, no <code>onClick={abrir(id)}</code></span></div>
+<div class="row wide"><span class="key text">El estado “no cambia” al instante</span><span>Cada render ve una foto fija; usa <code>setX(prev =&gt; …)</code></span></div>
+<div class="row wide"><span class="key text">Listas que mezclan estado</span><span>Usa un ID estable como <code>key</code>, no el índice ni <code>Math.random()</code></span></div>
+<div class="row wide"><span class="key text">Efecto en bucle</span><span>No dependas de objetos o funciones creados en cada render</span></div>
+<div class="row wide"><span class="key text">“Suspended by an uncached promise”</span><span>Crea la promesa en el framework, una librería de datos o una caché</span></div>
+</section>
+</div>
+<div class="col">
+<section><h2><i>09</i>Cambios de React 19</h2>
+<div class="row wide"><span class="key">function Input({ ref })</span><span><code>ref</code> es una prop; <code>forwardRef</code> ya no es necesario</span></div>
+<div class="row wide"><span class="key">ref={node =&gt; () =&gt; limpiar()}</span><span>Un ref callback puede devolver una función de limpieza</span></div>
+<div class="row wide"><span class="keyset"><span class="key">&lt;title&gt;</span><span class="key">&lt;meta&gt;</span><span class="key">&lt;link&gt;</span></span><span>Escríbelos en cualquier componente; React los sube a <code>&lt;head&gt;</code></span></div>
+<div class="row wide"><span class="keyset"><span class="key">preconnect</span><span class="key">preload</span><span class="key">preinit</span></span><span>Precarga recursos; funciones de <code>react-dom</code></span></div>
+</section>
+<section><h2><i>10</i>Server Components</h2>
+<div class="row wide"><span class="key">'use client'</span><span>Primera línea del archivo: marca la frontera hacia el cliente</span></div>
+<div class="row wide"><span class="key">'use server'</span><span>Marca Server Functions, no Server Components. Valida y autoriza sus argumentos</span></div>
+<div class="row wide"><span class="keyset"><span class="key">cache(fn)</span><span class="key">cacheSignal()</span></span><span>Deduplica trabajo y permite abortarlo; solo en Server Components</span></div>
+</section>
+<section><h2><i>11</i>Compiler y lint</h2>
+<div class="row wide"><span class="key">npm i -D babel-plugin-react-compiler@latest</span><span>Memoriza automáticamente; en Next.js añade <code>reactCompiler: true</code></span></div>
+<div class="row wide"><span class="key">'use no memo'</span><span>Excluye una función del compilador mientras depuras</span></div>
+<div class="row wide"><span class="key">npm i -D eslint-plugin-react-hooks@latest</span><span>Reglas como <code>rules-of-hooks</code>, <code>exhaustive-deps</code>, <code>purity</code> y <code>set-state-in-effect</code></span></div>
+</section>
+<section><h2><i>12</i>Flujo recomendado</h2>
+<div class="step"><i>1</i><div><b>Estado mínimo</b>Guarda solo lo imprescindible y calcula el resto al renderizar.<div class="keys"><span class="key">useState</span><span class="key">useReducer</span></div></div></div>
+<div class="step"><i>2</i><div><b>Cargar y mutar</b>Datos con tu framework y Suspense; cambios con Actions.<div class="keys"><span class="key">&lt;Suspense&gt;</span><span class="key">useActionState</span></div></div></div>
+<div class="step"><i>3</i><div><b>Verificar</b>Corre el lint, desarrolla en modo estricto y mide con las pistas de React en Chrome DevTools.<div class="keys"><span class="key">&lt;StrictMode&gt;</span><span class="key">Performance</span></div></div></div>
+</section>
+<div class="tip"><small>Tip</small><b>Resetea con key</b><p>Para reiniciar el estado de un componente al cambiar de usuario o ítem, usa <code>&lt;Perfil key={userId} /&gt;</code> en lugar de un efecto.</p></div>
+</div></div><footer><span>React 19.3 · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 2 / 2</span></footer></div>
+</body></html>

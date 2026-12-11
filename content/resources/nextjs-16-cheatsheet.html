@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Next.js 16.5: guía rápida · elmerjacobo.dev</title><link rel="stylesheet" href="cheatsheet.css"></head>
+<body class="roomy">
+<div class="page"><header class="hero"><div class="top"><span>[ Referencia rápida · 16.5 · Español ]</span><span>elmerjacobo.dev</span></div><h1>Next.js</h1><p>App Router, Cache Components, navegación instantánea y lo nuevo de 16.5.</p></header>
+<div class="cols"><div class="col">
+<section><h2><i>01</i>Empezar y CLI</h2>
+<div class="row wide"><span class="key">npx create-next-app@latest my-app --yes</span><span>TypeScript, Tailwind, ESLint, App Router y Cache Components. Requiere Node 20.9+</span></div>
+<div class="row wide"><span class="keyset"><span class="key">next dev</span><span class="key">next build</span><span class="key">next start</span></span><span>Desarrollo, build de producción y servidor; Turbopack por defecto</span></div>
+<div class="row wide"><span class="key">next build --analyze</span><span>Reporte del bundle durante el build (nuevo en 16.5)</span></div>
+<div class="row"><span class="key">next typegen</span><span>Genera tipos como <code>PageProps</code> sin hacer build</span></div>
+<div class="row"><span class="key">next info</span><span>Datos del entorno para reportar un bug</span></div>
+<div class="row wide"><span class="key">npm install next@latest react@latest react-dom@latest</span><span>Actualiza un proyecto existente</span></div>
+</section>
+<section><h2><i>02</i>Archivos del App Router</h2>
+<div class="row"><span class="key">page.tsx</span><span>UI de la ruta; la hace pública</span></div>
+<div class="row"><span class="key">layout.tsx</span><span>UI compartida que conserva estado al navegar</span></div>
+<div class="row"><span class="key">loading.tsx</span><span>Fallback de Suspense para el segmento</span></div>
+<div class="row"><span class="key">error.tsx</span><span>Error boundary (cliente); recibe <code>error</code> y <code>retry()</code></span></div>
+<div class="row"><span class="key">not-found.tsx</span><span>UI para <code>notFound()</code></span></div>
+<div class="row"><span class="key">route.ts</span><span>Endpoint HTTP; no puede convivir con <code>page</code></span></div>
+<div class="row"><span class="key">default.tsx</span><span>Obligatorio en cada slot de rutas paralelas</span></div>
+<div class="row wide"><span class="keyset"><span class="key">sitemap.ts</span><span class="key">robots.ts</span><span class="key">opengraph-image.tsx</span></span><span>Metadatos generados desde archivos</span></div>
+</section>
+<section><h2><i>03</i>Carpetas y rutas</h2>
+<div class="row wide"><span class="keyset"><span class="key">[slug]</span><span class="key">[...slug]</span><span class="key">[[...slug]]</span></span><span>Segmento dinámico · varios segmentos · opcional</span></div>
+<div class="row wide"><span class="keyset"><span class="key">(grupo)</span><span class="key">_privada</span><span class="key">@slot</span></span><span>No afecta la URL · fuera del routing · ruta paralela</span></div>
+<div class="row"><span class="key">(.)foto/[id]</span><span>Ruta interceptada, por ejemplo un modal</span></div>
+<div class="row wide"><span class="keyset"><span class="key">useRouter</span><span class="key">usePathname</span><span class="key">useSearchParams</span></span><span>Navegación en Client Components</span></div>
+<pre>export default async function Page(
+  props: PageProps&lt;'/blog/[slug]'&gt;
+) {
+  const { slug } = <i>await props.params</i>;
+}</pre>
+</section>
+</div>
+<div class="col">
+<section><h2><i>04</i>Cache Components</h2>
+<pre>// next.config.ts
+const nextConfig: NextConfig = {
+  <i>cacheComponents: true,</i>
+  <i>partialPrefetching: true,</i>
+};</pre>
+<pre>import { cacheLife, cacheTag } from 'next/cache';
+
+async function getPosts() {
+  <i>'use cache';</i>
+  cacheLife('hours');
+  cacheTag('posts');
+  return db.post.findMany();
+}</pre>
+<pre><i>&lt;Suspense</i> fallback={&lt;Skeleton /&gt;}<i>&gt;</i>
+  &lt;Cart /&gt;      {/* lee cookies(): va en streaming */}
+<i>&lt;/Suspense&gt;</i></pre>
+<p class="fine">Nada se cachea si no lo pides. Los datos sin caché van dentro de <code>&lt;Suspense&gt;</code> para que el resto salga como shell estático.</p>
+<div class="row wide"><span class="keyset"><span class="key">seconds</span><span class="key">minutes</span><span class="key">hours</span><span class="key">days</span><span class="key">weeks</span><span class="key">max</span></span><span>Perfiles de <code>cacheLife</code>. Sin llamarlo se usa <code>default</code>: revalida cada 15 min</span></div>
+<div class="row wide"><span class="key">'use cache: remote'</span><span>Caché compartida entre instancias; en 16.5 sobrevive al deploy si el código no cambió</span></div>
+<p class="fine">Dentro de <code>use cache</code> no leas <code>cookies()</code> ni <code>headers()</code>: léelos fuera y pasa el valor como argumento.</p>
+</section>
+<section><h2><i>05</i>Mutar e invalidar</h2>
+<pre>'use server';
+import { updateTag } from 'next/cache';
+
+export async function createPost(data: FormData) {
+  // valida la entrada y autoriza al usuario
+  await db.post.create(parse(data));
+  <i>updateTag('posts');</i>
+}</pre>
+<div class="row wide"><span class="key">updateTag('posts')</span><span>Expira ya: ves tu propio cambio. Solo en Server Actions</span></div>
+<div class="row wide"><span class="key">revalidateTag('posts', 'max')</span><span>Sirve lo anterior mientras actualiza; también en Route Handlers</span></div>
+<div class="row wide"><span class="key">revalidatePath('/blog')</span><span>Invalida por ruta</span></div>
+<div class="row"><span class="key">refresh()</span><span>Repite lo dinámico sin invalidar caché</span></div>
+</section>
+</div></div><footer><span>Next.js 16.5 · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 1 / 2</span></footer></div>
+<div class="page"><div class="strip"><span>[ Next.js 16.5 ]</span><span>elmerjacobo.dev</span></div>
+<div class="cols"><div class="col">
+<section><h2><i>06</i>APIs de servidor</h2>
+<div class="row wide"><span class="keyset"><span class="key">await cookies()</span><span class="key">await headers()</span></span><span>De <code>next/headers</code>; vuelven la ruta dependiente del request</span></div>
+<div class="row wide"><span class="keyset"><span class="key">redirect()</span><span class="key">permanentRedirect()</span><span class="key">notFound()</span></span><span>De <code>next/navigation</code></span></div>
+<div class="row"><span class="key">after(fn)</span><span>Trabajo posterior a la respuesta, como logs</span></div>
+<div class="row"><span class="key">connection()</span><span>Espera a un request real antes de continuar</span></div>
+<div class="row wide"><span class="key">import { locale } from 'next/root-params'</span><span>Lee <code>app/[locale]</code> desde cualquier Server Component</span></div>
+<div class="row wide"><span class="keyset"><span class="key">generateStaticParams</span><span class="key">generateMetadata</span></span><span>Prerender de rutas dinámicas y metadatos por página</span></div>
+</section>
+<section><h2><i>07</i>Proxy y Route Handlers</h2>
+<pre>// proxy.ts (antes middleware.ts)
+export function <i>proxy</i>(request: NextRequest) {
+  return NextResponse.redirect(
+    new URL('/home', request.url));
+}
+export const config = { matcher: '/old/:path*' };</pre>
+<p class="fine">Proxy corre en Node.js. No dejes ahí la única verificación de permisos.</p>
+<pre>// app/api/posts/route.ts
+export async function <i>GET</i>(request: Request) {
+  return Response.json(await getPosts());
+}</pre>
+</section>
+<section><h2><i>08</i>Componentes</h2>
+<div class="row wide"><span class="key">&lt;Link href="/blog" prefetch&gt;</span><span>Navegación en cliente; con <code>prefetch</code> precarga también lo cacheado</span></div>
+<div class="row wide"><span class="key">prefetch="navigation"</span><span>Precarga además lo diferido con <code>navigation()</code> (16.5)</span></div>
+<div class="row wide"><span class="key">&lt;Image preload /&gt;</span><span>Para la imagen LCP; <code>priority</code> quedó obsoleto</span></div>
+<div class="row wide"><span class="keyset"><span class="key">&lt;Form&gt;</span><span class="key">&lt;Script&gt;</span><span class="key">next/font</span></span><span>Formularios con prefetch, scripts externos y fuentes autoalojadas</span></div>
+</section>
+<section><h2><i>09</i>Configuración</h2>
+<div class="row"><span class="key">reactCompiler</span><span><code>true</code> memoriza automáticamente; instala <code>babel-plugin-react-compiler</code></span></div>
+<div class="row"><span class="key">typedRoutes</span><span><code>true</code> marca errores en <code>href</code> inexistentes</span></div>
+<div class="row wide"><span class="key">images.remotePatterns</span><span>Dominios externos permitidos para <code>next/image</code></span></div>
+<div class="row wide"><span class="keyset"><span class="key">redirects()</span><span class="key">rewrites()</span><span class="key">headers()</span></span><span>Reglas de URL y cabeceras</span></div>
+<div class="row"><span class="key">NEXT_PUBLIC_*</span><span>Variables visibles en el navegador; nunca pongas secretos ahí</span></div>
+</section>
+</div>
+<div class="col">
+<section><h2><i>10</i>Nuevo en 16.3 – 16.5</h2>
+<div class="row wide"><span class="key text">Navegación instantánea</span><span><code>partialPrefetching</code> precarga la parte estática; <code>export const instant</code> valida que la ruta responda al instante</span></div>
+<div class="row wide"><span class="key">export const ensureStatic = 'navigation'</span><span>Falla el build si se cuela contenido dinámico</span></div>
+<div class="row wide"><span class="key">await navigation()</span><span>De <code>next/cache</code>: deja contenido fuera del prefetch</span></div>
+<div class="row wide"><span class="key">catchError(Fallback)</span><span>De <code>next/error</code>: error boundary a nivel de componente</span></div>
+<div class="row wide"><span class="key text">Turbopack</span><span>Builds más rápidos, caché en disco y limpieza automática</span></div>
+<div class="row wide"><span class="key">next upgrade --agent</span><span>Un agente de código actualiza tu app</span></div>
+<div class="row wide"><span class="key text">Experimental</span><span>Route Handlers y Proxy en Go; Request Insights en dev</span></div>
+</section>
+<section><h2><i>11</i>Si vienes de 15</h2>
+<div class="row wide"><span class="key text">Todo es asíncrono</span><span><code>params</code>, <code>searchParams</code>, <code>cookies()</code> y <code>headers()</code> requieren <code>await</code></span></div>
+<div class="row wide"><span class="key text">middleware → proxy</span><span>Renombra el archivo y la función; <code>edge</code> sigue solo en <code>middleware</code></span></div>
+<div class="row wide"><span class="key text">next lint ya no existe</span><span>Usa ESLint o Biome directamente</span></div>
+<div class="row wide"><span class="key text">Con Cache Components</span><span>Cambia <code>dynamic</code>, <code>revalidate</code> y <code>fetchCache</code> por <code>use cache</code> y Suspense</span></div>
+</section>
+<section><h2><i>12</i>Errores comunes</h2>
+<div class="row wide"><span class="key text">“Blocking route” en el overlay</span><span>Envuelve la lectura en <code>&lt;Suspense&gt;</code> o cachéala con <code>use cache</code></span></div>
+<div class="row wide"><span class="key text">Hooks en un Server Component</span><span>Mueve la parte interactiva a un archivo <code>'use client'</code></span></div>
+</section>
+<section><h2><i>13</i>Flujo recomendado</h2>
+<div class="step"><i>1</i><div><b>Server primero</b>Datos en Server Components; <code>'use client'</code> solo donde haya interacción.</div></div>
+<div class="step"><i>2</i><div><b>Decidir la caché</b>Estable: <code>use cache</code>. Por usuario o en vivo: Suspense.</div></div>
+<div class="step"><i>3</i><div><b>Verificar</b>Revisa los avisos del overlay y corre el build antes de subir.</div></div>
+</section>
+<div class="tip"><small>Tip</small><b>Docs para tu versión</b><p>La documentación exacta de lo que tienes instalado está en <code>node_modules/next/dist/docs/</code>.</p></div>
+</div></div><footer><span>Next.js 16.5 · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 2 / 2</span></footer></div>
+</body></html>

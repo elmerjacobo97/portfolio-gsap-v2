@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Laravel 13: guía rápida · elmerjacobo.dev</title><link rel="stylesheet" href="cheatsheet.css"></head>
+<body>
+<div class="page"><header class="hero"><div class="top"><span>[ Referencia rápida · Español ]</span><span>elmerjacobo.dev</span></div><h1>Laravel 13</h1><p>Artisan, Eloquent, colas y todo lo nuevo de la versión 13.</p><div class="facts"><span>PHP 8.3 – 8.5</span><span>Lanzado 17 mar 2026</span><span>Seguridad hasta 17 mar 2028</span></div></header>
+<div class="cols"><div class="col">
+<section><h2><i>01</i>Instalación y desarrollo</h2>
+<div class="row wide"><span class="key">laravel new mi-app</span><span>Crea un proyecto con el instalador de Laravel</span></div>
+<div class="row wide"><span class="key">composer create-project laravel/laravel</span><span>Alternativa solo con Composer; fija la versión con <code>:^13.0</code></span></div>
+<div class="row wide"><span class="key">composer run setup</span><span>Instala dependencias, crea <code>.env</code>, key, migra y compila assets</span></div>
+<div class="row"><span class="key">composer run dev</span><span>Levanta los procesos de desarrollo; ejecuta <code>php artisan dev</code></span></div>
+<div class="row wide"><span class="key">php artisan serve</span><span>Servidor de desarrollo local</span></div>
+<div class="row wide"><span class="key">php artisan key:generate</span><span>Genera la <code>APP_KEY</code> de la aplicación</span></div>
+<div class="row wide"><span class="key">php artisan about</span><span>Muestra información básica del entorno y la aplicación</span></div>
+<div class="row wide"><span class="key">php artisan tinker</span><span>Consola interactiva (REPL) con tu aplicación cargada</span></div>
+<div class="row"><span class="key">php artisan test</span><span>Ejecuta la suite de tests; <code>composer test</code> limpia config antes</span></div>
+<div class="row wide"><span class="key">php artisan docs routing</span><span>Abre la documentación de Laravel sobre un tema</span></div>
+</section>
+<section><h2><i>02</i>Generadores make:</h2>
+<p class="fine">Todos se ejecutan con <code>php artisan</code>.</p>
+<div class="row wide"><span class="key">make:model Post -mfsc</span><span>Modelo + migración, factory, seeder y controlador</span></div>
+<div class="row wide"><span class="key">make:model Post -a</span><span>Todo: migración, seeder, factory, policy, controlador resource y form requests</span></div>
+<div class="row wide"><span class="key">make:controller PostController -r</span><span>Controlador resource; <code>--api</code> sin create/edit, <code>-i</code> invocable</span></div>
+<div class="row wide"><span class="key">make:controller … -m Post -R</span><span>Resource para el modelo, con FormRequests de store y update</span></div>
+<div class="row wide"><span class="key">make:migration create_posts_table</span><span>Nueva migración</span></div>
+<div class="row wide"><span class="key">make:request StorePostRequest</span><span>Form request con reglas de validación y autorización</span></div>
+<div class="row wide"><span class="key">make:resource PostResource --json-api</span><span>Resource JSON:API (nuevo); <code>-c</code> para colección</span></div>
+<div class="row wide"><span class="keyset"><span class="key">make:policy</span><span class="key">make:job</span><span class="key">make:event</span></span><span>Policy, job encolable y evento</span></div>
+<div class="row wide"><span class="keyset"><span class="key">make:enum</span><span class="key">make:class</span><span class="key">make:interface</span></span><span>Clases PHP genéricas; también <code>make:trait</code></span></div>
+<div class="row wide"><span class="keyset"><span class="key">make:middleware</span><span class="key">make:rule</span><span class="key">make:test</span></span><span>Middleware, regla de validación y test</span></div>
+</section>
+</div>
+<div class="col">
+<section><h2><i>03</i>Base de datos</h2>
+<div class="row wide"><span class="key">php artisan migrate</span><span>Ejecuta las migraciones pendientes; <code>--pretend</code> muestra el SQL</span></div>
+<div class="row wide"><span class="key">migrate:rollback --step=1</span><span>Revierte la última migración; <code>--batch=N</code> un lote concreto</span></div>
+<div class="row wide"><span class="key">migrate:fresh --seed</span><span>Borra todas las tablas, migra desde cero y siembra</span></div>
+<div class="row"><span class="key">migrate:status</span><span>Estado de cada migración</span></div>
+<div class="row wide"><span class="key">db:seed --class=UserSeeder</span><span>Ejecuta los seeders (o uno concreto)</span></div>
+<div class="row wide"><span class="keyset"><span class="key">db:show</span><span class="key">db:table users</span></span><span>Resumen de la base de datos · detalle de una tabla</span></div>
+<div class="row"><span class="key">model:show Post</span><span>Atributos, relaciones y observers de un modelo</span></div>
+<div class="row"><span class="key">schema:dump</span><span>Vuelca el esquema actual para acelerar migraciones</span></div>
+<div class="row"><span class="key">model:prune</span><span>Elimina los modelos marcados como prunables</span></div>
+</section>
+<section><h2><i>04</i>Rutas, caché y despliegue</h2>
+<div class="row wide"><span class="key">route:list --path=api</span><span>Lista rutas; <code>--method</code>, <code>--name</code>, <code>--except-vendor</code>, <code>--json</code></span></div>
+<div class="row"><span class="key">install:api</span><span>Crea <code>routes/api.php</code> e instala Sanctum o Passport</span></div>
+<div class="row"><span class="key">optimize</span><span>Cachea configuración, rutas, eventos y vistas para producción</span></div>
+<div class="row"><span class="key">optimize:clear</span><span>Elimina todos los archivos cacheados de arranque</span></div>
+<div class="row wide"><span class="keyset"><span class="key">config:cache</span><span class="key">config:clear</span></span><span>Cachea o limpia la configuración; también route:, view:, event:</span></div>
+<div class="row wide"><span class="key">config:show database</span><span>Muestra los valores de un archivo de configuración</span></div>
+<div class="row"><span class="key">storage:link</span><span>Enlaza <code>public/storage</code> con <code>storage/app/public</code></span></div>
+<div class="row"><span class="keyset"><span class="key">down</span><span class="key">up</span></span><span>Activa o desactiva el modo mantenimiento</span></div>
+<div class="row"><span class="key">reload</span><span>Recarga los servicios en ejecución tras desplegar</span></div>
+</section>
+<div class="tip"><small>Tip</small><b>Un modelo completo en un comando</b><p><code>php artisan make:model Post -a</code> crea migración, seeder, factory, policy, controlador resource y form requests. Añade <code>--api</code> si el controlador no necesita vistas create/edit.</p></div>
+</div></div><footer><span>Laravel 13 · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 1 / 2</span></footer></div>
+<div class="page"><div class="strip"><span>[ Laravel 13 ]</span><span>elmerjacobo.dev</span></div>
+<div class="cols"><div class="col">
+<section><h2><i>05</i>Colas y scheduler</h2>
+<div class="row wide"><span class="key">queue:work --queue=high,default</span><span>Procesa jobs, por orden de prioridad de colas</span></div>
+<div class="row"><span class="key">queue:restart</span><span>Reinicia los workers al terminar su job actual; tras cada deploy</span></div>
+<div class="row wide"><span class="keyset"><span class="key">queue:failed</span><span class="key">queue:retry all</span></span><span>Lista los jobs fallidos · los reintenta</span></div>
+<div class="row wide"><span class="keyset"><span class="key">queue:pause</span><span class="key">queue:resume</span></span><span>Pausa y reanuda una cola sin detener los workers</span></div>
+<div class="row"><span class="key">schedule:list</span><span>Muestra las tareas programadas y su próxima ejecución</span></div>
+<div class="row"><span class="key">schedule:work</span><span>Ejecuta el scheduler en primer plano (desarrollo)</span></div>
+<div class="row"><span class="key">schedule:run</span><span>Lanza las tareas que tocan ahora; en cron, cada minuto</span></div>
+</section>
+<section><h2><i>06</i>Novedades de Laravel 13</h2>
+<div class="row wide"><span class="key">composer require laravel/ai</span><span>AI SDK oficial: agentes, tools, embeddings, audio e imágenes</span></div>
+<div class="row wide"><span class="key">php artisan make:agent SalesCoach</span><span>Crea un agente; <code>--structured</code>, <code>make:tool</code></span></div>
+<div class="row wide"><span class="key">SalesCoach::make()-&gt;prompt('…')</span><span>Envía un prompt al agente; independiente del proveedor</span></div>
+<div class="row wide"><span class="key">Str::of('…')-&gt;toEmbeddings()</span><span>Genera embeddings directamente desde un string</span></div>
+<div class="row wide"><span class="key">-&gt;whereVectorSimilarTo('embedding', '…')</span><span>Búsqueda semántica con PostgreSQL + pgvector</span></div>
+<div class="row wide"><span class="key">Queue::route(Job::class, …)</span><span>Define cola y conexión por defecto de un job en un solo lugar</span></div>
+<div class="row wide"><span class="key">Cache::touch($key, $ttl)</span><span>Extiende el TTL sin leer ni volver a guardar el valor</span></div>
+<div class="row wide"><span class="key">PreventRequestForgery</span><span>Middleware CSRF formalizado, con verificación de origen</span></div>
+</section>
+<div class="tip"><small>Tip</small><b>Con config cacheada, env() solo vale en config/</b><p>Tras <code>config:cache</code> no se carga el <code>.env</code>. Lee las variables en los archivos de <code>config/</code> y usa <code>config('app.name')</code> en tu código.</p></div>
+</div>
+<div class="col">
+<section><h2><i>07</i>Atributos PHP y buenas prácticas</h2>
+<pre><i>#[Table('posts')]</i>
+<i>#[Fillable('title', 'body')]</i>
+<i>#[Hidden('secret')]</i>
+class Post extends Model {}
+
+<i>#[Tries(3)]</i>
+<i>#[Backoff(10, 30)]</i>
+class ProcessPodcast implements ShouldQueue {}</pre>
+<pre><i>#[Middleware('auth')]</i>
+class CommentController
+{
+    <i>#[Middleware('subscribed')]</i>
+    <i>#[Authorize('create', [Comment::class, 'post'])]</i>
+    public function store(Post $post) { /* … */ }
+}</pre>
+<div class="group"><h3>Modelos</h3><div class="keyset"><span class="key">#[Table]</span><span class="key">#[Fillable]</span><span class="key">#[Hidden]</span><span class="key">#[Guarded]</span><span class="key">#[Appends]</span><span class="key">#[ObservedBy]</span><span class="key">#[ScopedBy]</span><span class="key">#[UsePolicy]</span></div></div>
+<div class="group"><h3>Controladores</h3><div class="keyset"><span class="key">#[Middleware]</span><span class="key">#[WithoutMiddleware]</span><span class="key">#[Authorize]</span></div></div>
+<div class="group"><h3>Jobs</h3><div class="keyset"><span class="key">#[Tries]</span><span class="key">#[Backoff]</span><span class="key">#[Timeout]</span><span class="key">#[FailOnTimeout]</span><span class="key">#[Queue]</span><span class="key">#[UniqueFor]</span></div></div>
+<h3>Errores comunes</h3>
+<div class="row wide"><span class="key text">Consultas N+1</span><span>Carga relaciones con <code>with()</code>; en local, <code>Model::preventLazyLoading()</code></span></div>
+<div class="row wide"><span class="key text">migrate:fresh en producción</span><span>Borra todas las tablas: úsalo solo en local o en tests</span></div>
+<div class="row wide"><span class="key text">Workers con código viejo</span><span>Tras desplegar, <code>php artisan queue:restart</code></span></div>
+<div class="row wide"><span class="key text">Saltar a 13 sin PHP 8.3</span><span>Laravel 13 exige PHP 8.3 o superior y <code>laravel/framework:^13.0</code></span></div>
+</section>
+<div class="tip"><small>Tip</small><b>Actualizar desde Laravel 12 es pequeño</b><p>La versión 13 se centró en minimizar breaking changes: la mayoría de apps actualizan sin tocar mucho código. Los atributos son opcionales; <code>$fillable</code> y compañía siguen funcionando.</p></div>
+</div></div><footer><span>Laravel 13 · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 2 / 2</span></footer></div>
+</body></html>

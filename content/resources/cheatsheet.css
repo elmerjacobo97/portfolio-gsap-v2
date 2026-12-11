@@ -1,0 +1,68 @@
+/* Shared styles for the PDF cheatsheets. Tokens follow DESIGN.md. */
+@font-face { font-family: "Sora"; src: url("fonts/sora-latin.woff2") format("woff2"); font-weight: 100 800; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono-latin.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono-symbols.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+2000-23FF; }
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --ink: #0a0a09; --paper: #fbfaf6; --rule: #d5d1c5; --muted: #6e6b61; --bone: #e8dcc0; --tint: #efeadd; --chalk: #f3f0e8; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { text-rendering: geometricPrecision; font-family: "Sora", sans-serif; color: var(--ink); background: var(--paper); font-size: 7.7pt; line-height: 1.32; }
+.page { width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; break-after: page; }
+.mono, code, .key { font-family: "Geist Mono", monospace; }
+
+.hero { background: var(--ink); color: var(--chalk); padding: 8mm 12mm 6mm; }
+.hero .top, .strip, footer { display: flex; justify-content: space-between; align-items: center; font-family: "Geist Mono", monospace; font-size: 7pt; letter-spacing: 0.18em; text-transform: uppercase; }
+.hero .top span:first-child { color: var(--bone); }
+.hero h1 { margin-top: 5mm; font-size: 34pt; font-weight: 800; line-height: 0.9; letter-spacing: -0.02em; text-transform: uppercase; }
+.hero p { margin-top: 2.5mm; font-size: 9pt; color: #c8c5bc; }
+.strip { background: var(--ink); color: var(--chalk); padding: 4mm 12mm; }
+.strip span:first-child { color: var(--bone); }
+
+.cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; padding: 5mm 12mm 0; }
+.col { display: flex; flex-direction: column; gap: 4.2mm; min-height: 0; }
+
+h2 { display: flex; align-items: baseline; gap: 3mm; border-top: 1.6pt solid var(--ink); padding: 1.6mm 0 0.8mm; font-size: 9.6pt; font-weight: 800; letter-spacing: -0.005em; text-transform: uppercase; }
+h2 i { font-family: "Geist Mono", monospace; font-style: normal; font-weight: 500; font-size: 8pt; color: var(--muted); }
+h3 { margin: 1.8mm 0 0.3mm; font-family: "Geist Mono", monospace; font-size: 6.8pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+
+.row { display: grid; grid-template-columns: 28mm 1fr; gap: 2.4mm; align-items: baseline; padding: 0.8mm 0; border-bottom: 0.5pt solid var(--rule); }
+.row.wide { grid-template-columns: 1fr; gap: 0.4mm; }
+.key { justify-self: start; font-size: 7pt; font-weight: 600; background: var(--tint); padding: 0.3mm 1.2mm; }
+.key.text { font-family: "Sora", sans-serif; background: none; padding: 0; font-size: 7.7pt; font-weight: 700; }
+code { font-size: 0.94em; font-weight: 500; background: var(--tint); padding: 0 0.7mm; }
+.alias { color: var(--muted); }
+.fine { margin-top: 1.2mm; font-size: 6.9pt; color: var(--muted); }
+
+.col > section + .tip { margin-top: auto; }
+.tip { background: var(--ink); color: var(--chalk); padding: 3mm 3.4mm; }
+.tip small { display: block; font-family: "Geist Mono", monospace; font-size: 6.8pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bone); }
+.tip b { display: block; margin: 1.4mm 0 1mm; font-size: 8.6pt; }
+.tip p { color: #c8c5bc; }
+.tip code { background: #282825; color: var(--bone); }
+
+.step { display: grid; grid-template-columns: 11mm 1fr; gap: 3mm; padding: 1.6mm 0; border-bottom: 0.5pt solid var(--rule); }
+.step > i { font-style: normal; font-size: 20pt; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 0.8pt var(--ink); }
+.step b { display: block; font-size: 8.6pt; text-transform: uppercase; }
+.step .keys { margin-top: 1.4mm; display: flex; gap: 1.4mm; flex-wrap: wrap; }
+
+footer { margin: 0 12mm; padding: 3mm 0 5mm; border-top: 0.5pt solid var(--rule); color: var(--muted); margin-top: 3mm; }
+footer a { color: var(--ink); text-decoration: none; }
+
+/* Several keys in one row. */
+.keyset { display: flex; flex-wrap: wrap; gap: 1mm; }
+
+/* Shorter guides get a larger scale. */
+body.roomy { font-size: 8.2pt; }
+.roomy .key { font-size: 7.4pt; }
+.roomy .key.text { font-size: 8.2pt; }
+.roomy .row { padding: 1mm 0; }
+.roomy .fine { font-size: 7.3pt; }
+.roomy .step b, .roomy .tip b { font-size: 9pt; }
+
+/* Code sample block. */
+pre { background: var(--ink); color: var(--chalk); padding: 3mm 3.4mm; margin: 1.2mm 0; font-family: "Geist Mono", monospace; font-size: 6.9pt; line-height: 1.5; white-space: pre; }
+pre i { font-style: normal; color: var(--bone); }
+.hero .facts { margin-top: 3mm; display: flex; gap: 2mm; font-family: "Geist Mono", monospace; font-size: 6.8pt; letter-spacing: 0.1em; text-transform: uppercase; }
+.hero .facts span { border: 0.6pt solid #3e3e39; padding: 1mm 2mm; }
+.group { padding: 0.8mm 0; border-bottom: 0.5pt solid var(--rule); }
+.group h3 { margin: 0 0 0.8mm; }

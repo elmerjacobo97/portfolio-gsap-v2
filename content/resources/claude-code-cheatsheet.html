@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Claude Code: guía de comandos · elmerjacobo.dev</title><link rel="stylesheet" href="cheatsheet.css"></head>
+<body>
+<div class="page"><header class="hero"><div class="top"><span>[ Referencia rápida · Español ]</span><span>elmerjacobo.dev</span></div><h1>Claude Code</h1><p>Comandos, atajos y flujos de trabajo esenciales.</p></header>
+<div class="cols"><div class="col"><section><h2><i>01</i>Slash commands</h2><div class="row"><span class="key">/help</span><span>Muestra la ayuda y los comandos disponibles</span></div>
+<div class="row"><span class="key">/init</span><span>Genera un <code>CLAUDE.md</code> inicial a partir del proyecto</span></div>
+<div class="row"><span class="key">/clear [nombre]</span><span>Nueva conversación con contexto vacío <span class="alias">· alias /reset, /new</span></span></div>
+<div class="row"><span class="key">/compact [instr.]</span><span>Resume la conversación para liberar contexto, con foco opcional</span></div>
+<div class="row"><span class="key">/resume [sesión]</span><span>Retoma una conversación por ID o nombre, o abre el selector</span></div>
+<div class="row"><span class="key">/model [modelo]</span><span>Cambia de modelo y lo guarda como predeterminado</span></div>
+<div class="row"><span class="key">/memory</span><span>Edita los <code>CLAUDE.md</code> y activa o desactiva la auto memory</span></div>
+<div class="row"><span class="key">/permissions</span><span>Gestiona las reglas allow, ask y deny de las herramientas</span></div>
+<div class="row"><span class="key">/mcp</span><span>Gestiona conexiones a servidores MCP y su autenticación OAuth</span></div>
+<div class="row"><span class="key">/agents</span><span>Indica cómo crear subagentes: pídeselo a Claude o edita <code>.claude/agents/</code></span></div>
+<div class="row"><span class="key">/hooks</span><span>Muestra los hooks configurados, agrupados por evento</span></div>
+<div class="row"><span class="key">/doctor</span><span>Diagnostica instalación y configuración, y propone arreglos</span></div>
+<div class="row"><span class="key">/review</span><span>Alias de <code>/code-review</code>: busca bugs en el diff actual o en un PR</span></div>
+<div class="row"><span class="key">/rewind</span><span>Vuelve código y/o conversación a un checkpoint <span class="alias">· alias /undo</span></span></div></section>
+<section><h2><i>02</i>Atajos del composer</h2><div class="row"><span class="key">@archivo</span><span>Menciona un archivo con autocompletado de rutas</span></div>
+<div class="row"><span class="key">! comando</span><span>Modo shell: ejecuta el comando y añade su salida al contexto</span></div>
+<div class="row"><span class="key">Shift+Tab</span><span>Cicla los modos de permisos (sección 04)</span></div>
+<div class="row"><span class="key">Esc</span><span>Interrumpe a Claude conservando lo hecho, o cierra un diálogo</span></div>
+<div class="row"><span class="key">Esc Esc</span><span>Con texto, borra el borrador; con el input vacío, abre el menú de rewind</span></div>
+<div class="row"><span class="key">Ctrl+C</span><span>Interrumpe; si no hay nada en curso, limpia el input y una 2.ª vez sale</span></div>
+<div class="row"><span class="key">Ctrl+R</span><span>Búsqueda inversa en el historial de prompts</span></div>
+<div class="row"><span class="key">Ctrl+G</span><span>Edita el prompt (o el plan) en tu editor de texto</span></div>
+<div class="row"><span class="key">\ + Enter</span><span>Salto de línea en cualquier terminal <span class="alias">· también Ctrl+J</span></span></div></section>
+</div>
+<div class="col"><section><h2><i>03</i>Comandos de la CLI</h2><div class="row"><span class="key">claude</span><span>Inicia una sesión interactiva</span></div>
+<div class="row"><span class="key">claude "query"</span><span>Sesión interactiva con un prompt inicial</span></div>
+<div class="row"><span class="key">claude -p "query"</span><span>Responde sin modo interactivo y sale <span class="alias">· scripts y CI</span></span></div>
+<div class="row wide"><span class="key">cat log | claude -p "…"</span><span>Procesa contenido recibido por pipe</span></div>
+<div class="row"><span class="key">claude -c</span><span>Continúa la conversación más reciente del directorio actual</span></div>
+<div class="row wide"><span class="key">claude -r "&lt;sesión&gt;"</span><span>Retoma una sesión por ID o nombre; sin argumento abre el selector</span></div>
+<div class="row wide"><span class="key">claude --model sonnet</span><span>Fija el modelo de la sesión con un alias o el nombre completo</span></div>
+<div class="row wide"><span class="key">claude --permission-mode plan</span><span>Arranca la sesión en un modo de permisos concreto</span></div>
+<div class="row wide"><span class="key">claude mcp add --transport http</span><span>Añade un servidor MCP remoto: <code>&lt;nombre&gt; &lt;url&gt;</code></span></div>
+<div class="row wide"><span class="key">claude mcp add &lt;n&gt; -- &lt;cmd&gt;</span><span>Añade un servidor MCP local (stdio); tras <code>--</code> va el comando</span></div>
+<div class="row"><span class="key">claude mcp list</span><span>Lista los servidores MCP configurados y su estado</span></div>
+<div class="row"><span class="key">claude update</span><span>Actualiza Claude Code a la última versión</span></div>
+<div class="row"><span class="key">claude -v</span><span>Muestra la versión instalada</span></div><p class="fine">Ámbito MCP con <code>--scope local | project | user</code>. <code>project</code> escribe en <code>.mcp.json</code>, pensado para compartir por git.</p></section>
+<div class="tip"><small>Tip</small><b>Pregunta sin ensuciar el contexto</b><p><code>/btw ¿cómo se llamaba ese archivo de config?</code> responde con lo que ya está en la sesión, y la respuesta nunca entra en el historial.</p></div></div></div><footer><span>Claude Code · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 1 / 2</span></footer></div>
+<div class="page"><div class="strip"><span>[ Claude Code ]</span><span>elmerjacobo.dev</span></div>
+<div class="cols"><div class="col"><section><h2><i>04</i>Modos de permisos</h2><div class="row"><span class="key">default</span><span>Manual: solo lee sin preguntar; tú apruebas cada edición y comando</span></div>
+<div class="row"><span class="key">acceptEdits</span><span>Además edita archivos y usa mkdir, touch, mv, cp… en tus directorios</span></div>
+<div class="row"><span class="key">plan</span><span>Lee e investiga; no edita nada hasta que apruebes el plan</span></div>
+<div class="row"><span class="key">auto</span><span>Ejecuta todo, con un clasificador que revisa cada acción en segundo plano</span></div>
+<div class="row"><span class="key">dontAsk</span><span>Solo herramientas preaprobadas; lo demás se deniega <span class="alias">· CI y scripts</span></span></div>
+<div class="row"><span class="key">bypassPermissions</span><span>Todo sin preguntar. Solo en contenedores o VMs aislados</span></div><p class="fine">Ciclo con Shift+Tab: <code>default → acceptEdits → plan</code>, y después <code>bypassPermissions</code> y <code>auto</code> si están habilitados. <code>dontAsk</code> solo por flag. Desde v2.1.283, las sesiones interactivas arrancan en <code>auto</code> donde está disponible.</p></section>
+<section><h2><i>05</i>Extensiones</h2><div class="row"><span class="key">CLAUDE.md</span><span>Instrucciones persistentes en <code>./CLAUDE.md</code> o <code>~/.claude/CLAUDE.md</code>; &lt; 200 líneas</span></div>
+<div class="row"><span class="key">CLAUDE.local.md</span><span>Preferencias personales del proyecto; añádelo a <code>.gitignore</code></span></div>
+<div class="row"><span class="key">@ruta/archivo.md</span><span>Dentro de un CLAUDE.md, importa otro archivo al contexto</span></div>
+<div class="row wide"><span class="key">.claude/skills/&lt;n&gt;/SKILL.md</span><span>Skill: flujo reutilizable; se invoca con <code>/nombre</code> o se carga sola</span></div>
+<div class="row wide"><span class="key">"hooks" en settings.json</span><span>Comandos deterministas en eventos: PreToolUse, PostToolUse, Stop…</span></div>
+<div class="row"><span class="key">exit 2</span><span>En un hook, bloquea la acción y devuelve stderr como feedback</span></div>
+<div class="row"><span class="key">.mcp.json</span><span>Servidores MCP del proyecto, compartidos con el equipo por git</span></div>
+<div class="row wide"><span class="key">.claude/agents/&lt;n&gt;.md</span><span>Subagente: contexto propio; <code>tools</code> y <code>model</code> en el frontmatter</span></div></section>
+<div class="tip"><small>Tip</small><b>CLAUDE.md aconseja; un hook garantiza</b><p>Si algo debe ocurrir siempre (formatear tras editar, bloquear <code>.env</code>), conviértelo en hook. Pídelo: “escribe un hook que corra eslint tras cada edición”.</p></div><div class="tip"><small>Tip</small><b>Los checkpoints no sustituyen a git</b><p><code>/rewind</code> solo restaura cambios hechos con las herramientas de edición de Claude; lo que se modifica vía Bash o procesos externos no queda registrado. Haz commits.</p></div></div>
+<div class="col"><section><h2><i>06</i>Flujo recomendado</h2><div class="step"><i>1</i><div><b>Planificar</b>Entra en plan mode: Claude lee el código y propone un plan sin tocar archivos. Ajústalo antes de aprobar.<div class="keys"><span class="key">Shift+Tab</span><span class="key">/plan</span><span class="key">Ctrl+G</span></div></div></div><div class="step"><i>2</i><div><b>Implementar</b>Aprueba el plan o sal de plan mode y deja que Claude programe contrastando contra su propio plan.<div class="keys"><span class="key">Shift+Tab</span><span class="key">@archivo</span><span class="key">Esc</span></div></div></div><div class="step"><i>3</i><div><b>Verificar</b>Dale un check que pueda ejecutar (tests, build, captura) y pide evidencia, no promesas.<div class="keys"><span class="key">/diff</span><span class="key">/review</span><span class="key">/verify</span></div></div></div><p class="fine">Si el cambio cabe en una frase (un typo, un log, renombrar), sáltate el plan y pídelo directo.</p></section>
+<section><h2><i>07</i>Tips y errores comunes</h2><h3>Errores frecuentes</h3><div class="row wide"><span class="key text">Sesión “cajón de sastre”</span><span>Mezclar tareas sin relación llena el contexto → <code>/clear</code> entre tareas</span></div>
+<div class="row wide"><span class="key text">Corregir una y otra vez</span><span>Tras 2 correcciones fallidas: <code>/clear</code> y un prompt mejor con lo aprendido</span></div>
+<div class="row wide"><span class="key text">CLAUDE.md sobrecargado</span><span>Poda: si Claude ya lo hace bien sin la regla, bórrala o hazla hook</span></div>
+<div class="row wide"><span class="key text">Confiar sin verificar</span><span>Exige tests, scripts o capturas. Si no se puede verificar, no se publica</span></div>
+<div class="row wide"><span class="key text">Exploración infinita</span><span>Acota la investigación o delégala: “usa subagentes para investigar X”</span></div><h3>Comandos útiles</h3><div class="row"><span class="key">/context</span><span>Visualiza qué está llenando la ventana de contexto</span></div>
+<div class="row wide"><span class="key">/compact Focus on the API</span><span>Compacta indicando qué conservar en el resumen</span></div>
+<div class="row wide"><span class="key">/rename oauth-migration</span><span>Nombra la sesión para retomarla luego con <code>claude -r</code></span></div>
+<div class="row"><span class="key">Ctrl+B</span><span>Manda a segundo plano un comando Bash o agente en curso</span></div>
+<div class="row wide"><span class="key">claude -p … --output-format json</span><span>Salida estructurada para integrar Claude en pipelines</span></div><h3>Dónde vive la configuración</h3><div class="row wide"><span class="key">~/.claude/settings.json</span><span>Ajustes y hooks de usuario, para todos tus proyectos</span></div>
+<div class="row wide"><span class="key">.claude/settings.json</span><span>Ajustes del proyecto; se puede commitear y compartir</span></div>
+<div class="row wide"><span class="key">.claude/settings.local.json</span><span>Ajustes del proyecto solo para ti, fuera de git</span></div>
+<div class="row wide"><span class="key">~/.claude/skills/</span><span>Skills personales, disponibles en todos tus proyectos</span></div>
+<div class="row wide"><span class="key">~/.claude/agents/</span><span>Subagentes personales, disponibles en todos tus proyectos</span></div></section>
+</div></div><footer><span>Claude Code · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 2 / 2</span></footer></div>
+</body></html>
