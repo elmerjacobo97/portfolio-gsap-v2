@@ -62,8 +62,8 @@ export const projects: readonly Project[] = [
     ],
     cover: {
       src: "/images/projects/cmac.webp",
-      width: 1586,
-      height: 992,
+      width: 3172,
+      height: 1984,
       alt: {
         es: "Repositorio de cmac en GitHub y su README, con la instalación por Homebrew",
         en: "cmac GitHub repository and README, with the Homebrew install command",
@@ -132,8 +132,8 @@ export const projects: readonly Project[] = [
     ],
     cover: {
       src: "/images/projects/forge.webp",
-      width: 1586,
-      height: 992,
+      width: 3172,
+      height: 1984,
       alt: {
         es: "Repositorio de Forge en GitHub y su README, con las herramientas del workspace",
         en: "Forge GitHub repository and README, with the workspace tools",
@@ -221,8 +221,8 @@ export const projects: readonly Project[] = [
     ],
     cover: {
       src: "/images/projects/spec-flow-skills.webp",
-      width: 1586,
-      height: 992,
+      width: 3172,
+      height: 1984,
       alt: {
         es: "Repositorio de Spec Flow Skills en GitHub y su README, con el flujo de specs",
         en: "Spec Flow Skills GitHub repository and README, with the spec workflow",
@@ -305,8 +305,8 @@ export const projects: readonly Project[] = [
     ],
     cover: {
       src: "/images/projects/tech-architecture-skills.webp",
-      width: 1586,
-      height: 992,
+      width: 3172,
+      height: 1984,
       alt: {
         es: "Repositorio de Architecture Skills en GitHub y su README, con los stacks cubiertos",
         en: "Architecture Skills GitHub repository and README, with the covered stacks",
@@ -348,8 +348,8 @@ export const projects: readonly Project[] = [
     ],
     cover: {
       src: "/images/projects/driftwatch-showcase.webp",
-      width: 1586,
-      height: 992,
+      width: 3172,
+      height: 1984,
       alt: {
         es: "Repositorio de GitHub y paquete npm de DriftWatch con una alerta de cambios de schema",
         en: "DriftWatch GitHub repository and npm package with a schema-change alert",
@@ -593,8 +593,8 @@ export const projects: readonly Project[] = [
     ],
     cover: {
       src: "/images/projects/gastly.webp",
-      width: 1586,
-      height: 992,
+      width: 3172,
+      height: 1984,
       alt: {
         es: "Repositorio de Gastly en GitHub y su README, con la instalación del CLI",
         en: "Gastly GitHub repository and README, with the CLI install command",
