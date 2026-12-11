@@ -157,4 +157,20 @@ export const resources: readonly Resource[] = [
 		sizeKb: 294,
 		pages: 2,
 	},
+	{
+		slug: "docker-cheatsheet",
+		category: "Docker",
+		title: {
+			es: "Docker: guía de comandos",
+			en: "Docker: command cheatsheet",
+		},
+		description: {
+			es: "Referencia rápida con contenedores, imágenes, Dockerfile en varias etapas, Compose, limpieza de espacio y los errores más comunes.",
+			en: "Quick reference with containers, images, multi-stage Dockerfiles, Compose, disk cleanup, and the most common errors. In Spanish.",
+		},
+		tags: ["Docker", "Compose", "Dockerfile", "CLI"],
+		file: "/resources/docker-cheatsheet.pdf",
+		sizeKb: 309,
+		pages: 2,
+	},
 ];

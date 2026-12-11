@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Docker: guía de comandos · elmerjacobo.dev</title><link rel="stylesheet" href="cheatsheet.css"></head>
+<body>
+<div class="page"><header class="hero"><div class="top"><span>[ Referencia rápida · Docker 29 · Compose v5 · Español ]</span><span>elmerjacobo.dev</span></div><h1>Docker</h1><p>Contenedores, imágenes, Dockerfile y Compose: lo que usas cada día y cómo salir de los errores típicos.</p></header>
+<div class="cols"><div class="col">
+<section><h2><i>01</i>Contenedores</h2>
+<div class="row wide"><span class="key">docker ps -a</span><span>Todos los contenedores, también los detenidos</span></div>
+<div class="row wide"><span class="key">docker run -d --name web -p 8080:80 nginx</span><span>Crea y arranca uno en segundo plano; el puerto 8080 de tu equipo llega al 80 del contenedor</span></div>
+<div class="row wide"><span class="key">docker run -it --rm alpine sh</span><span>Shell interactiva que se borra al salir</span></div>
+<div class="row wide"><span class="keyset"><span class="key">docker stop web</span><span class="key">docker start web</span></span><span>Detiene y vuelve a arrancar el mismo contenedor</span></div>
+<div class="row wide"><span class="key">docker restart web</span><span>Lo reinicia</span></div>
+<div class="row wide"><span class="key">docker rm -f web</span><span>Lo borra, aunque esté corriendo</span></div>
+</section>
+<section><h2><i>02</i>Flags de docker run</h2>
+<div class="row"><span class="key">-d</span><span>En segundo plano</span></div>
+<div class="row"><span class="key">--name</span><span>Nombre propio en vez de uno al azar</span></div>
+<div class="row"><span class="key">-p 8080:80</span><span><code>tu-puerto:puerto-del-contenedor</code></span></div>
+<div class="row"><span class="key">-e CLAVE=valor</span><span>Variable de entorno. <code>--env-file .env</code> lee un archivo</span></div>
+<div class="row"><span class="key">-v datos:/ruta</span><span>Volumen con nombre. <code>-v "$PWD":/app</code> monta tu carpeta</span></div>
+<div class="row"><span class="key">--rm</span><span>Se borra al terminar</span></div>
+<div class="row wide"><span class="key">--restart unless-stopped</span><span>Se levanta solo si cae o si reinicias Docker</span></div>
+<div class="row"><span class="key">--network red</span><span>Lo conecta a esa red</span></div>
+<div class="row"><span class="key">-m 512m --cpus 1</span><span>Límite de memoria y de CPU</span></div>
+<div class="row"><span class="key">-w /app</span><span>Carpeta de trabajo dentro</span></div>
+<div class="row"><span class="key">--init</span><span>Un proceso init que recoge procesos zombi</span></div>
+<div class="row"><span class="key">--read-only</span><span>Sistema de archivos de solo lectura</span></div>
+<div class="row wide"><span class="key">--platform linux/amd64</span><span>Fuerza la arquitectura de la imagen</span></div>
+</section>
+<section><h2><i>03</i>Mirar y depurar</h2>
+<div class="row wide"><span class="key">docker logs -f --tail 100 web</span><span>Sigue los últimos 100 registros. <code>--since 10m</code> filtra por tiempo</span></div>
+<div class="row wide"><span class="key">docker exec -it web sh</span><span>Abre una shell en uno que ya corre</span></div>
+<div class="row wide"><span class="key">docker cp web:/ruta/archivo .</span><span>Copia entre el contenedor y tu equipo, en ambos sentidos</span></div>
+<div class="row wide"><span class="key">docker stats --no-stream</span><span>CPU y memoria de cada contenedor, una sola vez</span></div>
+<div class="row wide"><span class="key">docker inspect -f '{{.State.Status}}' web</span><span>Un dato concreto del JSON de <code>inspect</code></span></div>
+</section>
+</div>
+<div class="col">
+<section><h2><i>04</i>Imágenes</h2>
+<div class="row wide"><span class="key">docker pull nginx:1.27</span><span>Descarga una versión concreta</span></div>
+<div class="row wide"><span class="key">docker build -t miapp:1.0 .</span><span>Construye con el <code>Dockerfile</code> de esta carpeta</span></div>
+<div class="row wide"><span class="key">docker images</span><span>Lista las imágenes locales</span></div>
+<div class="row wide"><span class="key">docker tag miapp:1.0 usuario/miapp:1.0</span><span>Le pone otro nombre, para subirla</span></div>
+<div class="row wide"><span class="key">docker push usuario/miapp:1.0</span><span>La sube al registro</span></div>
+<div class="row wide"><span class="key">docker rmi miapp:1.0</span><span>Borra la imagen</span></div>
+<div class="row wide"><span class="keyset"><span class="key">docker save -o miapp.tar miapp:1.0</span><span class="key">docker load -i miapp.tar</span></span><span>Exporta e importa una imagen como archivo</span></div>
+</section>
+<section><h2><i>05</i>Volúmenes y redes</h2>
+<div class="row wide"><span class="key">docker volume create datos</span><span>Crea un volumen. <code>docker volume ls</code> los lista</span></div>
+<div class="row wide"><span class="key">docker volume rm datos</span><span>Lo borra, con sus datos</span></div>
+<div class="row wide"><span class="key">docker network create mi-red</span><span>Red propia: los contenedores se ven por nombre</span></div>
+<div class="row wide"><span class="key">docker network connect mi-red web</span><span>Añade un contenedor que ya existe</span></div>
+<p class="fine">Volumen con nombre: lo gestiona Docker, para datos que deben sobrevivir. Bind mount (<code>-v "$PWD":/app</code>): tu carpeta, para desarrollar.</p>
+</section>
+<section><h2><i>06</i>Compose</h2>
+<div class="row wide"><span class="key">docker compose up -d --build</span><span>Reconstruye y levanta todo en segundo plano</span></div>
+<div class="row wide"><span class="key">docker compose up -d --wait</span><span>Espera a que los servicios estén sanos</span></div>
+<div class="row wide"><span class="key">docker compose down</span><span>Para y borra contenedores y redes. Con <code>-v</code> <b>borra también los volúmenes</b></span></div>
+<div class="row wide"><span class="key">docker compose logs -f web</span><span>Registros de un servicio</span></div>
+<div class="row wide"><span class="key">docker compose exec web sh</span><span>Shell en un servicio que corre</span></div>
+<div class="row wide"><span class="key">docker compose run --rm web npm test</span><span>Un comando puntual en un contenedor nuevo</span></div>
+<div class="row wide"><span class="key">docker compose config</span><span>Muestra el archivo ya resuelto; sirve para revisar errores</span></div>
+<div class="row wide"><span class="key">docker compose watch</span><span>Sincroniza o reconstruye al guardar. Pide <code>develop.watch</code> en el servicio</span></div>
+</section>
+</div></div><footer><span>Docker · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 1 / 2</span></footer></div>
+<div class="page"><div class="strip"><span>[ Docker ]</span><span>elmerjacobo.dev</span></div>
+<div class="cols"><div class="col">
+<section><h2><i>07</i>Dockerfile</h2>
+<div class="row"><span class="key">FROM</span><span>Imagen base. Fija la versión: <code>node:22-slim</code>, no <code>latest</code></span></div>
+<div class="row"><span class="key">WORKDIR</span><span>Carpeta de trabajo; la crea si no existe</span></div>
+<div class="row"><span class="key">COPY</span><span>Copia archivos de tu proyecto a la imagen</span></div>
+<div class="row"><span class="key">RUN</span><span>Ejecuta un comando al construir</span></div>
+<div class="row"><span class="key">ENV · ARG</span><span><code>ENV</code> sigue en el contenedor; <code>ARG</code> solo existe al construir</span></div>
+<div class="row"><span class="key">EXPOSE</span><span>Documenta el puerto; no lo publica, eso lo hace <code>-p</code></span></div>
+<div class="row"><span class="key">USER</span><span>Corre sin ser root</span></div>
+<div class="row"><span class="key">ENTRYPOINT</span><span>El programa fijo. <code>CMD</code> son sus argumentos por defecto, y se pueden cambiar al ejecutar</span></div>
+<div class="row"><span class="key">HEALTHCHECK</span><span>Comando que dice si está sano</span></div>
+<p class="fine">Usa la forma de lista, <code>CMD ["node", "app.js"]</code>, y no la de texto: así tu programa recibe las señales de parada.</p>
+</section>
+<section><h2><i>08</i>Imagen pequeña y rápida</h2>
+<pre>FROM node:22-slim <i>AS build</i>
+WORKDIR /app
+COPY package*.json ./
+RUN <i>--mount=type=cache,target=/root/.npm</i> npm ci
+COPY . .
+RUN npm run build
+
+FROM node:22-slim
+WORKDIR /app
+COPY <i>--from=build</i> /app/dist ./dist
+COPY --from=build /app/node_modules ./node_modules
+USER node
+CMD ["node", "dist/index.js"]</pre>
+<p class="fine">Copia primero <code>package*.json</code>: si no cambian, Docker reutiliza la capa de dependencias. La segunda etapa deja fuera lo que solo hacía falta para construir.</p>
+<div class="row wide"><span class="key">.dockerignore</span><span>Pon <code>node_modules</code>, <code>.git</code> y <code>.env</code>: no entran a la imagen ni a su contexto</span></div>
+<div class="row wide"><span class="key">docker build --target build .</span><span>Construye solo hasta esa etapa</span></div>
+</section>
+<section><h2><i>09</i>Limpiar espacio</h2>
+<div class="row wide"><span class="key">docker system df</span><span>Cuánto ocupan imágenes, contenedores y volúmenes</span></div>
+<div class="row wide"><span class="key">docker system prune</span><span>Borra contenedores parados, redes sin uso, imágenes sin nombre y caché</span></div>
+<div class="row wide"><span class="key">docker image prune -a</span><span>Borra toda imagen sin contenedor</span></div>
+<div class="row wide"><span class="key">docker builder prune</span><span>Vacía la caché de construcción</span></div>
+<div class="row wide"><span class="key">docker volume prune</span><span><b>Borra volúmenes anónimos sin uso.</b> Con <code>-a</code>, todos los que no use nadie</span></div>
+<p class="fine">Pide confirmación; <code>-f</code> la salta. Antes de borrar volúmenes, mira qué hay con <code>docker volume ls</code>.</p>
+</section>
+</div>
+<div class="col">
+<section><h2><i>10</i>compose.yaml</h2>
+<pre>services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: example
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    <i>healthcheck</i>:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 5
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        <i>condition: service_healthy</i>
+volumes:
+  pgdata:</pre>
+<p class="fine"><code>web</code> espera a que <code>db</code> esté sana, no solo arrancada. Los servicios se ven por su nombre: la conexión es a <code>db:5432</code>.</p>
+</section>
+<section><h2><i>11</i>Errores comunes</h2>
+<div class="row wide"><span class="key text">port is already allocated</span><span>Otro contenedor o programa usa ese puerto. Cambia a <code>-p 8081:80</code> o mira <code>docker ps</code></span></div>
+<div class="row wide"><span class="key text">name is already in use</span><span><code>docker rm web</code> y vuelve a crearlo</span></div>
+<div class="row wide"><span class="key text">no space left on device</span><span><code>docker system df</code> y luego <code>docker system prune</code></span></div>
+<div class="row wide"><span class="key text">Exited (137)</span><span>Lo mataron, casi siempre por falta de memoria. Sube <code>-m</code></span></div>
+<div class="row wide"><span class="key text">No responde desde fuera</span><span>Tu app debe escuchar en <code>0.0.0.0</code>. Dentro del contenedor, <code>localhost</code> es el propio contenedor</span></div>
+<div class="row wide"><span class="key text">permission denied …docker.sock</span><span>En Linux, añade tu usuario al grupo <code>docker</code> y vuelve a iniciar sesión</span></div>
+</section>
+<section><h2><i>12</i>Flujo para un proyecto nuevo</h2>
+<div class="step"><i>1</i><div><b>Genera los archivos base</b><div class="keys"><span class="key">docker init</span></div></div></div>
+<div class="step"><i>2</i><div><b>Construye y prueba una sola imagen</b><div class="keys"><span class="key">docker build -t miapp .</span><span class="key">docker run --rm -p 3000:3000 miapp</span></div></div></div>
+<div class="step"><i>3</i><div><b>Suma la base de datos con Compose</b><div class="keys"><span class="key">docker compose up -d --wait</span></div></div></div>
+<div class="step"><i>4</i><div><b>Mira los registros y limpia</b><div class="keys"><span class="key">docker compose logs -f</span><span class="key">docker system df</span></div></div></div>
+</section>
+<div class="tip"><small>Recuerda</small><b>Un contenedor es desechable; sus datos no</b><p>Lo que escribes dentro se pierde al borrarlo. Lo que debe quedar va en un volumen.</p></div>
+</div></div><footer><span>Docker · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 2 / 2</span></footer></div>
+</body></html>
