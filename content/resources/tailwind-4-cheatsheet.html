@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Tailwind CSS 4.3: guía rápida · elmerjacobo.dev</title><link rel="stylesheet" href="cheatsheet.css"></head>
+<body class="roomy">
+<div class="page"><header class="hero"><div class="top"><span>[ Referencia rápida · 4.3 · Español ]</span><span>elmerjacobo.dev</span></div><h1>Tailwind CSS</h1><p>Instalación, utilidades, variantes, tema en CSS y lo nuevo de la versión 4.3.</p></header>
+<div class="cols"><div class="col">
+<section><h2><i>01</i>Instalar</h2>
+<h3>Vite</h3>
+<div class="row wide"><span class="key">npm install tailwindcss @tailwindcss/vite</span><span>Añade <code>tailwindcss()</code> a <code>plugins</code> en <code>vite.config.ts</code></span></div>
+<h3>Next.js y PostCSS</h3>
+<div class="row wide"><span class="key">npm i tailwindcss @tailwindcss/postcss postcss</span><span>En <code>postcss.config.mjs</code>: <code>"@tailwindcss/postcss": {}</code></span></div>
+<h3>Solo CLI</h3>
+<div class="row wide"><span class="key">npx @tailwindcss/cli -i in.css -o out.css --watch</span><span>Antes: <code>npm i tailwindcss @tailwindcss/cli</code></span></div>
+<pre>/* app.css: no hace falta tailwind.config.js */
+<i>@import "tailwindcss";</i></pre>
+</section>
+<section><h2><i>02</i>Layout y espaciado</h2>
+<div class="row wide"><span class="keyset"><span class="key">flex</span><span class="key">items-center</span><span class="key">justify-between</span><span class="key">gap-4</span></span><span>Fila centrada con separación</span></div>
+<div class="row wide"><span class="keyset"><span class="key">grid</span><span class="key">grid-cols-3</span><span class="key">col-span-2</span></span><span>Rejilla y celdas que ocupan varias columnas</span></div>
+<div class="row"><span class="key">p-4 · mx-auto</span><span>La escala es <code>--spacing</code> × n: <code>4</code> = 1rem</span></div>
+<div class="row"><span class="key">size-10</span><span>Ancho y alto a la vez</span></div>
+<div class="row"><span class="key">max-w-3xl</span><span>Limita el ancho del contenido</span></div>
+<div class="row wide"><span class="keyset"><span class="key">relative</span><span class="key">absolute</span><span class="key">inset-0</span><span class="key">z-10</span></span><span>Posicionamiento y capas</span></div>
+</section>
+<section><h2><i>03</i>Texto y color</h2>
+<div class="row wide"><span class="keyset"><span class="key">text-lg</span><span class="key">font-semibold</span><span class="key">leading-7</span><span class="key">tracking-tight</span></span><span>Tamaño, peso, interlineado y espaciado</span></div>
+<div class="row"><span class="key">line-clamp-3</span><span>Corta el texto en tres líneas</span></div>
+<div class="row"><span class="key">text-balance</span><span>Reparte las líneas de un título</span></div>
+<div class="row"><span class="key">bg-sky-500/50</span><span>Color con opacidad: <code>/50</code></span></div>
+<div class="row wide"><span class="key">bg-linear-to-r from-sky-500 to-indigo-500</span><span>Degradado lineal</span></div>
+</section>
+<section><h2><i>04</i>Bordes y efectos</h2>
+<div class="row wide"><span class="keyset"><span class="key">border</span><span class="key">border-gray-200</span><span class="key">rounded-lg</span></span><span>Borde, su color y esquinas</span></div>
+<div class="row wide"><span class="keyset"><span class="key">shadow-md</span><span class="key">ring-2</span><span class="key">ring-sky-500</span></span><span>Sombra y anillo, útil para el foco</span></div>
+<div class="row wide"><span class="keyset"><span class="key">opacity-50</span><span class="key">blur-sm</span><span class="key">backdrop-blur-md</span></span><span>Opacidad y desenfoque</span></div>
+</section>
+</div>
+<div class="col">
+<section><h2><i>05</i>Responsive</h2>
+<div class="row wide"><span class="keyset"><span class="key">sm 40rem</span><span class="key">md 48rem</span><span class="key">lg 64rem</span><span class="key">xl 80rem</span><span class="key">2xl 96rem</span></span><span>Móvil primero: sin prefijo aplica a todo; <code>md:</code> de ese ancho en adelante</span></div>
+<div class="row wide"><span class="key">grid-cols-1 md:grid-cols-3</span><span>Una columna en móvil, tres desde <code>md</code></span></div>
+<div class="row wide"><span class="key">max-md:hidden</span><span>Aplica solo por debajo del breakpoint</span></div>
+<h3>Container queries</h3>
+<pre>&lt;div class="<i>@container</i>"&gt;
+  &lt;div class="flex flex-col <i>@md:flex-row</i>"&gt;
+&lt;/div&gt;</pre>
+<div class="row wide"><span class="keyset"><span class="key">@max-md:</span><span class="key">@container/main</span><span class="key">@lg/main:</span></span><span>Por debajo del tamaño · contenedores con nombre</span></div>
+</section>
+<section><h2><i>06</i>Variantes</h2>
+<div class="row wide"><span class="keyset"><span class="key">hover:</span><span class="key">focus-visible:</span><span class="key">active:</span><span class="key">disabled:</span></span><span>Estados. <code>hover:</code> solo aplica en dispositivos con hover</span></div>
+<div class="row wide"><span class="keyset"><span class="key">first:</span><span class="key">last:</span><span class="key">odd:</span><span class="key">empty:</span></span><span>Posición dentro de la lista</span></div>
+<div class="row wide"><span class="key">group-hover: · peer-invalid:</span><span>Según un padre con <code>group</code> o un hermano con <code>peer</code></span></div>
+<div class="row wide"><span class="keyset"><span class="key">has-[input]:</span><span class="key">not-first:</span><span class="key">*:</span></span><span>Según el contenido, negación e hijos directos</span></div>
+<div class="row wide"><span class="keyset"><span class="key">aria-expanded:</span><span class="key">data-[state=open]:</span></span><span>Según atributos ARIA o <code>data-*</code></span></div>
+<div class="row wide"><span class="keyset"><span class="key">dark:</span><span class="key">motion-reduce:</span><span class="key">pointer-coarse:</span></span><span>Preferencias y tipo de dispositivo</span></div>
+</section>
+<section><h2><i>07</i>Valores a medida</h2>
+<div class="row wide"><span class="keyset"><span class="key">w-[37rem]</span><span class="key">bg-[#bada55]</span></span><span>Valor arbitrario</span></div>
+<div class="row wide"><span class="key">bg-(--brand-color)</span><span>Variable CSS: paréntesis, no corchetes</span></div>
+<div class="row"><span class="key">flex!</span><span><code>!important</code>: el signo va al final</span></div>
+</section>
+<section><h2><i>08</i>Movimiento</h2>
+<div class="row wide"><span class="key">transition duration-200 ease-out</span><span>Suaviza cambios de color, sombra o transformación</span></div>
+<div class="row wide"><span class="keyset"><span class="key">hover:-translate-y-1</span><span class="key">hover:scale-105</span></span><span>Transformaciones al pasar el cursor</span></div>
+<div class="row wide"><span class="keyset"><span class="key">animate-spin</span><span class="key">animate-pulse</span><span class="key">motion-reduce:animate-none</span></span><span>Animaciones y su versión sin movimiento</span></div>
+</section>
+</div></div><footer><span>Tailwind CSS 4.3 · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 1 / 2</span></footer></div>
+<div class="page"><div class="strip"><span>[ Tailwind CSS 4.3 ]</span><span>elmerjacobo.dev</span></div>
+<div class="cols"><div class="col">
+<section><h2><i>09</i>Tema en CSS</h2>
+<pre>@import "tailwindcss";
+
+<i>@theme</i> {
+  --color-brand: oklch(0.72 0.18 45);
+  --font-display: "Sora", sans-serif;
+  --breakpoint-3xl: 120rem;
+}</pre>
+<p class="fine">Cada variable crea utilidades (<code>bg-brand</code>, <code>font-display</code>, <code>3xl:</code>) y queda disponible como <code>var(--color-brand)</code>.</p>
+<div class="row wide"><span class="keyset"><span class="key">--color-*</span><span class="key">--font-*</span><span class="key">--text-*</span><span class="key">--spacing</span><span class="key">--radius-*</span><span class="key">--shadow-*</span><span class="key">--breakpoint-*</span><span class="key">--ease-*</span><span class="key">--animate-*</span></span><span>Espacios de nombres principales</span></div>
+<h3>Dark mode con clase</h3>
+<pre><i>@custom-variant</i> dark (&amp;:where(.dark, .dark *));</pre>
+<p class="fine">Sin esta línea, <code>dark:</code> sigue la preferencia del sistema.</p>
+</section>
+<section><h2><i>10</i>Directivas</h2>
+<pre><i>@utility</i> content-auto {
+  content-visibility: auto;
+}
+<i>@utility</i> tab-* {
+  tab-size: --value(integer);
+}</pre>
+<div class="row"><span class="key">@utility</span><span>Utilidad propia que funciona con variantes</span></div>
+<div class="row"><span class="key">@variant</span><span>Aplica una variante dentro de tu CSS</span></div>
+<div class="row"><span class="key">@apply</span><span>Inserta utilidades en CSS propio</span></div>
+<div class="row"><span class="key">@reference</span><span>Para <code>@apply</code> en CSS modules, Vue o Svelte</span></div>
+<div class="row wide"><span class="key">@source "../node_modules/ui-lib"</span><span>Escanea rutas que no se detectan solas</span></div>
+<div class="row wide"><span class="key">@source not "../src/legacy"</span><span>Excluye una ruta del escaneo</span></div>
+<div class="row wide"><span class="key">@source inline("underline")</span><span>Genera una clase aunque no aparezca en el código</span></div>
+</section>
+<section><h2><i>11</i>Recetas</h2>
+<div class="row wide"><span class="key">grid place-items-center min-h-dvh</span><span>Centra en toda la pantalla</span></div>
+<div class="row wide"><span class="key">mx-auto max-w-5xl px-4</span><span>Contenedor de página</span></div>
+<div class="row wide"><span class="key">grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))]</span><span>Tarjetas que se acomodan solas</span></div>
+<div class="row wide"><span class="key">focus-visible:outline-2 outline-offset-2</span><span>Foco visible con teclado</span></div>
+<div class="row"><span class="key">sr-only</span><span>Oculta a la vista, no al lector de pantalla</span></div>
+<div class="row"><span class="key">truncate</span><span>Una línea con puntos suspensivos</span></div>
+</section>
+</div>
+<div class="col">
+<section><h2><i>12</i>Nuevo en 4.1 – 4.3</h2>
+<div class="row wide"><span class="keyset"><span class="key">scrollbar-thin</span><span class="key">scrollbar-none</span><span class="key">scrollbar-thumb-*</span><span class="key">scrollbar-gutter-stable</span></span><span>Estilos de scrollbar (4.3)</span></div>
+<div class="row wide"><span class="keyset"><span class="key">@container-size</span><span class="key">zoom-*</span><span class="key">tab-*</span></span><span>Consultas por alto, zoom y ancho del tabulador (4.3)</span></div>
+<div class="row wide"><span class="keyset"><span class="key">mauve</span><span class="key">olive</span><span class="key">mist</span><span class="key">taupe</span></span><span>Cuatro paletas neutras (4.2)</span></div>
+<div class="row wide"><span class="keyset"><span class="key">pbs-4</span><span class="key">mbe-2</span><span class="key">inline-full</span><span class="key">font-features-*</span></span><span>Propiedades lógicas y OpenType (4.2)</span></div>
+<div class="row wide"><span class="keyset"><span class="key">text-shadow-sm</span><span class="key">mask-*</span></span><span>Sombra de texto y máscaras (4.1)</span></div>
+</section>
+<section><h2><i>13</i>Si vienes de v3</h2>
+<div class="row wide"><span class="key">npx @tailwindcss/upgrade</span><span>Migra automáticamente; requiere Node 20+. Hazlo en una rama y revisa el diff</span></div>
+<div class="row"><span class="key">@tailwind …</span><span>Ahora es <code>@import "tailwindcss"</code></span></div>
+<div class="row wide"><span class="key">shadow → shadow-sm</span><span>Igual con <code>blur</code> y <code>rounded</code>; el antiguo <code>-sm</code> es <code>-xs</code></span></div>
+<div class="row wide"><span class="key">outline-none → outline-hidden</span><span><code>ring</code> pasa a <code>ring-3</code></span></div>
+<div class="row wide"><span class="key">bg-opacity-50</span><span>Ya no existe: usa <code>bg-black/50</code></span></div>
+<div class="row wide"><span class="key text">Bordes sin color</span><span>Ahora usan <code>currentColor</code>, no gris</span></div>
+<p class="fine">v4 requiere Safari 16.4, Chrome 111 o Firefox 128. Para navegadores más antiguos, quédate en 3.4.</p>
+</section>
+<section><h2><i>14</i>Errores comunes</h2>
+<div class="row wide"><span class="key text">Una clase dinámica no aparece</span><span><code>`bg-${color}-500`</code> no se detecta: escribe las clases completas en un mapa</span></div>
+<div class="row wide"><span class="key text">Clases que chocan</span><span>No pongas <code>flex</code> y <code>grid</code> juntas: aplica una según la condición</span></div>
+</section>
+<section><h2><i>15</i>Flujo recomendado</h2>
+<div class="step"><i>1</i><div><b>Tokens primero</b>Define colores y fuentes en <code>@theme</code>.</div></div>
+<div class="step"><i>2</i><div><b>Móvil primero</b>Estilos base y luego <code>md:</code>, <code>lg:</code>.</div></div>
+<div class="step"><i>3</i><div><b>Ordenar</b>Usa <code>prettier-plugin-tailwindcss</code> y el IntelliSense del editor.</div></div>
+</section>
+<div class="tip"><small>Tip</small><b>Componente antes que @apply</b><p>Si repites la misma lista de clases, extrae un componente. Deja <code>@apply</code> para estilos de terceros.</p></div>
+</div></div><footer><span>Tailwind CSS 4.3 · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 2 / 2</span></footer></div>
+</body></html>

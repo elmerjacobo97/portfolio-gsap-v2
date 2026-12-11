@@ -93,4 +93,20 @@ export const resources: readonly Resource[] = [
 		sizeKb: 303,
 		pages: 2,
 	},
+	{
+		slug: "tailwind-4-cheatsheet",
+		category: "Tailwind CSS",
+		title: {
+			es: "Tailwind CSS 4.3: guía rápida",
+			en: "Tailwind CSS 4.3: cheatsheet",
+		},
+		description: {
+			es: "Referencia rápida con instalación, utilidades, variantes, responsive, tema en CSS, migración desde v3 y lo nuevo de Tailwind CSS 4.3.",
+			en: "Quick reference with setup, utilities, variants, responsive design, CSS theming, migration from v3, and what is new in Tailwind CSS 4.3.",
+		},
+		tags: ["Utilities", "Responsive", "Theme", "v4"],
+		file: "/resources/tailwind-4-cheatsheet.pdf",
+		sizeKb: 319,
+		pages: 2,
+	},
 ];
