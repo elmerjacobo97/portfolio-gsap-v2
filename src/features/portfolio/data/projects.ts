@@ -38,9 +38,70 @@ export type Project = {
 
 export const projects: readonly Project[] = [
   {
-    slug: "forge",
+    slug: "cmac",
     category: "project",
     order: 2,
+    year: 2026,
+    client: { es: "Open source · Individual", en: "Open source · Individual" },
+    repoUrl: "https://github.com/elmerjacobo97/cmac",
+    stack: ["Rust", "CLI", "macOS", "Homebrew", "Agent Skills"],
+    role: { es: "Autor · Mantenedor", en: "Author · Maintainer" },
+    title: { es: "cmac", en: "cmac" },
+    tagline: {
+      es: "Mira qué llena el disco de tu Mac y límpialo con cuidado.",
+      en: "See what fills your Mac's disk and clean it safely.",
+    },
+    summary: {
+      es: "Herramienta de terminal en desarrollo que muestra qué ocupa espacio, limpia con tu confirmación y desinstala apps junto con los archivos que dejan.",
+      en: "A terminal tool in development that shows what takes up space, cleans with your approval, and uninstalls apps along with the files they leave behind.",
+    },
+    metrics: [
+      { value: "Rust", label: { es: "lenguaje", en: "language" } },
+      { value: "macOS", label: { es: "plataforma", en: "platform" } },
+      { value: "MIT", label: { es: "licencia", en: "license" } },
+    ],
+    cover: {
+      src: "/images/projects/cmac.webp",
+      width: 1440,
+      height: 900,
+      alt: {
+        es: "Repositorio de cmac en GitHub en modo oscuro con su código, descripción y versiones",
+        en: "cmac repository on GitHub in dark mode with its code, description, and releases",
+      },
+    },
+    gallery: [],
+    body: [
+      {
+        kind: "heading",
+        text: { es: "Qué hace", en: "What it does" },
+      },
+      {
+        kind: "list",
+        items: [
+          {
+            es: "Analiza carpetas y agrupa el espacio recuperable por categoría y nivel de riesgo.",
+            en: "Analyzes folders and groups reclaimable space by category and risk level.",
+          },
+          {
+            es: "No borra nada sin --apply y lo que quita va a la Papelera.",
+            en: "Removes nothing without --apply, and removed items go to the Trash.",
+          },
+          {
+            es: "Desinstala apps con sus archivos residuales y encuentra duplicados.",
+            en: "Uninstalls apps with their leftover files and finds duplicates.",
+          },
+          {
+            es: "Responde en JSON e incluye una skill para asistentes de IA.",
+            en: "Outputs JSON and ships a skill for AI assistants.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "forge",
+    category: "project",
+    order: 3,
     year: 2026,
     client: { es: "Open source · InsForge", en: "Open source · InsForge" },
     liveUrl: "https://forge.elmerjacobo.dev/",
@@ -139,7 +200,7 @@ export const projects: readonly Project[] = [
   {
     slug: "spec-flow-skills",
     category: "project",
-    order: 3,
+    order: 4,
     year: 2026,
     client: { es: "Open source · Individual", en: "Open source · Individual" },
     repoUrl: "https://github.com/elmerjacobo97/spec-flow-skills",
@@ -215,7 +276,7 @@ export const projects: readonly Project[] = [
   {
     slug: "tech-architecture-skills",
     category: "project",
-    order: 4,
+    order: 5,
     year: 2026,
     client: { es: "Open source · Individual", en: "Open source · Individual" },
     repoUrl: "https://github.com/elmerjacobo97/tech-architecture-skills",
@@ -258,7 +319,7 @@ export const projects: readonly Project[] = [
   {
     slug: "driftwatch",
     category: "project",
-    order: 5,
+    order: 6,
     year: 2026,
     client: { es: "Open source · Individual", en: "Open source · Individual" },
     liveUrl: "https://www.npmjs.com/package/@codigoconelmer/driftwatch",
