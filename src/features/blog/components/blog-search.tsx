@@ -4,13 +4,7 @@ import { Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { PLACEMENTS, placement } from "./post-placement";
-
-function normalize(value: string) {
-	return value
-		.toLocaleLowerCase()
-		.normalize("NFD")
-		.replace(/[\u0300-\u036f]/g, "");
-}
+import { normalizeText } from "@/shared/lib/text";
 
 export function BlogSearch({
 	children,
@@ -37,7 +31,7 @@ export function BlogSearch({
 		const root = rootRef.current;
 		if (!root) return;
 
-		const normalizedQuery = normalize(query.trim());
+		const normalizedQuery = normalizeText(query.trim());
 		const cards = Array.from(
 			root.querySelectorAll<HTMLElement>("[data-post-search]"),
 		);
@@ -47,7 +41,7 @@ export function BlogSearch({
 			const matches =
 				(!category || card.dataset.postCategory === category) &&
 				(!normalizedQuery ||
-					normalize(card.dataset.postSearch ?? "").includes(normalizedQuery));
+					normalizeText(card.dataset.postSearch ?? "").includes(normalizedQuery));
 			card.hidden = !matches;
 			card.setAttribute("aria-hidden", String(!matches));
 			if (!matches) continue;
