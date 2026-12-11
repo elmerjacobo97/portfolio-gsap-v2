@@ -37,7 +37,7 @@ export function Resources({
 						<div className="mt-10 flex justify-center">
 							<ArrowLink
 								href={`/${locale}/resources`}
-								tone="action"
+								tone="outline"
 								analyticsEvent="resource_view"
 								analyticsSource="view-all"
 							>
