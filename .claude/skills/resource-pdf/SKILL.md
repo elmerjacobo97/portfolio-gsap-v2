@@ -19,7 +19,11 @@ Needs Google Chrome, `pdfinfo` and `pdftoppm` (poppler).
 
 ## Content first
 
-A cheatsheet is only worth downloading if every line works when typed. Verify commands, flags, shortcuts and config keys against the installed CLI (`--help`) or current official docs (`ctx7`, see `~/.claude/rules/context7.md`). Drop what you cannot verify, and say in the final report what stayed unchecked. Note the version covered in the hero.
+A cheatsheet is only worth downloading if every line works when typed. Verify commands, flags, shortcuts and config keys before writing them, in this order. Drop what you cannot verify, and say in the final report what stayed unchecked. Note the version covered in the hero.
+
+1. **Context7 first** for any library, framework, CLI or cloud service. Call `resolve-library-id` (for example `Docker`, `Docker Compose`), then `query-docs` with one narrow question per call, passing `language` when it applies. Context7 beats memory and web search because training data goes stale. If it has no match or errors, say so in the report.
+2. **`/modern-web-guidance`** when the topic is HTML, CSS or client-side JavaScript (dialogs, popovers, container queries, view transitions, forms, accessibility, Core Web Vitals and similar). Run it before writing any web-platform entry.
+3. **The installed CLI** (`<tool> --help`, `<tool> <command> --help`) to confirm that each flag exists in the version you are documenting. This checks the flag, not what the command does: Context7 covers that. In zsh, loop over flags with `${=var}` or the list is not split.
 
 - Written in Spanish; code and product names stay as they are.
 - Select, don't dump: what someone looks up while working. Descriptions fit in one or two lines.
