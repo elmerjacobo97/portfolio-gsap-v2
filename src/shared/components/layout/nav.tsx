@@ -102,14 +102,14 @@ export function Nav({
               the 24px minimum touch target (axe: target-size). */}
 					<TransitionLink
 						href={`/${locale}`}
-						className="group col-span-6 inline-flex w-fit items-center py-1 xl:col-span-2"
+						className="group col-span-6 inline-flex w-fit items-center py-1 xl:col-span-1"
 					>
 						<BrandMark />
 					</TransitionLink>
 
 					<nav
 						aria-label="Primary"
-						className="relative z-10 col-span-6 hidden justify-center gap-3 xl:col-span-7 xl:flex"
+						className="relative z-10 col-span-6 hidden justify-center xl:col-span-9 xl:flex 2xl:gap-3"
 					>
 						{links.map((link) => (
 							<TransitionLink
@@ -117,7 +117,7 @@ export function Nav({
 								href={link.href}
 								aria-current={isActive(link.href) ? "location" : undefined}
 								className={cn(
-									"u-label hover:text-accent focus-visible:text-accent inline-flex items-center px-3 py-3 tracking-[0.16em] text-[0.75rem] whitespace-nowrap transition-colors duration-200",
+									"u-label hover:text-accent focus-visible:text-accent inline-flex items-center px-2 py-3 tracking-[0.12em] text-[0.75rem] 2xl:px-3 2xl:tracking-[0.16em] whitespace-nowrap transition-colors duration-200",
 									isActive(link.href)
 										? "text-accent"
 										: link.highlight
@@ -139,7 +139,7 @@ export function Nav({
 						))}
 					</nav>
 
-					<div className="col-span-6 flex items-center justify-end gap-4 xl:col-span-3">
+					<div className="col-span-6 flex items-center justify-end gap-4 xl:col-span-2">
 						<LocaleSwitcher locale={locale} label={switchLabel} />
 						<ThemeToggle
 							label={themeLabel}

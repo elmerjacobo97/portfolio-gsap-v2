@@ -274,27 +274,27 @@ function HeroView({
 					</div>
 				</div>
 
-				<div className="hero-artifact border-rule bg-surface-inset order-3 col-span-12 mt-10 border lg:order-none lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:mt-10 lg:self-start">
+				<div className="hero-artifact border-rule bg-surface-inset order-3 col-span-12 mt-10 border lg:order-none lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:mt-10 lg:self-start">
 					<div className="border-rule flex items-center justify-between border-b px-4 py-3">
 						<span className="u-label text-accent">{dict.artifactLabel}</span>
 						<span className="u-label text-text-muted">{dict.artifactKind}</span>
 					</div>
-					<ol className="grid grid-cols-2 md:grid-cols-4">
+					<ol className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
 						{dict.artifactSteps.map((step, index) => (
 							<li
 								key={step}
-								className="hero-artifact-step border-rule flex flex-col border-r border-b p-4 last:border-r-0 md:border-b-0"
+								className="hero-artifact-step border-rule flex flex-col border-r border-b p-3 last:border-r-0 md:border-b-0 lg:border-b lg:even:border-r-0 lg:nth-[n+3]:border-b-0 xl:border-b-0 xl:even:border-r xl:last:border-r-0"
 							>
-								<span className="u-label text-outline block">
-									{String(index + 1).padStart(2, "0")}
-								</span>
-								<span className="mt-8 flex items-end justify-between gap-3">
-									<span className="u-meta">{step}</span>
+								<span className="flex items-center justify-between gap-2">
+									<span className="u-label text-outline">
+										{String(index + 1).padStart(2, "0")}
+									</span>
 									<span
 										aria-hidden
-										className="bg-accent-fill border-on-accent mb-0.5 block size-2 shrink-0 rounded-full border"
+										className="bg-accent-fill border-on-accent block size-2 shrink-0 rounded-full border"
 									/>
 								</span>
+								<span className="u-meta mt-8">{step}</span>
 							</li>
 						))}
 					</ol>
