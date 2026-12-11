@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Git: cómo arreglar errores · elmerjacobo.dev</title><link rel="stylesheet" href="cheatsheet.css"></head>
+<body class="roomy">
+<div class="page"><header class="hero"><div class="top"><span>[ Referencia rápida · 2.56 · Español ]</span><span>elmerjacobo.dev</span></div><h1>Git</h1><p>Lo de cada día y cómo arreglar lo que salió mal.</p></header>
+<div class="cols"><div class="col">
+<section><h2><i>01</i>Configurar una vez</h2>
+<div class="row wide"><span class="key">git config --global user.name "Tu Nombre"</span><span>Y lo mismo con <code>user.email</code></span></div>
+<div class="row wide"><span class="key">git config --global init.defaultBranch main</span><span>Rama inicial de los repos nuevos</span></div>
+<div class="row wide"><span class="key">git config --global push.autoSetupRemote true</span><span><code>git push</code> funciona en ramas nuevas sin <code>-u</code></span></div>
+</section>
+<section><h2><i>02</i>Día a día</h2>
+<div class="row"><span class="key">git status -sb</span><span>Qué cambió, en corto</span></div>
+<div class="row"><span class="key">git add -p</span><span>Elige trozo por trozo qué entra al commit</span></div>
+<div class="row wide"><span class="key">git commit -m "fix: mensaje"</span><span>Guarda lo preparado</span></div>
+<div class="row wide"><span class="key">git switch -c mi-rama</span><span>Crea una rama y se cambia a ella</span></div>
+<div class="row"><span class="key">git switch -</span><span>Vuelve a la rama anterior</span></div>
+<div class="row wide"><span class="key">git pull --rebase</span><span>Trae cambios sin crear un merge</span></div>
+<div class="row"><span class="key">git push</span><span>Sube tus commits</span></div>
+<div class="row wide"><span class="key">git log --oneline --graph --all</span><span>Historial de todas las ramas</span></div>
+<div class="row wide"><span class="key">git diff --staged</span><span>Revisa lo que vas a confirmar</span></div>
+</section>
+<section><h2><i>03</i>Ramas</h2>
+<div class="row wide"><span class="key">git branch -vv</span><span>Ramas locales y a qué remota siguen</span></div>
+<div class="row wide"><span class="key">git merge mi-rama</span><span>Integra esa rama en la actual</span></div>
+<div class="row wide"><span class="key">git branch -m nuevo-nombre</span><span>Renombra la rama actual</span></div>
+<div class="row wide"><span class="key">git branch -d mi-rama</span><span>Borra la rama; se niega si no está integrada</span></div>
+<div class="row wide"><span class="key">git push origin --delete mi-rama</span><span>Borra la rama en el remoto</span></div>
+<div class="row wide"><span class="key">git fetch --prune</span><span>Olvida las ramas que ya no existen en el remoto</span></div>
+</section>
+<section><h2><i>04</i>Mirar sin cambiar</h2>
+<div class="row wide"><span class="key">git show &lt;hash&gt;</span><span>Qué hizo un commit</span></div>
+<div class="row wide"><span class="key">git diff main...mi-rama</span><span>Lo que aporta tu rama desde que salió de <code>main</code></span></div>
+</section>
+</div>
+<div class="col">
+<section><h2><i>05</i>Deshacer antes del commit</h2>
+<div class="row wide"><span class="key text">Quiero descartar cambios de un archivo</span><span><code>git restore archivo</code> · <b>se pierden</b></span></div>
+<div class="row wide"><span class="key text">Hice add de más</span><span><code>git restore --staged archivo</code></span></div>
+<div class="row wide"><span class="key text">Sobran archivos nuevos</span><span><code>git clean -n</code> muestra, <code>git clean -fd</code> <b>borra para siempre</b></span></div>
+<div class="row wide"><span class="key text">Necesito cambiar de rama ya</span><span><code>git stash -u</code> guarda todo; <code>git stash pop</code> lo devuelve</span></div>
+</section>
+<section><h2><i>06</i>Deshacer commits</h2>
+<div class="row wide"><span class="key text">Escribí mal el mensaje</span><span><code>git commit --amend -m "nuevo"</code></span></div>
+<div class="row wide"><span class="key text">Olvidé un archivo</span><span><code>git add archivo</code> y <code>git commit --amend --no-edit</code></span></div>
+<div class="row wide"><span class="key text">Quiero deshacer el commit, no los cambios</span><span><code>git reset --soft HEAD~1</code></span></div>
+<div class="row wide"><span class="key text">Quiero tirar el commit y sus cambios</span><span><code>git reset --hard HEAD~1</code> · <b>borra lo no guardado</b></span></div>
+<div class="row wide"><span class="key text">Ya lo subí y está mal</span><span><code>git revert &lt;hash&gt;</code> crea un commit que lo anula</span></div>
+<p class="fine"><code>amend</code> y <code>reset</code> reescriben la historia: úsalos en commits que aún no compartiste.</p>
+</section>
+<section><h2><i>07</i>Stash</h2>
+<div class="row wide"><span class="key">git stash push -u -m "idea"</span><span>Guarda con nombre, incluidos archivos nuevos</span></div>
+<div class="row wide"><span class="key">git stash list</span><span>Lo que tienes guardado</span></div>
+<div class="row wide"><span class="key">git stash apply stash@{1}</span><span>Aplica uno sin sacarlo de la lista</span></div>
+<div class="row wide"><span class="key">git stash drop stash@{1}</span><span><b>Lo elimina</b></span></div>
+</section>
+<section><h2><i>08</i>Versiones</h2>
+<div class="row wide"><span class="key">git tag -a v1.0.0 -m "v1.0.0"</span><span>Marca una versión</span></div>
+<div class="row wide"><span class="key">git push origin v1.0.0</span><span>Los tags no suben con un <code>push</code> normal</span></div>
+</section>
+<div class="tip"><small>Regla de oro</small><b>Si hiciste commit, casi seguro se recupera</b><p>Lo que nunca llegó a un commit o a un stash no vuelve con <code>reflog</code>.</p></div>
+</div></div><footer><span>Git · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 1 / 2</span></footer></div>
+<div class="page"><div class="strip"><span>[ Git ]</span><span>elmerjacobo.dev</span></div>
+<div class="cols"><div class="col">
+<section><h2><i>09</i>Commit en la rama equivocada</h2>
+<h3>La rama correcta no existe</h3>
+<pre># estás en main, con el árbol limpio
+git branch <i>mi-rama</i>
+git reset --hard <i>HEAD~1</i>
+git switch mi-rama</pre>
+<h3>La rama correcta ya existe</h3>
+<pre># también con el árbol limpio
+git switch mi-rama
+git cherry-pick <i>main</i>
+git switch main
+git reset --hard <i>HEAD~1</i></pre>
+</section>
+<section><h2><i>10</i>Recuperar lo perdido</h2>
+<div class="row"><span class="key">git reflog</span><span>Dónde estuvo <code>HEAD</code>, incluso tras un <code>reset</code></span></div>
+<div class="row wide"><span class="key">git branch rescate HEAD@{1}</span><span>Crea una rama en el punto anterior</span></div>
+<div class="row wide"><span class="key">git restore --source=HEAD~1 archivo</span><span>Trae un archivo como estaba un commit atrás</span></div>
+</section>
+<section><h2><i>11</i>Conflictos</h2>
+<div class="row"><span class="key">git status</span><span>Lista los archivos en conflicto</span></div>
+<p class="fine">Edita, quita las marcas <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> <code>=======</code> <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> y haz <code>git add</code>.</p>
+<div class="row wide"><span class="keyset"><span class="key">git merge --continue</span><span class="key">git rebase --continue</span></span><span>Sigue una vez resuelto</span></div>
+<div class="row wide"><span class="keyset"><span class="key">git merge --abort</span><span class="key">git rebase --abort</span></span><span>Vuelve a como estabas antes</span></div>
+<div class="row wide"><span class="keyset"><span class="key">git restore --ours f</span><span class="key">git restore --theirs f</span></span><span>Toma una versión entera. En un <code>rebase</code> se invierten: <code>theirs</code> es tu commit</span></div>
+</section>
+<section><h2><i>12</i>Ordenar antes del PR</h2>
+<pre># corrige un commit anterior de tu rama
+git add archivo
+git commit <i>--fixup</i> &lt;hash&gt;
+git rebase -i <i>--autosquash</i> &lt;hash&gt;~1</pre>
+<p class="fine">Se abre el editor con el orden ya armado: guarda y cierra.</p>
+<div class="row wide"><span class="key">git rebase main</span><span>Pone tu rama encima del <code>main</code> actual</span></div>
+</section>
+<section><h2><i>13</i>Mensajes comunes</h2>
+<div class="row wide"><span class="key text">detached HEAD</span><span><code>git switch -c nueva</code> conserva lo que hiciste sin rama</span></div>
+<div class="row wide"><span class="key text">local changes would be overwritten</span><span>Haz commit o <code>git stash -u</code> antes de cambiar</span></div>
+<div class="row wide"><span class="key text">not a git repository</span><span>Entra en la carpeta del proyecto o usa <code>git init</code></span></div>
+</section>
+</div>
+<div class="col">
+<section><h2><i>14</i>Subí algo que no debía</h2>
+<div class="row wide"><span class="key text">Una clave o un .env</span><span><b>Primero cambia la clave</b>: borrarla del repo no la hace secreta otra vez</span></div>
+<pre>echo ".env" &gt;&gt; .gitignore
+git rm <i>--cached</i> .env
+git add .gitignore
+git commit -m "chore: stop tracking .env"</pre>
+<p class="fine">Sigue en el historial. Para borrarlo de ahí existe <code>git filter-repo</code> (herramienta aparte).</p>
+</section>
+<section><h2><i>15</i>Push rechazado</h2>
+<div class="row wide"><span class="key">git pull --rebase</span><span>Alguien subió antes: trae y vuelve a hacer <code>push</code></span></div>
+<div class="row wide"><span class="key">git push --force-with-lease</span><span>Tras reescribir tu rama; se niega si hay trabajo ajeno que no viste</span></div>
+</section>
+<section><h2><i>16</i>Encontrar el culpable</h2>
+<div class="row wide"><span class="key">git log -S "texto" --oneline</span><span>Commits que añadieron o quitaron ese texto</span></div>
+<div class="row wide"><span class="key">git blame -L 10,20 archivo</span><span>Quién tocó esas líneas</span></div>
+<pre>git bisect start
+git bisect <i>bad</i>            # hoy falla
+git bisect <i>good</i> &lt;hash&gt;    # aquí funcionaba
+# prueba, marca good o bad, y repite
+git bisect reset</pre>
+</section>
+<section><h2><i>17</i>Nuevo en 2.54 – 2.56</h2>
+<div class="row wide"><span class="key">git history reword &lt;commit&gt;</span><span>Cambia el mensaje de un commit anterior. <code>history</code> es experimental</span></div>
+<div class="row wide"><span class="key">git add --resolved</span><span>Prepara los conflictos ya resueltos (2.56)</span></div>
+<div class="row wide"><span class="key">git history fixup &lt;commit&gt;</span><span>Mete lo preparado en un commit anterior, sin <code>rebase -i</code></span></div>
+<p class="fine">Mira tu versión con <code>git --version</code>.</p>
+</section>
+<section><h2><i>18</i>Flujo por cada cambio</h2>
+<div class="step"><i>1</i><div><b>Parte de lo último</b><div class="keys"><span class="key">git switch main</span><span class="key">git pull --rebase</span></div></div></div>
+<div class="step"><i>2</i><div><b>Trabaja en una rama</b><div class="keys"><span class="key">git switch -c fix/login</span></div></div></div>
+<div class="step"><i>3</i><div><b>Commits pequeños</b><div class="keys"><span class="key">git add -p</span><span class="key">git commit</span></div></div></div>
+<div class="step"><i>4</i><div><b>Sube y abre el PR</b><div class="keys"><span class="key">git push</span></div></div></div>
+</section>
+</div></div><footer><span>Git · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 2 / 2</span></footer></div>
+</body></html>

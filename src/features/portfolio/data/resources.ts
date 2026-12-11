@@ -125,4 +125,36 @@ export const resources: readonly Resource[] = [
 		sizeKb: 302,
 		pages: 2,
 	},
+	{
+		slug: "cmac-cheatsheet",
+		category: "cmac",
+		title: {
+			es: "cmac: libera espacio en tu Mac",
+			en: "cmac: free up space on your Mac",
+		},
+		description: {
+			es: "Referencia rápida de cmac para ver qué llena el disco, limpiar con confirmación, desinstalar apps y deshacer cambios desde la terminal.",
+			en: "Quick cmac reference to see what fills your disk, clean with confirmation, uninstall apps, and undo changes from the terminal.",
+		},
+		tags: ["macOS", "CLI", "Disk cleanup", "Open source"],
+		file: "/resources/cmac-cheatsheet.pdf",
+		sizeKb: 307,
+		pages: 2,
+	},
+	{
+		slug: "git-cheatsheet",
+		category: "Git",
+		title: {
+			es: "Git: cómo arreglar errores",
+			en: "Git: how to fix mistakes",
+		},
+		description: {
+			es: "Lo de cada día y qué hacer cuando algo sale mal: deshacer, recuperar commits, conflictos, claves subidas y push rechazado.",
+			en: "Everyday commands and what to do when things go wrong: undoing, recovering commits, conflicts, leaked keys and rejected pushes. In Spanish.",
+		},
+		tags: ["Git", "CLI", "Cheatsheet"],
+		file: "/resources/git-cheatsheet.pdf",
+		sizeKb: 294,
+		pages: 2,
+	},
 ];

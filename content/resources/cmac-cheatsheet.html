@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>cmac: libera espacio en tu Mac · elmerjacobo.dev</title><link rel="stylesheet" href="cheatsheet.css"></head>
+<body class="roomy">
+<div class="page"><header class="hero"><div class="top"><span>[ Referencia rápida · 0.7 · Español ]</span><span>elmerjacobo.dev</span></div><h1>cmac</h1><p>Mira qué llena el disco de tu Mac y límpialo con cuidado, desde la terminal.</p><div class="facts"><span>macOS</span><span>Open source · MIT</span><span>github.com/elmerjacobo97/cmac</span></div></header>
+<div class="cols"><div class="col">
+<section><h2><i>01</i>Instalar</h2>
+<div class="row wide"><span class="key">brew install elmerjacobo97/tap/cmac</span><span>Con Homebrew; también configura el autocompletado</span></div>
+<p class="fine">Sin Homebrew, usa el script <code>install.sh</code> del repositorio. Da <b>Acceso total al disco</b> a tu terminal (Ajustes del Sistema › Privacidad y seguridad); sin él los tamaños salen incompletos.</p>
+</section>
+<section><h2><i>02</i>Diagnosticar <span class="alias">· solo lee</span></h2>
+<div class="row"><span class="key">cmac status</span><span>Disco, memoria, CPU y cuánto puedes liberar</span></div>
+<div class="row"><span class="key">cmac stats</span><span>Espacio recuperable por categoría y riesgo</span></div>
+<div class="row wide"><span class="key">cmac stats --projects ~/Code</span><span>Incluye <code>node_modules</code>, <code>target/</code>, <code>.next</code> y builds de tus proyectos</span></div>
+<div class="row wide"><span class="key">cmac scan ~ --depth 1</span><span>Qué ocupa más en una carpeta</span></div>
+<div class="row wide"><span class="key">cmac apps --unused-days 90</span><span>Apps que no usas hace 90 días, con su peso</span></div>
+</section>
+<pre>$ cmac stats        # <i>ejemplo, resumido</i>
+ 12.4 GB  review  ~/.cache        dot-cache
+  6.4 GB  <i>safe</i>    Gradle cache    gradle-cache
+  3.5 GB  <i>safe</i>    App caches      user-caches
+ <i>Safe to clean 10.4 GB · Needs review 18.5 GB</i></pre>
+<section><h2><i>03</i>Explorar en pantalla</h2>
+<div class="row wide"><span class="key">cmac scan ~ -i</span><span>Recorre carpetas y marca qué mandar a la Papelera (0.7)</span></div>
+<div class="row"><span class="keyset"><span class="key">↑</span><span class="key">↓</span></span><span>Moverte</span></div>
+<div class="row"><span class="keyset"><span class="key">→</span><span class="key">←</span></span><span>Entrar o volver</span></div>
+<div class="row"><span class="key">Espacio</span><span>Marcar o desmarcar</span></div>
+<div class="row"><span class="keyset"><span class="key">d</span><span class="key">q</span></span><span>Revisar y confirmar · salir sin cambios</span></div>
+</section>
+<section><h2><i>04</i>¿Qué comando uso?</h2>
+<div class="row wide"><span class="key text">“Me quedé sin espacio”</span><span><code>cmac stats</code> y luego <code>cmac clean</code></span></div>
+<div class="row wide"><span class="key text">“Tengo muchos proyectos viejos”</span><span><code>cmac stats --projects ~/Code</code></span></div>
+<div class="row wide"><span class="key text">“Docker y Xcode pesan mucho”</span><span><code>cmac prune</code></span></div>
+</section>
+</div>
+<div class="col">
+<section><h2><i>05</i>Limpiar</h2>
+<pre>$ cmac clean              # <i>solo muestra el plan</i>
+$ cmac clean <i>--apply</i>      # confirma y a la Papelera</pre>
+<p class="fine">Sin <code>--apply</code> no se borra nada. Vacía la Papelera para recuperar el espacio.</p>
+<div class="row"><span class="key">cmac clean -i</span><span>Marca en pantalla qué limpiar</span></div>
+<div class="row wide"><span class="key">cmac clean --ids c-…,c-… --apply</span><span>Solo los elementos que elegiste del plan</span></div>
+<div class="row wide"><span class="key">cmac clean -c homebrew-cache</span><span>Solo una categoría; los id salen en <code>cmac stats</code></span></div>
+<div class="row wide"><span class="key">cmac clean --projects ~/Code --older-than-days 30</span><span>Limpia builds sin tocar proyectos recientes</span></div>
+</section>
+<section><h2><i>06</i>Niveles de riesgo</h2>
+<div class="row"><span class="key">safe</span><span>Se regenera solo: cachés, logs y builds. Es lo que limpia <code>cmac clean</code></span></div>
+<div class="row"><span class="key">review</span><span>Puede tener algo que te importe (Descargas, modelos en <code>~/.cache</code>). Solo si lo nombras con <code>-c</code></span></div>
+<p class="fine">Las copias de iOS, los archivos de Xcode y los datos de Docker no se borran: cmac te indica la herramienta correcta.</p>
+</section>
+<section><h2><i>07</i>Categorías útiles</h2>
+<div class="row wide"><span class="keyset"><span class="key">user-caches</span><span class="key">user-logs</span><span class="key">homebrew-cache</span><span class="key">npm-cache</span><span class="key">cargo-cache</span><span class="key">uv-cache</span></span><span><code>safe</code>: apps, logs y gestores de paquetes</span></div>
+<div class="row wide"><span class="keyset"><span class="key">dot-cache</span><span class="key">downloads</span><span class="key">pnpm-store</span><span class="key">local-ai-models</span><span class="key">simulators</span><span class="key">trash</span></span><span><code>review</code>: míralas antes de tocar</span></div>
+</section>
+<section><h2><i>08</i>Selector en pantalla</h2>
+<p class="fine">Se abre añadiendo <code>-i</code> a <code>clean</code>, <code>uninstall</code>, <code>large</code>, <code>dupes</code> y otros.</p>
+<div class="row"><span class="keyset"><span class="key">Espacio</span><span class="key">a</span></span><span>Marcar uno · marcar todos los <code>safe</code> visibles</span></div>
+<div class="row"><span class="keyset"><span class="key">/</span><span class="key">s</span><span class="key">o</span></span><span>Buscar · ordenar · invertir</span></div>
+<div class="row"><span class="keyset"><span class="key">Enter</span><span class="key">q</span></span><span>Continuar a la confirmación · salir</span></div>
+</section>
+<div class="tip"><small>Tip</small><b>Empieza por leer</b><p><code>cmac stats</code> no cambia nada. Míralo antes de limpiar y sabrás dónde está el espacio.</p></div>
+</div></div><footer><span>cmac · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 1 / 2</span></footer></div>
+<div class="page"><div class="strip"><span>[ cmac ]</span><span>elmerjacobo.dev</span></div>
+<div class="cols"><div class="col">
+<section><h2><i>09</i>Desinstalar apps</h2>
+<div class="row wide"><span class="key">cmac uninstall slack</span><span>Plan: la app más sus archivos en <code>~/Library</code></span></div>
+<div class="row wide"><span class="key">cmac uninstall slack --apply</span><span>Lo mueve a la Papelera. La app debe estar cerrada</span></div>
+<div class="row wide"><span class="key">cmac uninstall -i</span><span>Elige apps y archivos en pantalla</span></div>
+<div class="row wide"><span class="key">cmac uninstall --orphans</span><span>Restos de apps ya borradas. Revísalos y elige con <code>--ids</code></span></div>
+</section>
+<section><h2><i>10</i>Archivos grandes y repetidos</h2>
+<div class="row wide"><span class="key">cmac large ~ --min-size 1GB</span><span>Los archivos más pesados</span></div>
+<div class="row wide"><span class="key">cmac dupes ~/Downloads ~/Documents</span><span>Duplicados idénticos; siempre conserva una copia</span></div>
+<div class="row wide"><span class="key">cmac installer</span><span>Instaladores <code>.dmg</code> y <code>.pkg</code> olvidados en Descargas y Escritorio</span></div>
+<p class="fine">Son tus archivos: para borrar en <code>large</code> e <code>installer</code> hay que indicar <code>--ids</code> junto con <code>--apply</code>.</p>
+</section>
+<section><h2><i>11</i>Herramientas de terminal</h2>
+<div class="row wide"><span class="key">cmac tools</span><span>Lo instalado con Homebrew, <code>npm -g</code>, <code>uv</code>, <code>pipx</code> y <code>cargo</code>, con su peso</span></div>
+<div class="row wide"><span class="key">cmac tools qwen-code --apply</span><span>Desinstala el programa y conserva su configuración</span></div>
+<p class="fine">Lo quita su gestor de paquetes: <b>no pasa por la Papelera</b>.</p>
+</section>
+<section><h2><i>12</i>Limpieza de cada gestor</h2>
+<div class="row wide"><span class="key">cmac prune</span><span>Qué pueden limpiar Docker, pnpm, Homebrew y los simuladores</span></div>
+<div class="row wide"><span class="key">cmac prune --apply</span><span>Ejecuta las tareas <code>safe</code> tras escribir <code>prune</code>. <b>No hay Papelera</b></span></div>
+</section>
+<section><h2><i>13</i>Opciones comunes</h2>
+<div class="row"><span class="key">--apply</span><span>Ejecuta el plan; sin ella es una simulación</span></div>
+<div class="row"><span class="key">--ids</span><span>Limita a los elementos del plan que elegiste</span></div>
+<div class="row"><span class="key">-v</span><span>Lista todo, no solo lo principal</span></div>
+<div class="row"><span class="key">-y, --yes</span><span>No pregunta; necesaria fuera de una terminal</span></div>
+<div class="row"><span class="key">--permanent</span><span>Borra sin Papelera ni <code>undo</code>; pide escribir <code>delete</code></span></div>
+</section>
+</div>
+<div class="col">
+<section><h2><i>14</i>Deshacer e historial</h2>
+<div class="row wide"><span class="key">cmac undo</span><span>Muestra qué se puede recuperar de la última limpieza</span></div>
+<div class="row wide"><span class="key">cmac undo --apply</span><span>Lo devuelve a su lugar sin sobrescribir nada</span></div>
+<div class="row wide"><span class="key">cmac history</span><span>Qué se quitó, cuándo y cómo</span></div>
+<p class="fine">No recupera lo borrado con <code>--permanent</code> o <code>prune</code>, ni después de vaciar la Papelera.</p>
+</section>
+<section><h2><i>15</i>Procesos en segundo plano</h2>
+<div class="row"><span class="key">cmac agents</span><span>Qué arranca solo, quién lo instaló y qué está roto</span></div>
+<div class="row wide"><span class="key">cmac agents --apply</span><span>Quita los agentes rotos de tu usuario; nunca los del sistema</span></div>
+</section>
+<section><h2><i>16</i>Proteger rutas</h2>
+<pre># <i>~/.config/cmac/ignore</i>
+~/Downloads/installers
+~/Library/Developer/Xcode/DerivedData/MiApp</pre>
+<p class="fine">Una ruta por línea, sin comodines. cmac nunca borra lo que esté ahí.</p>
+</section>
+<section><h2><i>17</i>Con tu agente de IA</h2>
+<div class="row wide"><span class="key">cmac skill install</span><span>Instala la skill en <code>~/.claude/skills/cmac</code>. Luego pide “libera espacio en mi Mac”: pregunta antes de borrar</span></div>
+<div class="row"><span class="key">--json</span><span>Salida para scripts; disponible en los comandos</span></div>
+</section>
+<section><h2><i>18</i>Dudas comunes</h2>
+<div class="row wide"><span class="key text">Limpié y no gané espacio</span><span>Está en la Papelera: vacíala</span></div>
+<div class="row wide"><span class="key text">Los tamaños salen muy bajos</span><span>Falta el Acceso total al disco para tu terminal</span></div>
+<div class="row wide"><span class="key text">Se saltó algunos elementos</span><span>Hay un programa usándolos; ciérralo. <code>-v</code> los lista</span></div>
+</section>
+<section><h2><i>19</i>Flujo recomendado</h2>
+<div class="step"><i>1</i><div><b>Medir</b><div class="keys"><span class="key">cmac stats</span></div></div></div>
+<div class="step"><i>2</i><div><b>Planear y limpiar</b><div class="keys"><span class="key">cmac clean -i</span></div></div></div>
+<div class="step"><i>3</i><div><b>Comprobar y vaciar la Papelera</b><div class="keys"><span class="key">cmac history</span><span class="key">cmac undo</span></div></div></div>
+</section>
+</div></div><footer><span>cmac · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 2 / 2</span></footer></div>
+</body></html>
