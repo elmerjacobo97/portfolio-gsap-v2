@@ -117,6 +117,12 @@ const es = {
     closeLabel: "Cerrar vista previa",
     formatLabel: "PDF",
     pagesUnit: "págs.",
+    viewAllLabel: "Ver todos los recursos",
+    ogAlt: "Guías y cheatsheets en PDF de Elmer Jacobo: Claude Code, React, Next.js, Laravel y más",
+    searchLabel: "Buscar recursos",
+    searchPlaceholder: "Título, tecnología o etiqueta...",
+    clearSearch: "Limpiar búsqueda",
+    noResults: "No encontré recursos con esa búsqueda.",
   },
 
   testimonials: {
