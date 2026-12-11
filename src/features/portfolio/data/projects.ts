@@ -496,8 +496,8 @@ export const projects: readonly Project[] = [
     ],
     cover: {
       src: "/images/projects/tarjetly-showcase.webp",
-      width: 1586,
-      height: 992,
+      width: 1600,
+      height: 1000,
       alt: {
         es: "Landing de Tarjetly junto a una tarjeta digital mostrada en un teléfono",
         en: "Tarjetly landing page beside a digital card displayed on a phone",
