@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>TypeScript 7.0: guía rápida · elmerjacobo.dev</title><link rel="stylesheet" href="cheatsheet.css"></head>
+<body class="roomy">
+<div class="page"><header class="hero"><div class="top"><span>[ Referencia rápida · 7.0 · Español ]</span><span>elmerjacobo.dev</span></div><h1>TypeScript</h1><p>Tipos, narrowing, genéricos, tsconfig y lo que cambia con el compilador nativo.</p></header>
+<div class="cols"><div class="col">
+<section><h2><i>01</i>Compilador</h2>
+<div class="row wide"><span class="key">npm install -D typescript</span><span>Instala TypeScript 7 en el proyecto</span></div>
+<div class="row"><span class="key">npx tsc --init</span><span>Crea un <code>tsconfig.json</code></span></div>
+<div class="row"><span class="key">npx tsc --noEmit</span><span>Solo verifica tipos; ideal para CI</span></div>
+<div class="row"><span class="key">npx tsc --watch</span><span>Vuelve a verificar al guardar</span></div>
+<div class="row wide"><span class="key">npx tsc --showConfig</span><span>Muestra la configuración final que se aplica</span></div>
+</section>
+<section><h2><i>02</i>Tipos básicos</h2>
+<pre>let id: <i>string | number</i> = 1;
+let tags: <i>string[]</i> = ['ts'];
+let punto: <i>[number, number]</i> = [0, 0];
+let rol: <i>'admin' | 'user'</i> = 'user';</pre>
+<div class="row"><span class="key">unknown</span><span>Cualquier valor, pero obliga a comprobarlo antes de usarlo</span></div>
+<div class="row"><span class="key">any</span><span>Desactiva la verificación; evítalo</span></div>
+<div class="row"><span class="key">never</span><span>No puede ocurrir; sirve para casos exhaustivos</span></div>
+<div class="row"><span class="key">void</span><span>La función no devuelve un valor útil</span></div>
+</section>
+<section><h2><i>03</i>Objetos</h2>
+<pre><i>interface</i> User {
+  readonly id: string;
+  name: string;
+  email?: string;
+}
+<i>interface</i> Admin <i>extends</i> User { level: number }
+
+<i>type</i> Result =
+  | { ok: true; data: User }
+  | { ok: false; error: string };</pre>
+<p class="fine"><code>interface</code> para objetos que se extienden; <code>type</code> para uniones, tuplas y tipos derivados.</p>
+<div class="row wide"><span class="key">Record&lt;string, number&gt;</span><span>Diccionario con claves dinámicas</span></div>
+</section>
+<section><h2><i>04</i>Clases</h2>
+<pre>class Repo {
+  <i>#cache</i> = new Map&lt;string, string&gt;();
+  constructor(<i>private readonly</i> url: string) {}
+}</pre>
+<div class="row wide"><span class="keyset"><span class="key">private</span><span class="key">#campo</span></span><span><code>private</code> solo lo revisa el compilador; <code>#</code> también es privado al ejecutar</span></div>
+</section>
+</div>
+<div class="col">
+<section><h2><i>05</i>Narrowing</h2>
+<div class="row"><span class="key">typeof x</span><span>Primitivos: <code>'string'</code>, <code>'number'</code>…</span></div>
+<div class="row"><span class="key">instanceof Date</span><span>Instancias de una clase</span></div>
+<div class="row"><span class="key">'level' in user</span><span>Según una propiedad</span></div>
+<div class="row"><span class="key">Array.isArray(x)</span><span>Distingue arreglos</span></div>
+<pre>function isUser(x: unknown): <i>x is User</i> {
+  return typeof x === 'object' &amp;&amp; x !== null
+    &amp;&amp; 'id' in x &amp;&amp; 'name' in x;
+}</pre>
+<pre>type Shape =
+  | { kind: 'circle'; r: number }
+  | { kind: 'square'; side: number };
+
+function area(s: Shape): number {
+  switch (<i>s.kind</i>) {
+    case 'circle': return Math.PI * s.r ** 2;
+    case 'square': return s.side ** 2;
+    default: return s <i>satisfies never</i>;
+  }
+}</pre>
+<p class="fine">Si agregas una forma y no la manejas, el <code>default</code> marca error.</p>
+</section>
+<section><h2><i>06</i>Funciones y genéricos</h2>
+<pre>function first<i>&lt;T&gt;</i>(items: T[]): T | undefined {
+  return items[0];
+}
+
+function pluck<i>&lt;T, K extends keyof T&gt;</i>(
+  items: T[], key: K,
+): T[K][] {
+  return items.map((item) =&gt; item[key]);
+}</pre>
+<div class="row wide"><span class="key">&lt;T extends { id: string }&gt;</span><span>Restringe qué se puede pasar</span></div>
+<div class="row wide"><span class="key">&lt;const T&gt;</span><span>Infiere literales sin pedir <code>as const</code></span></div>
+<div class="row wide"><span class="key">NoInfer&lt;T&gt;</span><span>Ese parámetro no participa en la inferencia</span></div>
+</section>
+<section><h2><i>07</i>Módulos</h2>
+<div class="row wide"><span class="key">import type { User } from './user'</span><span>Importa solo el tipo; desaparece al compilar</span></div>
+<div class="row wide"><span class="key">declare module '*.svg'</span><span>Declara tipos para archivos o paquetes sin tipos (en un <code>.d.ts</code>)</span></div>
+<div class="row wide"><span class="key">declare global { … }</span><span>Amplía tipos globales como <code>Window</code></span></div>
+</section>
+</div></div><footer><span>TypeScript 7.0 · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 1 / 2</span></footer></div>
+<div class="page"><div class="strip"><span>[ TypeScript 7.0 ]</span><span>elmerjacobo.dev</span></div>
+<div class="cols"><div class="col">
+<section><h2><i>08</i>Utility types</h2>
+<div class="row wide"><span class="keyset"><span class="key">Partial&lt;T&gt;</span><span class="key">Required&lt;T&gt;</span><span class="key">Readonly&lt;T&gt;</span></span><span>Todo opcional · obligatorio · de solo lectura</span></div>
+<div class="row wide"><span class="keyset"><span class="key">Pick&lt;T, K&gt;</span><span class="key">Omit&lt;T, K&gt;</span></span><span>Toma o quita propiedades</span></div>
+<div class="row wide"><span class="keyset"><span class="key">Exclude&lt;U, E&gt;</span><span class="key">Extract&lt;U, E&gt;</span><span class="key">NonNullable&lt;T&gt;</span></span><span>Filtra miembros de una unión</span></div>
+<div class="row wide"><span class="keyset"><span class="key">ReturnType&lt;F&gt;</span><span class="key">Parameters&lt;F&gt;</span><span class="key">Awaited&lt;P&gt;</span></span><span>Extrae tipos de funciones y promesas</span></div>
+</section>
+<section><h2><i>09</i>Derivar tipos</h2>
+<pre>const ROLES = ['admin', 'user'] <i>as const</i>;
+type Role = <i>(typeof ROLES)[number]</i>;
+
+const routes = {
+  home: '/', blog: '/blog',
+} <i>satisfies Record&lt;string, `/${string}`&gt;</i>;
+type Route = <i>keyof typeof</i> routes;
+
+type Nullable&lt;T&gt; = <i>{ [K in keyof T]: T[K] | null }</i>;
+type Item&lt;T&gt; = T extends <i>(infer U)</i>[] ? U : T;
+type Event = <i>`on${Capitalize&lt;'save' | 'load'&gt;}`</i>;</pre>
+<p class="fine"><code>satisfies</code> valida la forma sin perder el tipo exacto del valor.</p>
+</section>
+<section><h2><i>10</i>tsconfig recomendado</h2>
+<pre>{
+  "compilerOptions": {
+    "target": "es2025",
+    "module": "esnext",
+    "moduleResolution": <i>"bundler"</i>,
+    "rootDir": "./src",
+    "types": [<i>"node"</i>],
+    "noEmit": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}</pre>
+<p class="fine">Para apps con bundler. Sin bundler (Node) usa <code>"module": "nodenext"</code> y quita <code>noEmit</code>. <code>types: ["node"]</code> requiere <code>@types/node</code>.</p>
+</section>
+<section><h2><i>11</i>Async y errores</h2>
+<pre>async function getUser(id: string): <i>Promise&lt;unknown&gt;</i> {
+  const res = await fetch(`/api/users/${id}`);
+  if (!res.ok) throw new Error(res.statusText);
+  return res.json();
+}
+
+try {
+  await getUser('1');
+} catch (<i>error</i>) {
+  if (error <i>instanceof Error</i>) console.log(error.message);
+}</pre>
+</section>
+</div>
+<div class="col">
+<section><h2><i>12</i>Nuevo en 7.0</h2>
+<div class="row wide"><span class="key text">Compilador nativo en Go</span><span>Builds completos entre 8 y 12 veces más rápidos, según Microsoft</span></div>
+<div class="row wide"><span class="keyset"><span class="key">--checkers 8</span><span class="key">--builders 4</span><span class="key">--singleThreaded</span></span><span>Controlan el paralelismo; por defecto hay 4 verificadores</span></div>
+<div class="row wide"><span class="key text">Sin API programática todavía</span><span>Herramientas como <code>typescript-eslint</code> necesitan TypeScript 6 en paralelo</span></div>
+<div class="row wide"><span class="key text">Editor por LSP y --watch nuevo</span><span>VS Code tiene una extensión dedicada para TypeScript 7</span></div>
+</section>
+<section><h2><i>13</i>Si vienes de 5.x</h2>
+<div class="row wide"><span class="key text">Nuevos valores por defecto</span><span><code>strict: true</code>, <code>module: esnext</code>, <code>types: []</code> y <code>rootDir: "./"</code></span></div>
+<div class="row wide"><span class="key text">Ya no se admiten</span><span><code>target: es5</code>, <code>baseUrl</code>, <code>moduleResolution: node</code>, <code>module: amd/umd</code></span></div>
+<div class="row wide"><span class="key">"@/*": ["./src/*"]</span><span><code>paths</code> ahora es relativo al <code>tsconfig</code>, sin <code>baseUrl</code></span></div>
+<div class="row wide"><span class="key">with { type: 'json' }</span><span>Reemplaza a <code>assert</code> en imports</span></div>
+<p class="fine">Pasa primero por TypeScript 6.0 y corrige sus avisos de obsolescencia.</p>
+</section>
+<section><h2><i>14</i>Errores comunes</h2>
+<div class="row wide"><span class="key text">“Cannot find name 'process'”</span><span>Añade <code>"types": ["node"]</code></span></div>
+<div class="row wide"><span class="key text">“Object is possibly 'undefined'”</span><span>Usa <code>?.</code>, <code>??</code> o comprueba antes</span></div>
+<div class="row wide"><span class="key text">Silenciar con as</span><span><code>as User</code> no valida nada: usa un type guard o un esquema como Zod</span></div>
+<div class="row wide"><span class="key text">Los tipos no existen al ejecutar</span><span>Valida en el borde los datos de APIs y formularios</span></div>
+</section>
+<section><h2><i>15</i>Flujo recomendado</h2>
+<div class="step"><i>1</i><div><b>Modelar</b>Define los estados posibles con uniones discriminadas.</div></div>
+<div class="step"><i>2</i><div><b>Inferir</b>Anota los límites; deja inferir dentro de la función.</div></div>
+<div class="step"><i>3</i><div><b>Verificar</b>Corre <code>tsc --noEmit</code> en CI; el bundler no revisa tipos.</div></div>
+</section>
+<div class="tip"><small>Tip</small><b>unknown antes que any</b><p>En un <code>catch</code>, el error es <code>unknown</code>: comprueba <code>error instanceof Error</code> antes de leer su mensaje.</p></div>
+</div></div><footer><span>TypeScript 7.0 · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 2 / 2</span></footer></div>
+</body></html>

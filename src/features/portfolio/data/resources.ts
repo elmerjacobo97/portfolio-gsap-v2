@@ -109,4 +109,20 @@ export const resources: readonly Resource[] = [
 		sizeKb: 319,
 		pages: 2,
 	},
+	{
+		slug: "typescript-7-cheatsheet",
+		category: "TypeScript",
+		title: {
+			es: "TypeScript 7.0: guía rápida",
+			en: "TypeScript 7.0: cheatsheet",
+		},
+		description: {
+			es: "Referencia rápida con tipos, narrowing, genéricos, utility types, tsconfig, migración desde 5.x y lo nuevo de TypeScript 7.0.",
+			en: "Quick reference with types, narrowing, generics, utility types, tsconfig, migration from 5.x, and what is new in TypeScript 7.0.",
+		},
+		tags: ["Types", "Generics", "tsconfig", "Utility types"],
+		file: "/resources/typescript-7-cheatsheet.pdf",
+		sizeKb: 302,
+		pages: 2,
+	},
 ];
