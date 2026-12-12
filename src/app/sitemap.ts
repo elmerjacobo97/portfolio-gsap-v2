@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { getPosts } from '@/features/blog/services/posts'
+import { resources } from '@/features/portfolio/data/resources'
 import { site } from '@/shared/lib/site'
 import { defaultLocale, locales, type Locale } from '@/shared/i18n/config'
 
@@ -75,5 +76,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   })
 
-  return [...staticEntries, ...postEntries]
+  const resourceEntries = locales.flatMap((locale) =>
+    resources.map((resource) => {
+      const path = `/resources/${resource.slug}`
+      return {
+        url: url(`/${locale}${path}`),
+        changeFrequency: 'monthly' as const,
+        priority: 0.6,
+        alternates: alternates(path),
+      }
+    }),
+  )
+
+  return [...staticEntries, ...resourceEntries, ...postEntries]
 }

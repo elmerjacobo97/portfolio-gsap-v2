@@ -487,3 +487,268 @@ html.light .post-body pre.shiki span {
     display: block;
   }
 }
+
+/* ==========================================================================
+   Interactive cheatsheet pages (`/[locale]/resources/[slug]`)
+   Rendered from the print-authored HTML under `content/resources/` using
+   semantic theme tokens so dark and light modes share one visual grammar.
+   ========================================================================== */
+
+.cheatsheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.cheatsheet-body .cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .cheatsheet-body .cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 3rem;
+  }
+}
+
+.cheatsheet-body .col {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-width: 0;
+}
+
+.cheatsheet-body section {
+  border-top: 1px solid var(--color-rule-strong);
+  padding-top: 1.25rem;
+}
+
+.cheatsheet-body section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+}
+
+.cheatsheet-body section h2 i {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: var(--text-micro--letter-spacing);
+  color: var(--color-accent);
+}
+
+.cheatsheet-body section h3 {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: var(--text-micro--letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.cheatsheet-body .row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+  align-items: baseline;
+  padding-block: 0.65rem;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 640px) {
+  .cheatsheet-body .row {
+    grid-template-columns: minmax(8.5rem, auto) minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+  }
+
+  .cheatsheet-body .row.wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cheatsheet-body .key {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--color-accent);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-rule-strong);
+  padding: 0.25rem 0.5rem;
+  justify-self: start;
+  text-align: left;
+  word-break: break-word;
+}
+
+.cheatsheet-body .key.text {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--color-text);
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.cheatsheet-body button.cs-copy {
+  cursor: pointer;
+  transition: border-color 150ms, background-color 150ms, color 150ms;
+}
+
+.cheatsheet-body button.cs-copy:hover {
+  border-color: var(--color-accent);
+}
+
+.cheatsheet-body button.cs-copy[data-copied="true"] {
+  background: var(--color-accent-fill);
+  border-color: var(--color-accent-fill);
+  color: var(--color-on-accent);
+}
+
+.cheatsheet-body .alias {
+  color: var(--color-text-dim);
+  font-size: 0.875em;
+}
+
+.cheatsheet-body code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--color-accent);
+}
+
+.cheatsheet-body p.fine {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-text-dim);
+}
+
+.cheatsheet-body .tip {
+  background: var(--color-surface-inset);
+  border: 1px solid var(--color-rule);
+  border-left: 2px solid var(--color-accent);
+  padding: 1.125rem 1.25rem;
+}
+
+.cheatsheet-body .tip small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: var(--text-micro--letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.cheatsheet-body .tip b {
+  display: block;
+  margin-top: 0.375rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.cheatsheet-body .tip p {
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.cheatsheet-body .step {
+  display: flex;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.cheatsheet-body .step > i {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-accent);
+  flex-shrink: 0;
+  padding-top: 0.125rem;
+}
+
+.cheatsheet-body .step b {
+  display: block;
+  color: var(--color-text);
+  margin-bottom: 0.25rem;
+}
+
+.cheatsheet-body .keys,
+.cheatsheet-body .keyset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+.cheatsheet-body .facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-block: 0.5rem;
+}
+
+.cheatsheet-body .cs-pre-wrap {
+  position: relative;
+  margin-block: 0.75rem;
+}
+
+.cheatsheet-body .cs-pre-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: var(--text-micro--letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  transition: border-color 150ms, color 150ms, background-color 150ms;
+}
+
+.cheatsheet-body .cs-pre-copy:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.cheatsheet-body .cs-pre-copy[data-copied="true"] {
+  background: var(--color-accent-fill);
+  border-color: var(--color-accent-fill);
+  color: var(--color-on-accent);
+}
+
+.cheatsheet-body pre {
+  overflow-x: auto;
+  background: var(--color-surface-inset);
+  border: 1px solid var(--color-rule);
+  padding: 2.5rem 1.25rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--color-text);
+}
+
+.cheatsheet-body pre i {
+  font-style: normal;
+  color: var(--color-text-dim);
+}

@@ -1,10 +1,11 @@
-import { Download, Eye, FileText } from "lucide-react";
+import { BookOpen, Download, Eye, FileText } from "lucide-react";
 
 import type { Resource } from "../data/resources";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import type { Locale } from "@/shared/i18n/config";
 import { t } from "@/shared/i18n/t";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
+import { TransitionLink } from "@/shared/components/motion/transition-link";
 
 const ICON_PROPS = {
 	"aria-hidden": true,
@@ -33,6 +34,7 @@ export function ResourceCard({
 	dict: Dictionary["resources"];
 	onPreview: (resource: Resource) => void;
 }) {
+	const guideHref = `/${locale}/resources/${resource.slug}`;
 	const searchText = [
 		t(resource.title, locale),
 		t(resource.description, locale),
@@ -59,11 +61,23 @@ export function ResourceCard({
 					{dict.formatLabel} · {resource.sizeKb} KB · {resource.pages}{" "}
 					{dict.pagesUnit}
 				</p>
+				{dict.languageBadge ? (
+					<p className="u-label border-rule-strong text-text-dim mt-3 inline-block border px-2 py-1">
+						{dict.languageBadge}
+					</p>
+				) : null}
 			</div>
 
 			<div className="col-span-12 md:col-span-9">
 				<p className="u-label text-accent">{resource.category}</p>
-				<h3 className="text-h2 u-wide mt-3">{t(resource.title, locale)}</h3>
+				<h3 className="text-h2 u-wide mt-3">
+					<TransitionLink
+						href={guideHref}
+						className="hover:text-accent transition-colors duration-200"
+					>
+						{t(resource.title, locale)}
+					</TransitionLink>
+				</h3>
 				<p className="text-body text-text-secondary mt-4 max-w-[58ch]">
 					{t(resource.description, locale)}
 				</p>
@@ -74,6 +88,13 @@ export function ResourceCard({
 				</ul>
 
 				<div className="mt-8 flex flex-wrap gap-3">
+					<TransitionLink
+						href={guideHref}
+						className={`${actionClasses} bg-accent-fill !text-on-accent hover:bg-accent-fill/90`}
+					>
+						<BookOpen {...ICON_PROPS} />
+						<span>{dict.readGuideLabel}</span>
+					</TransitionLink>
 					{/* iOS Safari cannot scroll an embedded PDF, so the preview is desktop-only. */}
 					<button
 						type="button"
@@ -97,7 +118,7 @@ export function ResourceCard({
 						download
 						data-analytics-event="resource_download"
 						data-analytics-source={resource.slug}
-						className={`${actionClasses} bg-accent-fill !text-on-accent hover:bg-accent-fill/90`}
+						className={`${actionClasses} border-rule-strong text-text hover:border-accent hover:text-accent border`}
 					>
 						<Download {...ICON_PROPS} />
 						<span className={labelClasses}>{dict.downloadLabel}</span>

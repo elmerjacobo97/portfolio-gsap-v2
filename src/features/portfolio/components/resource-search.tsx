@@ -11,6 +11,22 @@ import { normalizeText } from "@/shared/lib/text";
  * so a chip would just re-select a single card — the search box covers that
  * same case and more (titles, tags, descriptions).
  */
+function syncQueryToUrl(query: string) {
+	const params = new URLSearchParams(window.location.search);
+	const trimmed = query.trim();
+
+	if (trimmed) params.set("q", trimmed);
+	else params.delete("q");
+
+	const search = params.toString();
+	const nextUrl = `${window.location.pathname}${search ? `?${search}` : ""}${window.location.hash}`;
+	const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+
+	if (nextUrl !== currentUrl) {
+		window.history.replaceState(window.history.state, "", nextUrl);
+	}
+}
+
 export function ResourceSearch({
 	children,
 	label,
@@ -26,6 +42,22 @@ export function ResourceSearch({
 }) {
 	const rootRef = useRef<HTMLDivElement>(null);
 	const [query, setQuery] = useState("");
+
+	useEffect(() => {
+		const applyFromUrl = () => {
+			const params = new URLSearchParams(window.location.search);
+			setQuery(params.get("q") ?? "");
+		};
+
+		applyFromUrl();
+		window.addEventListener("popstate", applyFromUrl);
+		return () => window.removeEventListener("popstate", applyFromUrl);
+	}, []);
+
+	function updateQuery(nextQuery: string) {
+		setQuery(nextQuery);
+		syncQueryToUrl(nextQuery);
+	}
 
 	useEffect(() => {
 		const root = rootRef.current;
@@ -81,14 +113,14 @@ export function ResourceSearch({
 					<input
 						id="resource-search"
 						value={query}
-						onChange={(event) => setQuery(event.target.value)}
+						onChange={(event) => updateQuery(event.target.value)}
 						placeholder={placeholder}
 						className="text-body text-text placeholder:text-text-dim min-h-12 min-w-0 flex-1 bg-transparent px-3 py-3 outline-none"
 					/>
 					{query ? (
 						<button
 							type="button"
-							onClick={() => setQuery("")}
+							onClick={() => updateQuery("")}
 							aria-label={clearLabel}
 							className="text-text-dim hover:text-accent mr-3 inline-flex shrink-0 p-2 transition-colors duration-200"
 						>

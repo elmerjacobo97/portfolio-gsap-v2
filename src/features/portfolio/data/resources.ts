@@ -150,7 +150,7 @@ export const resources: readonly Resource[] = [
 		},
 		description: {
 			es: "Lo de cada día y qué hacer cuando algo sale mal: deshacer, recuperar commits, conflictos, claves subidas y push rechazado.",
-			en: "Everyday commands and what to do when things go wrong: undoing, recovering commits, conflicts, leaked keys and rejected pushes. In Spanish.",
+			en: "Everyday commands and what to do when things go wrong: undoing, recovering commits, conflicts, leaked keys, and rejected pushes.",
 		},
 		tags: ["Git", "CLI", "Cheatsheet"],
 		file: "/resources/git-cheatsheet.pdf",
@@ -166,7 +166,7 @@ export const resources: readonly Resource[] = [
 		},
 		description: {
 			es: "Referencia rápida con contenedores, imágenes, Dockerfile en varias etapas, Compose, limpieza de espacio y los errores más comunes.",
-			en: "Quick reference with containers, images, multi-stage Dockerfiles, Compose, disk cleanup, and the most common errors. In Spanish.",
+			en: "Quick reference with containers, images, multi-stage Dockerfiles, Compose, disk cleanup, and the most common errors.",
 		},
 		tags: ["Docker", "Compose", "Dockerfile", "CLI"],
 		file: "/resources/docker-cheatsheet.pdf",
