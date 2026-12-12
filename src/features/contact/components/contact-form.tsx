@@ -8,6 +8,7 @@ import { initialContactState } from "../actions/contact-state";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { trackEvent } from "@/shared/lib/analytics";
+import { subscribeContactScope } from "@/shared/lib/contact-scope";
 import { gsap, useGSAP } from "@/shared/lib/gsap";
 import { OK, REDUCED } from "@/shared/lib/motion";
 import { Field } from "./field";
@@ -56,6 +57,40 @@ export function ContactForm({
 		const detail = state.formError ?? Object.values(state.errors ?? {})[0];
 		if (detail) toast.error(dict.errorGeneric, { description: detail });
 	}, [dict.errorGeneric, dict.successBody, dict.successTitle, locale, state]);
+
+	useEffect(() => {
+		let highlightTimer: number | undefined;
+
+		const unsubscribe = subscribeContactScope(({ scopeIndex }) => {
+			const option = dict.scopeOptions[scopeIndex];
+			if (!option) return;
+
+			const select = rootRef.current?.querySelector<HTMLSelectElement>(
+				'select[name="scope"]',
+			);
+			if (!select) return;
+
+			select.value = option;
+			const field = select.closest<HTMLElement>(".field");
+			if (!field) return;
+
+			field.dataset.highlighted = "true";
+			if (highlightTimer !== undefined) {
+				window.clearTimeout(highlightTimer);
+			}
+			highlightTimer = window.setTimeout(() => {
+				delete field.dataset.highlighted;
+				highlightTimer = undefined;
+			}, 2000);
+		});
+
+		return () => {
+			unsubscribe();
+			if (highlightTimer !== undefined) {
+				window.clearTimeout(highlightTimer);
+			}
+		};
+	}, [dict.scopeOptions]);
 
 	useGSAP(
 		() => {
@@ -179,10 +214,27 @@ export function ContactForm({
 						style={{ transform: "scaleX(0)" }}
 					/>
 				</button>
+				{state.ok ? (
+					<div
+						role="status"
+						className="border-accent bg-surface-inset border-l-2 px-4 py-4"
+					>
+						<p className="u-label text-accent">{dict.successTitle}</p>
+						<p className="text-body text-text-secondary mt-2">
+							{dict.successBody}
+						</p>
+					</div>
+				) : null}
 				<p className="text-meta text-text-dim">{dict.privacyNote}</p>
 				<p className="u-label min-h-[1em] text-text-dim" aria-live="polite">
 					{pending ? dict.sendingHint : ""}
 				</p>
+				<div className="border-rule border-t pt-5">
+					<p className="u-label text-accent">{dict.responseLabel}</p>
+					<p className="text-body text-text-secondary mt-2 max-w-[48ch]">
+						{dict.responseValue}
+					</p>
+				</div>
 			</form>
 		</div>
 	);

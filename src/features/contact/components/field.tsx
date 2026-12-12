@@ -68,7 +68,10 @@ export function Field({
 
 	return (
 		<div ref={rootRef} className={cn("field group relative", className)}>
-			<label htmlFor={id} className="u-label block">
+			<label
+				htmlFor={id}
+				className="u-label block transition-colors duration-300 group-data-[highlighted=true]:text-accent"
+			>
 				{label}
 				{required ? <span className="text-accent"> *</span> : null}
 			</label>
@@ -137,7 +140,7 @@ export function Field({
 			<span
 				aria-hidden
 				className={cn(
-					"field-underline absolute bottom-0 left-0 block h-px w-full origin-left scale-x-0 transition-transform duration-500 ease-(--ease-brutal) peer-focus:scale-x-100",
+					"field-underline absolute bottom-0 left-0 block h-px w-full origin-left scale-x-0 transition-transform duration-500 ease-(--ease-brutal) peer-focus:scale-x-100 group-data-[highlighted=true]:scale-x-100",
 					error ? "bg-alert-500" : "bg-accent-fill",
 				)}
 			/>

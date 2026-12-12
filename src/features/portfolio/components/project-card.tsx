@@ -20,14 +20,19 @@ export function ProjectCard({
 	project,
 	locale,
 	index,
-	openLabel,
+	viewDetailsLabel,
+	openLiveLabel,
+	openRepoLabel,
+	onOpenDetails,
 }: {
 	project: Project;
 	locale: Locale;
 	index: number;
-	openLabel: string;
+	viewDetailsLabel: string;
+	openLiveLabel: string;
+	openRepoLabel: string;
+	onOpenDetails: (project: Project) => void;
 }) {
-	const href = project.liveUrl ?? project.repoUrl;
 	const title = t(project.title, locale);
 
 	return (
@@ -60,36 +65,77 @@ export function ProjectCard({
 				className="project-card-media mt-5 border-rule-strong transition-[border-color] duration-300 group-hover:border-accent"
 			/>
 
-			<div className="mt-5 grid grid-cols-12 items-end gap-x-[var(--spacing-gutter)] gap-y-4">
-				<h3 className="col-span-12 text-h2 u-wide transition-colors duration-300 group-hover:text-accent">
+			<div className="mt-5">
+				<h3 className="text-h2 u-wide transition-colors duration-300 group-hover:text-accent">
 					{title}
 				</h3>
-				<div className="col-span-12 lg:col-span-8">
-					<p className="text-body text-text-secondary max-w-[48ch]">
-						{t(project.tagline, locale)}
-					</p>
-					<p className="text-body text-text-secondary mt-3 max-w-[58ch]">
-						{t(project.summary, locale)}
-					</p>
-				</div>
+				<p className="text-lead text-text mt-3 max-w-[46ch]">
+					{t(project.tagline, locale)}
+				</p>
+				<p className="text-body text-text-secondary mt-3 max-w-[58ch]">
+					{t(project.summary, locale)}
+				</p>
 
-				{href ? (
-					<ArrowLink
-						href={href}
-						external
-						analyticsEvent="project_view"
-						analyticsSource={project.slug}
-						tone="action"
-						className="u-meta col-span-12 lg:col-span-4 lg:justify-self-end"
-					>
-						{openLabel}
-					</ArrowLink>
+				{project.metrics.length > 0 ? (
+					<dl className="border-rule mt-5 flex flex-wrap gap-x-8 gap-y-3 border-t pt-4">
+						{project.metrics.map((metric) => (
+							<div
+								key={t(metric.label, locale)}
+								className="flex flex-col gap-1"
+							>
+								<dt className="u-label text-text-dim">
+									{t(metric.label, locale)}
+								</dt>
+								<dd className="u-meta text-accent">
+									{metric.value}
+								</dd>
+							</div>
+						))}
+					</dl>
 				) : null}
+
+				<div className="mt-6 flex flex-wrap items-center gap-3">
+					{project.body.length > 0 ? (
+						<button
+							type="button"
+							onClick={() => onOpenDetails(project)}
+							data-analytics-event="project_view"
+							data-analytics-source={`${project.slug}-details`}
+							className="u-meta border-rule-strong text-text hover:border-accent hover:text-accent inline-flex min-h-11 items-center justify-center border px-4 py-3 whitespace-nowrap transition-[background-color,color,border-color] duration-200"
+						>
+							{viewDetailsLabel}
+						</button>
+					) : null}
+					{project.liveUrl ? (
+						<ArrowLink
+							href={project.liveUrl}
+							external
+							analyticsEvent="project_view"
+							analyticsSource={`${project.slug}-live`}
+							tone="action"
+							className="u-meta"
+						>
+							{openLiveLabel}
+						</ArrowLink>
+					) : null}
+					{project.repoUrl ? (
+						<ArrowLink
+							href={project.repoUrl}
+							external
+							analyticsEvent="project_view"
+							analyticsSource={`${project.slug}-repo`}
+							tone={project.liveUrl ? "outline" : "action"}
+							className="u-meta"
+						>
+							{openRepoLabel}
+						</ArrowLink>
+					) : null}
+				</div>
 			</div>
 
 			<div className="mt-5 border-rule border-t pt-3">
-				<p className="u-label text-text-dim truncate">
-					{project.stack.slice(0, 4).join(" · ")}
+				<p className="u-label text-text-dim leading-relaxed">
+					{project.stack.join(" · ")}
 				</p>
 			</div>
 		</article>

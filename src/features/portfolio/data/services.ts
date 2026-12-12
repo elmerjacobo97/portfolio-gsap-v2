@@ -2,6 +2,8 @@ import type { Localized } from "@/shared/i18n/t";
 
 export type Service = {
 	code: string;
+	/** Maps 1:1 to `contact.form.scopeOptions` index. */
+	scopeIndex: number;
 	title: Localized;
 	pitch: Localized;
 	deliverables: Localized<readonly string[]>;
@@ -10,6 +12,7 @@ export type Service = {
 export const services: readonly Service[] = [
 	{
 		code: "01",
+		scopeIndex: 0,
 		title: {
 			es: "Landing pages y sitios web",
 			en: "Landing pages and websites",
@@ -35,6 +38,7 @@ export const services: readonly Service[] = [
 	},
 	{
 		code: "02",
+		scopeIndex: 1,
 		title: {
 			es: "Apps móviles",
 			en: "Mobile apps",
@@ -60,6 +64,7 @@ export const services: readonly Service[] = [
 	},
 	{
 		code: "03",
+		scopeIndex: 2,
 		title: {
 			es: "Sistemas a medida",
 			en: "Custom systems",
@@ -85,6 +90,7 @@ export const services: readonly Service[] = [
 	},
 	{
 		code: "04",
+		scopeIndex: 3,
 		title: {
 			es: "Pagos, conexiones y sistema interno",
 			en: "Payments, integrations, and internal systems",
@@ -110,6 +116,7 @@ export const services: readonly Service[] = [
 	},
 	{
 		code: "05",
+		scopeIndex: 4,
 		title: {
 			es: "IA y automatización",
 			en: "AI and automation",

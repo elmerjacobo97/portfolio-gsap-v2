@@ -1,13 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ArrowDown, ChevronDown } from "lucide-react";
 
 import { services } from "../data/services";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import type { Locale } from "@/shared/i18n/config";
 import { t } from "@/shared/i18n/t";
 import { cn } from "@/shared/lib/cn";
+import { requestContactScope } from "@/shared/lib/contact-scope";
 import { gsap, ScrollSmoother, useGSAP } from "@/shared/lib/gsap";
 import { DUR, EASE, REDUCED, hoverDuration } from "@/shared/lib/motion";
 import { SectionHeader } from "@/shared/components/ui/section-header";
@@ -49,6 +50,37 @@ export function Services({
 	const scrollToMobilePanel = contextSafe((panel: HTMLElement, smooth: boolean) => {
 		ScrollSmoother.get()?.scrollTo(panel, smooth, "top 18%");
 	});
+
+	const handleQuote = (
+		event: React.MouseEvent<HTMLAnchorElement>,
+		scopeIndex: number,
+	) => {
+		if (
+			event.metaKey ||
+			event.ctrlKey ||
+			event.shiftKey ||
+			event.altKey ||
+			event.button !== 0
+		) {
+			return;
+		}
+
+		event.preventDefault();
+		requestContactScope(scopeIndex);
+		window.history.replaceState(null, "", "#contact");
+
+		const target = document.getElementById("contact");
+		if (!target) return;
+
+		const reduced = window.matchMedia(REDUCED).matches;
+		const smoother = ScrollSmoother.get();
+
+		if (smoother) {
+			smoother.scrollTo(target, !reduced, "top top");
+		} else {
+			target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+		}
+	};
 
 	const selectService = (next: number, root: HTMLElement) => {
 		if (next === active) return;
@@ -150,6 +182,17 @@ export function Services({
 					ease: EASE.sweep,
 				},
 				reduced ? 0 : 0.42,
+			)
+			.fromTo(
+				incoming.querySelectorAll(".service-panel-cta"),
+				{ opacity: 0, y: 12 },
+				{
+					opacity: 1,
+					y: 0,
+					duration: reduced ? 0 : DUR.fast,
+					ease: EASE.settle,
+				},
+				reduced ? 0 : 0.5,
 			);
 
 		transitionRef.current = timeline;
@@ -280,6 +323,7 @@ export function Services({
 												service={service}
 												dict={dict}
 												locale={locale}
+												onQuote={handleQuote}
 											/>
 										</div>
 									</div>
@@ -300,6 +344,7 @@ export function Services({
 								id={`service-panel-${service.code}-desktop`}
 								aria-labelledby={`service-button-${service.code}`}
 								aria-hidden={!selected}
+								inert={!selected}
 								className={cn(
 									"service-panel col-start-1 row-start-1 hidden flex-col justify-between p-6 sm:p-10 lg:flex lg:p-12",
 									selected ? "pointer-events-auto" : "pointer-events-none",
@@ -309,10 +354,34 @@ export function Services({
 									service={service}
 									dict={dict}
 									locale={locale}
+									onQuote={handleQuote}
 								/>
 							</article>
 						);
 					})}
+				</div>
+			</div>
+
+			<div className="grid-page mt-12 md:mt-16">
+				<div className="border-rule bg-surface-inset col-span-12 grid grid-cols-12 gap-x-[var(--spacing-gutter)] gap-y-6 border p-6 sm:p-8 lg:p-10">
+					<p className="u-label text-accent col-span-12 lg:col-span-3 lg:pt-1">
+						{dict.fitTitle}
+					</p>
+					<ul className="border-rule col-span-12 grid gap-6 border-t pt-6 md:grid-cols-3 md:gap-8 lg:col-span-9 lg:border-t-0 lg:pt-0">
+						{dict.fit.map((item, index) => (
+							<li
+								key={item}
+								className="border-rule flex flex-col gap-3 border-b pb-5 last:border-b-0 last:pb-0 md:border-r md:border-b-0 md:pr-6 md:pb-0 md:last:border-r-0 md:last:pr-0"
+							>
+								<span className="u-meta text-accent">
+									{String(index + 1).padStart(2, "0")}
+								</span>
+								<p className="text-body text-text-secondary max-w-[34ch]">
+									{item}
+								</p>
+							</li>
+						))}
+					</ul>
 				</div>
 			</div>
 		</section>
@@ -323,10 +392,15 @@ function ServiceDetails({
 	service,
 	dict,
 	locale,
+	onQuote,
 }: {
 	service: (typeof services)[number];
 	dict: Dictionary["services"];
 	locale: Locale;
+	onQuote: (
+		event: React.MouseEvent<HTMLAnchorElement>,
+		scopeIndex: number,
+	) => void;
 }) {
 	return (
 		<>
@@ -366,6 +440,26 @@ function ServiceDetails({
 						</li>
 					))}
 				</ul>
+			</div>
+
+			<div className="service-panel-cta border-rule relative z-10 mt-10 border-t pt-6">
+				<a
+					href="#contact"
+					onClick={(event) => onQuote(event, service.scopeIndex)}
+					data-analytics-event="contact_cta_click"
+					data-analytics-source={`service-${service.code}`}
+					className="group/arrow-link u-meta bg-accent-fill !text-on-accent hover:bg-accent-fill/90 hover:!text-on-accent focus-visible:!outline-text inline-flex min-h-11 items-center justify-center gap-2 px-4 py-3 whitespace-nowrap transition-[background-color,color] duration-200"
+				>
+					<span>{dict.cta}</span>
+					<ArrowDown
+						aria-hidden
+						size={16}
+						strokeWidth={1.5}
+						strokeLinecap="square"
+						strokeLinejoin="miter"
+						className="inline-block transition-transform duration-300 ease-(--ease-brutal) group-hover/arrow-link:translate-y-1 group-focus-visible/arrow-link:translate-y-1"
+					/>
+				</a>
 			</div>
 		</>
 	);

@@ -1,10 +1,11 @@
 'use client'
 
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 
-import { personalProjects } from '../data/projects'
+import { personalProjects, type Project } from '../data/projects'
 import type { Dictionary } from '@/shared/i18n/dictionary'
 import type { Locale } from '@/shared/i18n/config'
+import { CaseStudyDialog } from './case-study-dialog'
 import { ProjectCard } from './project-card'
 import { gsap, useGSAP } from '@/shared/lib/gsap'
 import { DUR, EASE, OK } from '@/shared/lib/motion'
@@ -18,6 +19,7 @@ export function Projects({
 	locale: Locale
 }) {
   const containerRef = useRef<HTMLDivElement>(null)
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
 
   useGSAP(
     () => {
@@ -68,10 +70,25 @@ export function Projects({
             project={project}
             locale={locale}
             index={i}
-            openLabel={dict.openProject}
+            viewDetailsLabel={dict.viewDetails}
+            openLiveLabel={dict.openLive}
+            openRepoLabel={dict.openRepo}
+            onOpenDetails={setSelectedProject}
           />
         ))}
       </div>
+
+      <CaseStudyDialog
+        project={selectedProject}
+        locale={locale}
+        labels={{
+          close: dict.closeDetails,
+          openLive: dict.openLive,
+          openRepo: dict.openRepo,
+          stackLabel: dict.stackLabel,
+        }}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   )
 }

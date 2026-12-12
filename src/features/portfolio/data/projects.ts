@@ -669,15 +669,6 @@ export const projects: readonly Project[] = [
       },
       { value: "Producción", label: { es: "estado", en: "status" } },
     ],
-    cover: {
-      src: "/images/projects/sismol.webp",
-      width: 1288,
-      height: 650,
-      alt: {
-        es: "Dashboard de Sismol con tabla y mapa de sistemas de captación de agua",
-        en: "Sismol dashboard with a table and map of water harvesting systems",
-      },
-    },
     gallery: [],
     body: [
       {
