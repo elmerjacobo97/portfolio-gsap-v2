@@ -24,7 +24,12 @@ export async function generateMetadata({
 	return {
 		title: dict.blog.title,
 		description: dict.blog.lead,
-		alternates: buildAlternates(locale, "/blog"),
+		alternates: {
+			...buildAlternates(locale, "/blog"),
+			types: {
+				"application/rss+xml": `/${locale}/rss.xml`,
+			},
+		},
 		openGraph: {
 			type: "website",
 			url: `/${locale}/blog`,
@@ -91,6 +96,8 @@ export default async function BlogIndex({
 						...new Set(posts.flatMap((post) => post.category ?? [])),
 					]}
 					allLabel={dict.blog.allCategories}
+					rssHref={`/${locale}/rss.xml`}
+					rssLabel={dict.blog.rssLabel}
 				>
 					<PostList>
 						{posts.map((post, i) => (

@@ -3,16 +3,27 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeShiki from "@shikijs/rehype";
 import remarkGfm from "remark-gfm";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { hasLocale, locales, localeTag } from "@/shared/i18n/config";
 import { getDictionary } from "@/shared/i18n/get-dictionary";
 import { site } from "@/shared/lib/site";
-import { formatPostDate, getPost, getPostSlugs, postExists } from "@/features/blog/services/posts";
+import {
+	formatPostDate,
+	getPost,
+	getPostSlugs,
+	getRelatedPosts,
+	postExists,
+} from "@/features/blog/services/posts";
+import {
+	extractHeadings,
+	rehypeHeadingIds,
+} from "@/features/blog/utils/headings";
 import { buildAlternates } from "@/shared/lib/seo";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
-import { mdxComponents } from "@/features/blog/components/mdx-components";
+import { createMdxComponents } from "@/features/blog/components/mdx-components";
+import { TableOfContents } from "@/features/blog/components/table-of-contents";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -42,15 +53,20 @@ export async function generateMetadata({
 	// hreflang only for locales where the post actually exists — the slug is
 	// shared across locales, but a post may ship in one language first.
 	const present = await Promise.all(locales.map((l) => postExists(l, slug)));
-	const alternates = present.every(Boolean)
-		? buildAlternates(locale, `/blog/${slug}`)
-		: { canonical: `/${locale}/blog/${slug}` };
+	const alternates = {
+		...(present.every(Boolean)
+			? buildAlternates(locale, `/blog/${slug}`)
+			: { canonical: `/${locale}/blog/${slug}` }),
+		types: {
+			"application/rss+xml": `/${locale}/rss.xml`,
+		},
+	};
 
 	const ogImage = post.cover
 		? [{ url: post.cover, alt: post.coverAlt ?? post.title }]
 		: [
 				{
-					url: `/${locale}/blog/opengraph-image`,
+					url: `/${locale}/blog/${slug}/opengraph-image`,
 					width: 1200,
 					height: 630,
 					alt: post.title,
@@ -97,7 +113,17 @@ export default async function BlogArticle({ params }: { params: Params }) {
 	const post = await getPost(locale, slug);
 	if (!post) notFound();
 
-	const dict = await getDictionary(locale);
+	const [dict, relatedPosts] = await Promise.all([
+		getDictionary(locale),
+		getRelatedPosts(locale, post, 3),
+	]);
+	const headings = extractHeadings(post.content);
+	const mdxComponents = createMdxComponents({
+		copyCode: dict.blog.copyCode,
+		copiedCode: dict.blog.copiedCode,
+		copyHeadingLink: dict.blog.copyHeadingLink,
+	});
+
 	const isoDate = post.date.toISOString();
 	const tags = post.tags.filter(
 		(tag) => tag.toLowerCase() !== post.category?.toLowerCase(),
@@ -111,7 +137,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 		description: post.description,
 		inLanguage: localeTag[locale],
 		image: new URL(
-			post.cover ?? `/${locale}/blog/opengraph-image`,
+			post.cover ?? `/${locale}/blog/${slug}/opengraph-image`,
 			site.url,
 		).toString(),
 		datePublished: isoDate,
@@ -149,7 +175,12 @@ export default async function BlogArticle({ params }: { params: Params }) {
 									<span aria-hidden className="text-outline">
 										/
 									</span>
-									<span>{post.category}</span>
+									<TransitionLink
+										href={`/${locale}/blog?category=${encodeURIComponent(post.category)}`}
+										className="hover:text-accent transition-colors duration-200"
+									>
+										{post.category}
+									</TransitionLink>
 								</span>
 							) : null}
 							{tags.map((tag) => (
@@ -157,7 +188,12 @@ export default async function BlogArticle({ params }: { params: Params }) {
 									<span aria-hidden className="text-outline">
 										/
 									</span>
-									<span>{tag}</span>
+									<TransitionLink
+										href={`/${locale}/blog?q=${encodeURIComponent(tag)}`}
+										className="hover:text-accent transition-colors duration-200"
+									>
+										{tag}
+									</TransitionLink>
 								</span>
 							))}
 							<span className="inline-flex gap-x-3">
@@ -184,6 +220,8 @@ export default async function BlogArticle({ params }: { params: Params }) {
 						/>
 					) : null}
 
+					<TableOfContents title={dict.blog.tocTitle} headings={headings} />
+
 					<div className="post-body mt-12">
 						<MDXRemote
 							source={post.content}
@@ -192,6 +230,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 								mdxOptions: {
 									remarkPlugins: [remarkGfm],
 									rehypePlugins: [
+										rehypeHeadingIds,
 										[
 											rehypeShiki,
 											{
@@ -208,16 +247,56 @@ export default async function BlogArticle({ params }: { params: Params }) {
 						/>
 					</div>
 
+					{relatedPosts.length > 0 ? (
+						<section
+							aria-labelledby="related-posts-heading"
+							className="border-rule mt-16 border-t pt-8"
+						>
+							<h2
+								id="related-posts-heading"
+								className="u-label text-accent"
+							>
+								{dict.blog.relatedTitle}
+							</h2>
+							<ul className="border-rule mt-6 border-t">
+								{relatedPosts.map((related) => (
+									<li key={related.slug} className="border-rule border-b">
+										<TransitionLink
+											href={`/${locale}/blog/${related.slug}`}
+											className="group flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+										>
+											<div className="min-w-0">
+												<p className="text-h3 text-text group-hover:text-accent transition-colors duration-200">
+													{related.title}
+												</p>
+												<p className="u-label text-text-dim mt-2">
+													{formatPostDate(related.date, locale)}
+													{related.category ? ` / ${related.category}` : ""}
+													{` / ${related.readingMinutes} ${dict.blog.readingUnit}`}
+												</p>
+											</div>
+											<ArrowUpRight
+												aria-hidden
+												size={16}
+												strokeWidth={1.5}
+												strokeLinecap="square"
+												strokeLinejoin="miter"
+												className="text-text-dim group-hover:text-accent shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+											/>
+										</TransitionLink>
+									</li>
+								))}
+							</ul>
+						</section>
+					) : null}
+
 					<aside className="border-rule mt-16 border-t pt-8">
 						<h2 className="text-h2 u-wide">{dict.blog.ctaTitle}</h2>
 						<p className="text-body text-text-secondary mt-4 max-w-[58ch]">
 							{dict.blog.ctaBody}
 						</p>
 						<ArrowLink
-							href={`mailto:${site.email}?subject=${encodeURIComponent(
-								dict.blog.ctaSubject,
-							)}&body=${encodeURIComponent(dict.blog.ctaPrefill)}`}
-							external
+							href={`/${locale}#contact`}
 							tone="action"
 							analyticsEvent="contact_cta_click"
 							analyticsSource="blog-article"

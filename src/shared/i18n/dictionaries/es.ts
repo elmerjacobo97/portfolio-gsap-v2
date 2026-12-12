@@ -226,6 +226,12 @@ const es = {
     readPost: "Leer artículo",
     backToBlog: "Volver al blog",
     readingUnit: "min de lectura",
+    tocTitle: "En este artículo",
+    copyCode: "Copiar",
+    copiedCode: "Copiado",
+    copyHeadingLink: "Enlace a esta sección",
+    relatedTitle: "Sigue leyendo",
+    rssLabel: "Feed RSS",
     ctaTitle: "¿Hablamos de tu proyecto?",
     ctaBody:
       "Si quieres una web, una app o un sistema, cuéntame el caso y te respondo en menos de 24 horas.",

@@ -229,6 +229,12 @@ const en = {
     readPost: "Read article",
     backToBlog: "Back to blog",
     readingUnit: "min read",
+    tocTitle: "On this page",
+    copyCode: "Copy",
+    copiedCode: "Copied",
+    copyHeadingLink: "Link to this section",
+    relatedTitle: "Keep reading",
+    rssLabel: "RSS Feed",
     ctaTitle: "Let's talk about your project?",
     ctaBody:
       "If you need a website, an app, or a system, tell me about your case and I will reply within 24 hours.",

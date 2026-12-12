@@ -102,6 +102,39 @@ export async function postExists(locale: Locale, slug: string): Promise<boolean>
 	return (await getPost(locale, slug)) !== null
 }
 
+/**
+ * Returns up to `limit` related posts for a given article, ranked by shared
+ * category and tags, falling back to the most recent other posts.
+ */
+export async function getRelatedPosts(
+	locale: Locale,
+	current: BlogPostMeta,
+	limit = 3,
+): Promise<BlogPostMeta[]> {
+	const all = await getPosts(locale)
+	const currentTags = new Set(current.tags.map((tag) => tag.toLowerCase()))
+	const currentCategory = current.category?.toLowerCase()
+
+	return all
+		.filter((post) => post.slug !== current.slug)
+		.map((post) => {
+			let score = 0
+			if (currentCategory && post.category?.toLowerCase() === currentCategory) {
+				score += 3
+			}
+			for (const tag of post.tags) {
+				if (currentTags.has(tag.toLowerCase())) score += 2
+			}
+			return { post, score }
+		})
+		.sort((a, b) => {
+			if (b.score !== a.score) return b.score - a.score
+			return b.post.date.getTime() - a.post.date.getTime()
+		})
+		.slice(0, limit)
+		.map(({ post }) => post)
+}
+
 const DATE_LOCALE: Record<Locale, string> = { es: 'es', en: 'en-US' }
 
 /** Locale-aware date for meta rails and JSON-LD, e.g. "18 ago 2026" / "Aug 18, 2026". */

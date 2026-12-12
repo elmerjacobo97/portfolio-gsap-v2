@@ -64,7 +64,12 @@ export async function generateMetadata({
 			applicationName: site.shortName,
 			authors: [{ name: site.name, url: site.url }],
 			creator: site.name,
-			alternates: buildAlternates(locale),
+			alternates: {
+				...buildAlternates(locale),
+				types: {
+					"application/rss+xml": `/${locale}/rss.xml`,
+				},
+			},
 			openGraph: {
 				type: "website",
 				siteName: site.shortName,

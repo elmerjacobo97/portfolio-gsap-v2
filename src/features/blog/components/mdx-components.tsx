@@ -6,6 +6,7 @@ import type {
 
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 import { Callout } from "./callout";
+import { CodeBlock } from "./code-block";
 
 /**
  * Only the elements that need behavior or structure deviate from raw HTML;
@@ -41,9 +42,53 @@ function MdxTable(props: HTMLAttributes<HTMLTableElement>) {
 	);
 }
 
-export const mdxComponents = {
-	a: MdxLink,
-	img: MdxImage,
-	table: MdxTable,
-	Callout,
-};
+function createHeading(tag: "h2" | "h3", anchorLabel: string) {
+	return function MdxHeading({
+		id,
+		children,
+		className,
+		...props
+	}: HTMLAttributes<HTMLHeadingElement>) {
+		const Tag = tag;
+		return (
+			<Tag
+				id={id}
+				className={`group scroll-mt-28 ${className ?? ""}`.trim()}
+				{...props}
+			>
+				{children}
+				{id ? (
+					<a
+						href={`#${id}`}
+						aria-label={anchorLabel}
+						className="text-text-dim hover:text-accent ml-2 inline-block font-mono text-[0.75em] font-normal no-underline opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-visible:opacity-100"
+					>
+						#
+					</a>
+				) : null}
+			</Tag>
+		);
+	};
+}
+
+export function createMdxComponents(labels: {
+	copyCode: string;
+	copiedCode: string;
+	copyHeadingLink: string;
+}) {
+	return {
+		a: MdxLink,
+		img: MdxImage,
+		table: MdxTable,
+		h2: createHeading("h2", labels.copyHeadingLink),
+		h3: createHeading("h3", labels.copyHeadingLink),
+		pre: (props: HTMLAttributes<HTMLPreElement>) => (
+			<CodeBlock
+				copyLabel={labels.copyCode}
+				copiedLabel={labels.copiedCode}
+				{...props}
+			/>
+		),
+		Callout,
+	};
+}
