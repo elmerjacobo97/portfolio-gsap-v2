@@ -1,15 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { X } from "lucide-react";
+import { createPortal } from "react-dom";
 
 import { type Resource } from "../data/resources";
 import { ResourceCard } from "./resource-card";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import type { Locale } from "@/shared/i18n/config";
 import { t } from "@/shared/i18n/t";
-import { gsap, ScrollSmoother, useGSAP } from "@/shared/lib/gsap";
+import { gsap, useGSAP } from "@/shared/lib/gsap";
 import { DUR, EASE, OK } from "@/shared/lib/motion";
+import { useScrollSmootherDialog } from "@/shared/lib/use-scroll-smoother-dialog";
 
 const ICON_PROPS = {
 	"aria-hidden": true,
@@ -62,19 +64,7 @@ export function ResourcesGrid({
 		{ scope: rootRef },
 	);
 
-	// ScrollSmoother owns the page scroll, so a modal has to pause it explicitly.
-	useEffect(() => {
-		const dialog = dialogRef.current;
-		if (!dialog) return;
-
-		if (active && !dialog.open) dialog.showModal();
-		if (!active && dialog.open) dialog.close();
-		ScrollSmoother.get()?.paused(Boolean(active));
-
-		return () => {
-			ScrollSmoother.get()?.paused(false);
-		};
-	}, [active]);
+	useScrollSmootherDialog(Boolean(active), dialogRef);
 
 	return (
 		<>
@@ -91,33 +81,41 @@ export function ResourcesGrid({
 				))}
 			</div>
 
-			<dialog
-				ref={dialogRef}
-				aria-label={active ? t(active.title, locale) : dict.previewLabel}
-				onClose={() => setActive(null)}
-				className="bg-surface border-rule-strong text-text backdrop:bg-scrim/80 fixed inset-0 z-[60] m-auto h-[90dvh] w-[min(64rem,92vw)] max-w-none flex-col border p-0 open:flex"
-			>
-				<div className="border-rule flex items-center justify-between gap-4 border-b px-4 py-3">
-					<p className="u-label text-text-dim truncate">
-						{active ? t(active.title, locale) : null}
-					</p>
-					<button
-						type="button"
-						onClick={() => setActive(null)}
-						className="u-label text-text hover:text-accent inline-flex items-center gap-2 py-2 transition-colors duration-200"
-					>
-						{dict.closeLabel}
-						<X {...ICON_PROPS} />
-					</button>
-				</div>
-				{active ? (
-					<iframe
-						src={`${active.file}#toolbar=1&navpanes=0`}
-						title={t(active.title, locale)}
-						className="min-h-0 w-full flex-1 border-0"
-					/>
-				) : null}
-			</dialog>
+			{active && typeof document !== "undefined"
+				? createPortal(
+						<dialog
+							ref={dialogRef}
+							aria-label={t(active.title, locale)}
+							onClose={() => setActive(null)}
+							onClick={(event) => {
+								if (event.target === event.currentTarget) {
+									dialogRef.current?.close();
+								}
+							}}
+							className="bg-surface border-rule-strong text-text backdrop:bg-scrim/80 fixed inset-0 z-[60] m-auto h-[90dvh] w-[min(64rem,92vw)] max-w-none flex-col border p-0 open:flex"
+						>
+							<div className="border-rule flex items-center justify-between gap-4 border-b px-4 py-3">
+								<p className="u-label text-text-dim truncate">
+									{t(active.title, locale)}
+								</p>
+								<button
+									type="button"
+									onClick={() => dialogRef.current?.close()}
+									className="u-label text-text hover:text-accent inline-flex items-center gap-2 py-2 transition-colors duration-200"
+								>
+									{dict.closeLabel}
+									<X {...ICON_PROPS} />
+								</button>
+							</div>
+							<iframe
+								src={`${active.file}#toolbar=1&navpanes=0`}
+								title={t(active.title, locale)}
+								className="min-h-0 w-full flex-1 border-0"
+							/>
+						</dialog>,
+						document.body,
+					)
+				: null}
 		</>
 	);
 }

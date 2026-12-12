@@ -128,20 +128,20 @@ const en = {
   },
 
   testimonials: {
-    index: "06",
+    index: "07",
     title: "What they say",
     lead: "References from people I have worked with: what they saw in my work, how we collaborated, and what changed in the projects we built together.",
     source: "View original",
   },
 
   faq: {
-    index: "07",
+    index: "08",
     title: "Questions",
     lead: "What people usually ask before we start: how I work, how long it takes, what I need from you, and how we agree on what gets delivered and when.",
   },
 
   contact: {
-    index: "08",
+    index: "09",
     title: "Contact",
     lead: "Tell me what you want to build, improve, or fix. I reply within 24 hours.",
     channelsTitle: "Direct channels",
@@ -206,7 +206,7 @@ const en = {
   },
 
   blog: {
-    index: "05",
+    index: "10",
     title: "Blog",
     lead: "I write about how digital products get built and kept alive: decisions, costs, and process for small and mid-sized businesses.",
     searchLabel: "Search articles",

@@ -7,33 +7,12 @@ import { usePathname } from "next/navigation";
 import type { Locale } from "@/shared/i18n/config";
 import { cn } from "@/shared/lib/cn";
 import type { NavLink } from "./nav-types";
-import { ScrollSmoother, ScrollTrigger, useGSAP } from "@/shared/lib/gsap";
+import { ScrollTrigger, useGSAP } from "@/shared/lib/gsap";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 import { BrandMark } from "./brand-mark";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { ThemeToggle } from "./theme-toggle";
-
-// ScrollSmoother owns scrolling, so native anchor jumps would fight it. If the
-// Section is absent on nested routes, so leave navigation to the browser and let
-// the absolute href return to the home page.
-function handleAnchor(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
-	const hashIndex = href.indexOf("#");
-	if (hashIndex === -1) return;
-
-	const target = document.getElementById(href.slice(hashIndex + 1));
-	if (!target) return;
-
-	e.preventDefault();
-	window.history.replaceState(null, "", href);
-	const smoother = ScrollSmoother.get();
-
-	if (smoother) {
-		smoother.scrollTo(target, true, "top top");
-	} else {
-		target.scrollIntoView();
-	}
-}
 
 export function Nav({
 	locale,
@@ -170,10 +149,7 @@ export function Nav({
 			<MobileMenu
 				open={open}
 				onCloseAction={() => setOpen(false)}
-				onNavigateAction={(e, href) => {
-					handleAnchor(e, href);
-					setOpen(false);
-				}}
+				onNavigateAction={() => setOpen(false)}
 				links={links}
 				label={menuLabel}
 				closeLabel={closeLabel}

@@ -25,22 +25,26 @@ export function Projects({
 
       mm.add(OK, () => {
         const container = containerRef.current
-        if (!container || container.getBoundingClientRect().top <= window.innerHeight) return
+        if (!container) return
 
         const cards = Array.from(container.querySelectorAll<HTMLElement>('.project-card'))
 
-        gsap.fromTo(
-          cards,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: DUR.slow,
-            ease: EASE.brutal,
-            stagger: 0.12,
-            scrollTrigger: { trigger: container, start: 'top 82%', once: true },
-          },
-        )
+        cards.forEach((card) => {
+          // Keep cards already at or above the reveal line visible on hydration.
+          if (card.getBoundingClientRect().top <= window.innerHeight * 0.82) return
+
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 24 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: DUR.slow,
+              ease: EASE.brutal,
+              scrollTrigger: { trigger: card, start: 'top 82%', once: true },
+            },
+          )
+        })
       })
 
       return () => mm.revert()

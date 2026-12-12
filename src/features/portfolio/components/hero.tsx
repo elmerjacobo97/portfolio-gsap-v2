@@ -272,6 +272,16 @@ function HeroView({
 							{dict.projectsCta}
 						</ArrowLink>
 					</div>
+					<dl className="border-rule mt-8 grid grid-cols-3 gap-x-3 border-t pt-4 lg:hidden">
+						{dict.trust.map((item) => (
+							<div key={item.label} className="flex min-w-0 flex-col gap-1">
+								<dt className="u-label text-text-dim">{item.label}</dt>
+								<dd className="u-wide text-text order-first text-lg sm:text-xl">
+									{item.value}
+								</dd>
+							</div>
+						))}
+					</dl>
 				</div>
 
 				<div className="hero-artifact border-rule bg-surface-inset order-3 col-span-12 mt-10 border lg:order-none lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:mt-10 lg:self-start">

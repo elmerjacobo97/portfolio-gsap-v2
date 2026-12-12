@@ -18,6 +18,7 @@ export function TransitionLink({
   children,
   className,
   prefetch = true,
+  onClick,
   onFocus,
   onBlur,
   'aria-current': ariaCurrent,
@@ -26,6 +27,7 @@ export function TransitionLink({
   children: React.ReactNode
   className?: string
   prefetch?: boolean
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>
   /** Callers that animate on hover pass these to mirror the state on focus. */
   onFocus?: React.FocusEventHandler<HTMLAnchorElement>
   onBlur?: React.FocusEventHandler<HTMLAnchorElement>
@@ -39,6 +41,9 @@ export function TransitionLink({
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
       return
     }
+
+    onClick?.(e)
+    if (e.defaultPrevented) return
 
     e.preventDefault()
     const reduced = window.matchMedia(REDUCED).matches

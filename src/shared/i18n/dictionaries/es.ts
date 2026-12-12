@@ -126,20 +126,20 @@ const es = {
   },
 
   testimonials: {
-    index: "06",
+    index: "07",
     title: "Lo que dicen",
     lead: "Referencias de personas con las que he trabajado: lo que vieron en mi trabajo, cómo colaboramos y qué cambió en los proyectos que construimos juntos.",
     source: "Ver original",
   },
 
   faq: {
-    index: "07",
+    index: "08",
     title: "Preguntas",
     lead: "Lo que suelen preguntarme antes de empezar: cómo trabajo, cuánto tarda, qué necesito de ti y cómo acordamos qué se entrega y cuándo.",
   },
 
   contact: {
-    index: "08",
+    index: "09",
     title: "Contacto",
     lead: "Cuéntame qué quieres construir, mejorar o resolver. Respondo en menos de 24 horas.",
     channelsTitle: "Canales directos",
@@ -203,7 +203,7 @@ const es = {
   },
 
   blog: {
-    index: "05",
+    index: "10",
     title: "Blog",
     lead: "Escribo sobre cómo se construyen y se mantienen los productos digitales: decisiones, costos y procesos para negocios pequeños y medianos.",
     searchLabel: "Buscar artículos",

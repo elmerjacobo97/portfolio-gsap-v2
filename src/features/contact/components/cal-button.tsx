@@ -2,10 +2,11 @@
 
 import dynamic from "next/dynamic";
 import { CalendarDays, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { site } from "@/shared/lib/site";
+import { useScrollSmootherDialog } from "@/shared/lib/use-scroll-smoother-dialog";
 import type { Locale } from "@/shared/i18n/config";
 import { ChannelRow } from "./channel-row";
 
@@ -30,18 +31,17 @@ export function CalButton({
 	const [open, setOpen] = useState(false);
 	const dialogRef = useRef<HTMLDialogElement>(null);
 
-	useEffect(() => {
-		if (!open) return;
-		const dialog = dialogRef.current;
-		if (dialog && !dialog.open) dialog.showModal();
-	}, [open]);
+	useScrollSmootherDialog(open, dialogRef);
 
 	const dialog = (
 		<dialog
 			ref={dialogRef}
 			aria-label={label}
 			onClose={() => setOpen(false)}
-			className="bg-canvas/95 text-text m-0 h-dvh max-h-none w-screen max-w-none border-0 p-0 backdrop:bg-canvas/70 backdrop:backdrop-blur-md open:flex open:flex-col"
+			onClick={(event) => {
+				if (event.target === event.currentTarget) dialogRef.current?.close();
+			}}
+			className="bg-canvas/95 text-text m-auto h-[94dvh] max-h-none w-[min(72rem,96vw)] max-w-none border-0 p-0 backdrop:bg-canvas/70 backdrop:backdrop-blur-md open:flex open:flex-col"
 		>
 			<div className="page-pad flex justify-end py-5">
 				<button
