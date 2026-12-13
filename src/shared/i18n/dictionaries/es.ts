@@ -24,6 +24,7 @@ const es = {
     activateLight: "Activar modo claro",
     activateDark: "Activar modo oscuro",
     search: "Buscar en el sitio",
+    backToTop: "Volver arriba",
   },
 
   hero: {

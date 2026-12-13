@@ -17,6 +17,7 @@ import {
 } from "@/shared/components/layout/command-palette";
 import { Footer } from "@/shared/components/layout/footer";
 import { Nav } from "@/shared/components/layout/nav";
+import { ScrollToTop } from "@/shared/components/layout/scroll-to-top";
 import { SkipLink } from "@/shared/components/layout/skip-link";
 import { JsonLd } from "./_components/site-json-ld";
 import { buildAlternates } from "@/shared/lib/seo";
@@ -230,6 +231,7 @@ export default async function RootLayout({
 							whatsappHref={whatsappHref}
 						/>
 						<ScrollProgress />
+						<ScrollToTop label={dict.nav.backToTop} />
 
 						<div className="relative z-10">
 							{children}

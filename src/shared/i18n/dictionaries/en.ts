@@ -26,6 +26,7 @@ const en = {
     activateLight: "Activate light mode",
     activateDark: "Activate dark mode",
     search: "Search site",
+    backToTop: "Back to top",
   },
 
   hero: {
