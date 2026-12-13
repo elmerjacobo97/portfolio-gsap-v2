@@ -204,9 +204,6 @@ const en = {
       successTitle: "Message sent",
       successBody:
         "I will get back to you within 24 hours. Thanks for writing.",
-      responseLabel: "Next step",
-      responseValue:
-        "You will receive a personal reply, not an automated sequence.",
       errorGeneric:
         "The message could not be sent. Reach me on WhatsApp or email.",
       errors: {

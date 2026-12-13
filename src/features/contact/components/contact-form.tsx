@@ -212,12 +212,6 @@ export function ContactForm({
 				<p className="u-label min-h-[1em] text-text-dim" aria-live="polite">
 					{pending ? dict.sendingHint : ""}
 				</p>
-				<div className="border-rule border-t pt-5">
-					<p className="u-label text-accent">{dict.responseLabel}</p>
-					<p className="text-body text-text-secondary mt-2 max-w-[48ch]">
-						{dict.responseValue}
-					</p>
-				</div>
 			</form>
 		</div>
 	);

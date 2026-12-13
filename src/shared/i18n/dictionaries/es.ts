@@ -201,9 +201,6 @@ const es = {
       sendingHint: "El envío seguro está en curso",
       successTitle: "Mensaje enviado",
       successBody: "Te respondo en menos de 24 horas. Gracias por escribir.",
-      responseLabel: "Siguiente paso",
-      responseValue:
-        "Recibirás una respuesta personal, no una secuencia automática.",
       errorGeneric:
         "No pudimos enviar el mensaje. Escríbeme por WhatsApp o email.",
       errors: {
