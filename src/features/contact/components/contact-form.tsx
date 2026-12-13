@@ -200,7 +200,7 @@ export function ContactForm({
 				{state.ok ? (
 					<div
 						role="status"
-						className="border-accent/40 bg-surface-inset rounded-xl border px-5 py-4"
+						className="border-accent/40 bg-surface rounded-xl border px-5 py-4"
 					>
 						<p className="u-label text-accent">{dict.successTitle}</p>
 						<p className="text-body text-text-secondary mt-2">
@@ -208,10 +208,15 @@ export function ContactForm({
 						</p>
 					</div>
 				) : null}
-				<p className="text-meta text-text-dim">{dict.privacyNote}</p>
-				<p className="u-label min-h-[1em] text-text-dim" aria-live="polite">
-					{pending ? dict.sendingHint : ""}
-				</p>
+				<div className="space-y-2">
+					<p className="text-meta text-text-dim">{dict.privacyNote}</p>
+					<p
+						className={pending ? "u-label text-text-dim" : "sr-only"}
+						aria-live="polite"
+					>
+						{pending ? dict.sendingHint : ""}
+					</p>
+				</div>
 			</form>
 		</div>
 	);
