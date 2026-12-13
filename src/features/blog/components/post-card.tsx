@@ -74,6 +74,7 @@ export function PostCard({
 			<div className="border-rule relative mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t pt-3">
 				<ArrowLink
 					href={href}
+					tone="outline"
 					analyticsEvent="post_view"
 					analyticsSource={post.slug}
 					className="u-meta"

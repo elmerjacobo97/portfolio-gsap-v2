@@ -161,45 +161,42 @@ export default async function BlogArticle({ params }: { params: Params }) {
 					</TransitionLink>
 
 					<header className="mt-10">
-						<div className="u-meta text-text-dim flex flex-wrap gap-x-3 gap-y-1">
-							<time dateTime={isoDate} className="text-accent">
+						<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+							<time dateTime={isoDate} className="u-meta text-accent">
 								{formatPostDate(post.date, locale)}
 							</time>
-							{post.category ? (
-								<span className="inline-flex gap-x-3">
-									<span aria-hidden className="text-outline">
-										/
-									</span>
-									<TransitionLink
-										href={`/${locale}/blog?category=${encodeURIComponent(post.category)}`}
-										className="hover:text-accent transition-colors duration-200"
-									>
-										{post.category}
-									</TransitionLink>
-								</span>
-							) : null}
-							{tags.map((tag) => (
-								<span key={tag} className="inline-flex gap-x-3">
-									<span aria-hidden className="text-outline">
-										/
-									</span>
-									<TransitionLink
-										href={`/${locale}/blog?q=${encodeURIComponent(tag)}`}
-										className="hover:text-accent transition-colors duration-200"
-									>
-										{tag}
-									</TransitionLink>
-								</span>
-							))}
-							<span className="inline-flex gap-x-3">
-								<span aria-hidden className="text-outline">
-									/
-								</span>
-								<span>
-									{post.readingMinutes} {dict.blog.readingUnit}
-								</span>
+							<span aria-hidden className="u-meta text-outline">
+								/
+							</span>
+							<span className="u-meta text-text-dim">
+								{post.readingMinutes} {dict.blog.readingUnit}
 							</span>
 						</div>
+
+						{post.category || tags.length > 0 ? (
+							<ul className="mt-4 flex flex-wrap gap-2">
+								{post.category ? (
+									<li>
+										<TransitionLink
+											href={`/${locale}/blog?category=${encodeURIComponent(post.category)}`}
+											className="u-label border-rule bg-surface-inset text-text-dim hover:border-rule-strong hover:text-accent inline-flex rounded-lg border px-3 py-2 transition-colors duration-200"
+										>
+											{post.category}
+										</TransitionLink>
+									</li>
+								) : null}
+								{tags.map((tag) => (
+									<li key={tag}>
+										<TransitionLink
+											href={`/${locale}/blog?q=${encodeURIComponent(tag)}`}
+											className="u-label border-rule bg-surface-inset text-text-dim hover:border-rule-strong hover:text-accent inline-flex rounded-lg border px-3 py-2 transition-colors duration-200"
+										>
+											{tag}
+										</TransitionLink>
+									</li>
+								))}
+							</ul>
+						) : null}
 
 						<h1 className="text-h1 u-wide mt-6">{post.title}</h1>
 						<p className="text-lead text-text-secondary mt-6 max-w-[58ch]">
