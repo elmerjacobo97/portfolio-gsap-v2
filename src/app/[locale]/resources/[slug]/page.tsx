@@ -78,6 +78,7 @@ export default async function ResourceDetail({ params }: { params: Params }) {
 
 	const title = t(resource.title, locale);
 	const description = t(resource.description, locale);
+	const downloadHref = `/downloads/${resource.file.split("/").pop()}`;
 
 	return (
 		<main id="main" className="pt-32 pb-[var(--spacing-section)] md:pt-44">
@@ -127,7 +128,7 @@ export default async function ResourceDetail({ params }: { params: Params }) {
 
 						<div className="mt-8 flex flex-wrap gap-3">
 							<a
-								href={resource.file}
+								href={downloadHref}
 								download
 								data-analytics-event="resource_download"
 								data-analytics-source={`${resource.slug}-detail`}

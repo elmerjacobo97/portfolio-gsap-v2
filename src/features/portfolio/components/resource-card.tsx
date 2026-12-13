@@ -33,6 +33,7 @@ export function ResourceCard({
 	onPreview: (resource: Resource) => void;
 }) {
 	const guideHref = `/${locale}/resources/${resource.slug}`;
+	const downloadHref = `/downloads/${resource.file.split("/").pop()}`;
 	const searchText = [
 		t(resource.title, locale),
 		t(resource.description, locale),
@@ -124,7 +125,7 @@ export function ResourceCard({
 						</span>
 					</ArrowLink>
 					<a
-						href={resource.file}
+						href={downloadHref}
 						download
 						data-analytics-event="resource_download"
 						data-analytics-source={resource.slug}
