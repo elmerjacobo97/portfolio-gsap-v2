@@ -118,7 +118,10 @@ export function ResourceCard({
 						analyticsSource={resource.slug}
 						className={`${actionClasses} border-rule-strong text-text hover:border-accent hover:text-accent border`}
 					>
-						<span className={labelClasses}>{dict.openLabel}</span>
+						<span className={labelClasses}>
+							{dict.openLabel}
+							<span className="max-md:hidden"> {dict.formatLabel}</span>
+						</span>
 					</ArrowLink>
 					<a
 						href={resource.file}
@@ -128,7 +131,10 @@ export function ResourceCard({
 						className={`${actionClasses} border-rule-strong text-text hover:border-accent hover:text-accent border`}
 					>
 						<Download {...ICON_PROPS} />
-						<span className={labelClasses}>{dict.downloadLabel}</span>
+						<span className={labelClasses}>
+							{dict.downloadLabel}
+							<span className="max-md:hidden"> {dict.formatLabel}</span>
+						</span>
 					</a>
 				</div>
 			</div>

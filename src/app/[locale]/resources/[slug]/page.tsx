@@ -134,7 +134,8 @@ export default async function ResourceDetail({ params }: { params: Params }) {
 								className="u-meta bg-accent-fill !text-on-accent hover:bg-accent-fill/90 inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-3 transition-[scale,transform,background-color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99]"
 							>
 								<Download aria-hidden size={16} strokeWidth={1.75} />
-								{dict.resources.downloadLabel}
+								{dict.resources.downloadLabel}{" "}
+								{dict.resources.formatLabel}
 							</a>
 							<ArrowLink
 								href={resource.file}
@@ -144,7 +145,7 @@ export default async function ResourceDetail({ params }: { params: Params }) {
 								analyticsSource={`${resource.slug}-detail`}
 								className="u-meta"
 							>
-								{dict.resources.openLabel}
+								{dict.resources.openLabel} {dict.resources.formatLabel}
 							</ArrowLink>
 						</div>
 					</header>
