@@ -438,7 +438,6 @@ export const projects: readonly Project[] = [
     order: 2,
     year: 2026,
     client: { es: "ABEHA · IBC", en: "ABEHA · IBC" },
-    liveUrl: "https://ibctechnologies.net/",
     stack: [
       "Laravel",
       "Inertia",
