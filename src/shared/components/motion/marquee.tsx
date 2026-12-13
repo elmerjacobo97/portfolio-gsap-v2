@@ -17,7 +17,7 @@ export function Marquee({
 	trackClassName?: string;
 }) {
 	return (
-		<div className={cn("overflow-hidden", className)}>
+		<div className={cn("marquee-fade overflow-hidden", className)}>
 			<div
 				className={cn("marquee-track flex w-max", trackClassName)}
 				style={{

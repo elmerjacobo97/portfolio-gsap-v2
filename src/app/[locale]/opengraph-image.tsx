@@ -34,7 +34,9 @@ export default async function OpengraphImage({
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#0A0A09',
+          backgroundColor: '#0A0A09',
+          backgroundImage:
+            'radial-gradient(circle at 50% -15%, rgba(232, 220, 192, 0.14), rgba(10, 10, 9, 0) 65%)',
           color: '#F3F0E8',
           padding: 72,
           fontFamily: 'sans-serif',

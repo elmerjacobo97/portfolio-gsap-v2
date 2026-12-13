@@ -172,7 +172,7 @@ export function Services({
 					</div>
 				</div>
 
-				<div className="border-rule bg-surface-inset relative col-span-12 hidden overflow-hidden rounded-2xl border lg:col-span-7 lg:grid lg:min-h-[36rem]">
+				<div className="surface-sheen border-rule bg-surface-inset relative col-span-12 hidden overflow-hidden rounded-2xl border lg:col-span-7 lg:grid lg:min-h-[36rem]">
 					{services.map((service) => (
 						<div
 							key={`sizer-${service.code}`}

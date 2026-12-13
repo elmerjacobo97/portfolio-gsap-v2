@@ -23,7 +23,7 @@ export function Contact({
 	return (
 		<section
 			id="contact"
-			className="border-rule border-t py-[var(--spacing-section)]"
+			className="contact-ambient border-rule border-t py-[var(--spacing-section)]"
 		>
 			<div className="grid-page">
 			<Reveal className="col-span-12">
@@ -35,14 +35,14 @@ export function Contact({
 			</Reveal>
 
 			<Reveal className="order-2 col-span-12 mt-14 lg:order-none lg:col-span-6 lg:mt-20">
-				<div className="border-rule bg-surface-inset relative h-full overflow-hidden rounded-2xl border p-6 sm:p-10 lg:p-12">
+				<div className="surface-sheen border-rule bg-surface-inset relative h-full overflow-hidden rounded-2xl border p-6 sm:p-10 lg:p-12">
 					<ContactForm dict={dict.form} locale={locale} />
 				</div>
 			</Reveal>
 
 			{/* Ordered by friction: WhatsApp lowest, booking next, email last. */}
 			<Reveal className="order-1 col-span-12 mt-14 lg:order-none lg:col-span-6 lg:col-start-7 lg:mt-20">
-				<div className="border-rule bg-surface-inset relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-2xl border p-6 sm:p-10 lg:p-12">
+				<div className="surface-sheen border-rule bg-surface-inset relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-2xl border p-6 sm:p-10 lg:p-12">
 					<div>
 						<p className="u-label mb-5">{dict.channelsTitle}</p>
 						<div className="flex flex-col gap-3">

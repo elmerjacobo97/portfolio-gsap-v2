@@ -135,6 +135,61 @@
   );
 }
 
+/* Subtle bottom ambient studio light mirroring hero-ambient at the page close. */
+@utility contact-ambient {
+  background-image: radial-gradient(
+    ellipse 75% 50% at 50% 112%,
+    color-mix(in srgb, var(--color-accent) 8%, transparent),
+    transparent 72%
+  );
+}
+
+/* Subtle bottom vignette to ground photography and project plates against the canvas. */
+@utility media-scrim {
+  background-image: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-scrim) 30%, transparent) 0%,
+    transparent 36%
+  );
+}
+
+/* Monochromatic progress gradient: muted accent → full accent → bright text tip. */
+@utility scroll-progress-fill {
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-accent-fill) 50%, var(--color-canvas)) 0%,
+    var(--color-accent-fill) 70%,
+    var(--color-text) 100%
+  );
+}
+
+/* Hairline top-edge studio sheen for featured panels and interactive cards. */
+.surface-sheen::before {
+  content: "";
+  position: absolute;
+  inset-inline: 12%;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-accent) 38%, transparent),
+    transparent
+  );
+  opacity: 0.7;
+  transition: opacity 250ms var(--ease-motion);
+}
+
+.surface-sheen-hover::before {
+  opacity: 0;
+}
+
+.surface-sheen-hover:hover::before,
+.surface-sheen-hover:focus-within::before {
+  opacity: 1;
+}
+
 /* The hard horizontal rule motif. */
 @utility rule-h {
   display: block;
@@ -405,6 +460,23 @@ html.light .post-body pre.shiki span {
   }
 }
 
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
 .marquee-track {
   animation: marquee-scroll 26s linear infinite;
   will-change: transform;
@@ -422,6 +494,11 @@ html.light .post-body pre.shiki span {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .marquee-fade {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .marquee-track {

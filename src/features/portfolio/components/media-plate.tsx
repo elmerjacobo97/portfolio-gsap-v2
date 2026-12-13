@@ -26,18 +26,26 @@ export function MediaPlate({
 			)}
 		>
 			{project.cover ? (
-				<Image
-					src={project.cover.src}
-					width={project.cover.width}
-					height={project.cover.height}
-					alt={project.cover.alt[locale]}
-					loading={wide ? "eager" : "lazy"}
-					sizes="(max-width: 768px) 100vw, 60vw"
-					className={cn(
-						"project-media size-full",
-						project.cover.fit === "contain" ? "object-contain" : "object-cover",
-					)}
-				/>
+				<>
+					<Image
+						src={project.cover.src}
+						width={project.cover.width}
+						height={project.cover.height}
+						alt={project.cover.alt[locale]}
+						loading={wide ? "eager" : "lazy"}
+						sizes="(max-width: 768px) 100vw, 60vw"
+						className={cn(
+							"project-media size-full",
+							project.cover.fit === "contain"
+								? "object-contain"
+								: "object-cover",
+						)}
+					/>
+					<div
+						aria-hidden
+						className="media-scrim pointer-events-none absolute inset-0"
+					/>
+				</>
 			) : null}
 		</div>
 	);

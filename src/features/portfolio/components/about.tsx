@@ -28,6 +28,10 @@ export function About({
 						sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 42vw"
 						className="object-cover"
 					/>
+					<div
+						aria-hidden
+						className="media-scrim pointer-events-none absolute inset-0"
+					/>
 				</MediaReveal>
 
 				<Reveal className="col-span-12 mt-12 lg:col-span-6 lg:col-start-7 lg:mt-16">

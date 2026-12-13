@@ -29,7 +29,7 @@ export function PostCard({
 	return (
 		<article
 			className={cn(
-				"post-card group border-rule bg-surface-inset hover:border-accent relative flex flex-col overflow-hidden rounded-2xl border p-6 transition-colors duration-250 md:p-8",
+				"post-card surface-sheen surface-sheen-hover group border-rule bg-surface-inset hover:border-accent relative flex flex-col overflow-hidden rounded-2xl border p-6 transition-colors duration-250 md:p-8",
 				"col-span-12",
 				placement(index),
 			)}

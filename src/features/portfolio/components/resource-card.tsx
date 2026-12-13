@@ -46,7 +46,7 @@ export function ResourceCard({
 
 	return (
 		<article
-			className="resource-item border-rule bg-surface-inset hover:border-rule-strong grid gap-6 rounded-2xl border p-6 transition-colors duration-250 sm:p-8 md:grid-cols-[minmax(0,1fr)_15rem] md:gap-0 lg:grid-cols-[minmax(0,1fr)_17rem]"
+			className="resource-item surface-sheen surface-sheen-hover border-rule bg-surface-inset hover:border-rule-strong relative grid gap-6 overflow-hidden rounded-2xl border p-6 transition-colors duration-250 sm:p-8 md:grid-cols-[minmax(0,1fr)_15rem] md:gap-0 lg:grid-cols-[minmax(0,1fr)_17rem]"
 			data-resource-search={searchText}
 		>
 			<div className="min-w-0 md:pr-8 lg:pr-10">
