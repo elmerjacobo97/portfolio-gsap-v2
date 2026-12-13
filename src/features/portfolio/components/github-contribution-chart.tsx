@@ -199,9 +199,9 @@ export function GithubContributionChart({
 					ref={scrollRef}
 					role="group"
 					aria-label={labels.heatmapAria}
-					className="overflow-x-auto pb-1"
+					className="overflow-x-auto"
 				>
-					<div className="min-w-[42rem] lg:min-w-0">
+					<div className="min-w-[42rem] p-1 lg:min-w-0">
 						<div
 							aria-hidden
 							style={{ gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` }}
