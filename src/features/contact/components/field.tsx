@@ -83,6 +83,7 @@ export function Field({
 						type={type}
 						placeholder={placeholder}
 						autoComplete={autoComplete}
+						spellCheck={type === "email" ? false : undefined}
 						required={required}
 						defaultValue={defaultValue}
 						aria-invalid={error ? true : undefined}

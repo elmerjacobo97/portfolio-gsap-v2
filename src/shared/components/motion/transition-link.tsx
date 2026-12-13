@@ -14,6 +14,7 @@ export function TransitionLink({
 	children,
 	className,
 	prefetch = true,
+	scroll,
 	onClick,
 	onFocus,
 	onBlur,
@@ -23,6 +24,7 @@ export function TransitionLink({
 	children: React.ReactNode;
 	className?: string;
 	prefetch?: boolean;
+	scroll?: boolean;
 	onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 	onFocus?: React.FocusEventHandler<HTMLAnchorElement>;
 	onBlur?: React.FocusEventHandler<HTMLAnchorElement>;
@@ -66,6 +68,7 @@ export function TransitionLink({
 		<Link
 			href={href}
 			prefetch={prefetch}
+			scroll={scroll}
 			onClick={handleClick}
 			onPointerEnter={() => router.prefetch(href)}
 			onFocus={onFocus}

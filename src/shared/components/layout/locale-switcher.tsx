@@ -27,6 +27,7 @@ export function LocaleSwitcher({
 		<TransitionLink
 			href={href}
 			prefetch
+			scroll={false}
 			className="u-meta text-text-dim hover:text-accent hover:bg-surface-inset inline-flex items-center rounded-lg px-2.5 py-2 transition-colors duration-200"
 		>
 			{/*

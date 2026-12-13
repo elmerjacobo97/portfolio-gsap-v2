@@ -198,10 +198,10 @@ const es = {
       ],
       message: "Cuéntame qué quieres resolver",
       messagePlaceholder:
-        "Qué estás construyendo, tu objetivo principal y si tienes una fecha ideal...",
+        "Qué estás construyendo, tu objetivo principal y si tienes una fecha ideal…",
       submit: "Enviar mensaje",
       privacyNote: "Uso tus datos solo para responderte. No se comparten.",
-      sending: "Enviando mensaje",
+      sending: "Enviando mensaje…",
       sendingHint: "El envío seguro está en curso",
       successTitle: "Mensaje enviado",
       successBody: "Te respondo en menos de 24 horas. Gracias por escribir.",

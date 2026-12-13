@@ -200,10 +200,10 @@ const en = {
       ],
       message: "Tell me what you want to solve",
       messagePlaceholder:
-        "What you are building, your main goal, and any target timeline...",
+        "What you are building, your main goal, and any target timeline…",
       submit: "Send message",
       privacyNote: "I use your details only to reply. Nothing is shared.",
-      sending: "Sending message",
+      sending: "Sending message…",
       sendingHint: "Secure delivery is in progress",
       successTitle: "Message sent",
       successBody:
