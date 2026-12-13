@@ -178,6 +178,9 @@ const en = {
     email: "contacto@elmerjacobo.dev",
     whatsappPrefill:
       "Hi Elmer, I saw your portfolio and I would like to talk about a project.",
+    directLabel: "Direct with me",
+    directNote:
+      "You talk straight to me, with no middlemen or account managers. I will tell you clearly if I can help and the best next step.",
     form: {
       name: "Name",
       namePlaceholder: "Your full name",

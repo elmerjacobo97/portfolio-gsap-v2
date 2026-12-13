@@ -171,32 +171,37 @@ export function ContactForm({
 					defaultValue={state.values?.message}
 				/>
 
-				<button
-					type="submit"
-					disabled={pending}
-					className="u-meta bg-accent-fill text-on-accent hover:bg-accent-fill/90 relative cursor-pointer overflow-hidden rounded-lg px-7 py-4 transition-[scale,transform,background-color,color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
-				>
-					<span className="relative z-10">
-						{pending ? dict.sending : dict.submit}
-					</span>
-					<m.span
-						aria-hidden
-						initial={false}
-						animate={
-							!pending
-								? { scaleX: 0 }
-								: reduced
-									? { scaleX: 1 }
-									: { scaleX: [0.08, 1, 0.08] }
-						}
-						transition={
-							pending && !reduced
-								? { duration: 1.4, ease: MOTION_EASE, repeat: Infinity }
-								: { duration: 0.25, ease: MOTION_EASE }
-						}
-						className="bg-accent-fill absolute inset-x-0 bottom-0 block h-0.5 origin-left"
-					/>
-				</button>
+				<div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+					<button
+						type="submit"
+						disabled={pending}
+						className="u-meta bg-accent-fill text-on-accent hover:bg-accent-fill/90 relative shrink-0 cursor-pointer overflow-hidden rounded-lg px-7 py-4 transition-[scale,transform,background-color,color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
+					>
+						<span className="relative z-10">
+							{pending ? dict.sending : dict.submit}
+						</span>
+						<m.span
+							aria-hidden
+							initial={false}
+							animate={
+								!pending
+									? { scaleX: 0 }
+									: reduced
+										? { scaleX: 1 }
+										: { scaleX: [0.08, 1, 0.08] }
+							}
+							transition={
+								pending && !reduced
+									? { duration: 1.4, ease: MOTION_EASE, repeat: Infinity }
+									: { duration: 0.25, ease: MOTION_EASE }
+							}
+							className="bg-accent-fill absolute inset-x-0 bottom-0 block h-0.5 origin-left"
+						/>
+					</button>
+					<p className="text-meta text-text-dim max-w-[34ch]">
+						{dict.privacyNote}
+					</p>
+				</div>
 				{state.ok ? (
 					<div
 						role="status"
@@ -208,15 +213,12 @@ export function ContactForm({
 						</p>
 					</div>
 				) : null}
-				<div className="space-y-2">
-					<p className="text-meta text-text-dim">{dict.privacyNote}</p>
-					<p
-						className={pending ? "u-label text-text-dim" : "sr-only"}
-						aria-live="polite"
-					>
-						{pending ? dict.sendingHint : ""}
-					</p>
-				</div>
+				<p
+					className={pending ? "u-label text-text-dim" : "sr-only"}
+					aria-live="polite"
+				>
+					{pending ? dict.sendingHint : ""}
+				</p>
 			</form>
 		</div>
 	);
