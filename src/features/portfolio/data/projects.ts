@@ -507,7 +507,7 @@ export const projects: readonly Project[] = [
     year: 2025,
     client: { es: "Tarjetly · plataforma B2B con suscripción", en: "Tarjetly · B2B SaaS" },
     liveUrl: "https://tarjetly.com",
-    stack: ["React", "TypeScript", "Laravel", "MySQL", "Groq", "Stripe", "GCP"],
+    stack: ["React", "TypeScript", "Laravel", "PostgreSQL", "Groq", "Stripe", "GCP"],
     role: { es: "Desarrollador full stack", en: "Full Stack Developer" },
     title: { es: "Tarjetly", en: "Tarjetly" },
     tagline: {
