@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowDown } from "lucide-react";
+import { m, useReducedMotion } from "framer-motion";
 
 import { Reveal } from "@/shared/components/motion/reveal";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
@@ -18,6 +19,7 @@ export function Hero({
 	whatsappPrefill: string;
 }) {
 	const [activeStep, setActiveStep] = useState(0);
+	const reduceMotion = useReducedMotion();
 
 	return (
 		<section
@@ -149,7 +151,7 @@ export function Hero({
 			</div>
 
 			<div className="grid-page">
-				<Rule className="col-span-12 mb-6" />
+				<Rule className="col-span-12 mb-6 max-lg:hidden" />
 				<Reveal
 					variant="hero"
 					className="col-span-12 flex items-center justify-between gap-6"
@@ -168,7 +170,20 @@ export function Hero({
 					</dl>
 					<span className="u-label flex items-center gap-2">
 						{dict.scroll}
-						<ArrowDown aria-hidden size={14} strokeWidth={1.75} />
+						<m.span
+							aria-hidden
+							animate={reduceMotion ? undefined : { y: [0, 4, 0] }}
+							transition={{
+								duration: 1.6,
+								times: [0, 0.5, 1],
+								repeat: Infinity,
+								repeatDelay: 1.2,
+								ease: "easeInOut",
+							}}
+							className="inline-flex"
+						>
+							<ArrowDown aria-hidden size={14} strokeWidth={1.75} />
+						</m.span>
 					</span>
 				</Reveal>
 			</div>
