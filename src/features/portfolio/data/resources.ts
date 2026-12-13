@@ -138,7 +138,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["macOS", "CLI", "Disk cleanup", "Open source"],
 		file: "/resources/cmac-cheatsheet.pdf",
-		sizeKb: 305,
+		sizeKb: 348,
 		pages: 2,
 	},
 	{

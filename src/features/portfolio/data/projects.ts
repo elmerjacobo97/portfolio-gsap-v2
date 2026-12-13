@@ -185,8 +185,8 @@ export const projects: readonly Project[] = [
         kind: "list",
         items: [
           {
-            es: "Monorepo con Next.js 16, React 19, TypeScript estricto, Tailwind CSS 4, shadcn/ui y Supabase (Postgres con RLS, auth y realtime).",
-            en: "Monorepo with Next.js 16, React 19, strict TypeScript, Tailwind CSS 4, shadcn/ui, and Supabase (Postgres with RLS, auth, and realtime).",
+            es: "Monorepo con Next.js, React, TypeScript estricto, Tailwind CSS, shadcn/ui y Supabase (Postgres con RLS, auth y realtime).",
+            en: "Monorepo with Next.js, React, strict TypeScript, Tailwind CSS, shadcn/ui, and Supabase (Postgres with RLS, auth, and realtime).",
           },
           {
             es: "Cada feature nace de una spec versionada y se cubre con tests de Vitest. Construido con Claude Code y Cursor.",
@@ -337,12 +337,12 @@ export const projects: readonly Project[] = [
             en: "next-architecture and react-architecture: feature-based layout, App Router or TanStack Router, TanStack Query, Zod, Tailwind CSS, and shadcn/ui.",
           },
           {
-            es: "nuxt-architecture: Nuxt 4 con App directory, Nitro, Pinia, composables y validación con Zod.",
-            en: "nuxt-architecture: Nuxt 4 with App directory, Nitro, Pinia, composables, and Zod validation.",
+            es: "nuxt-architecture: Nuxt con App directory, Nitro, Pinia, composables y validación con Zod.",
+            en: "nuxt-architecture: Nuxt with App directory, Nitro, Pinia, composables, and Zod validation.",
           },
           {
-            es: "flutter-architecture: Riverpod con codegen, go_router, dio, freezed 3.0, fpdart y Clean Architecture opcional.",
-            en: "flutter-architecture: Riverpod codegen, go_router, dio, freezed 3.0, fpdart, and optional Clean Architecture.",
+            es: "flutter-architecture: Riverpod con codegen, go_router, dio, freezed, fpdart y Clean Architecture opcional.",
+            en: "flutter-architecture: Riverpod codegen, go_router, dio, freezed, fpdart, and optional Clean Architecture.",
           },
           {
             es: "Carga bajo demanda o como slash command (/next-architecture, /flutter-architecture) y se combina directo con Spec Flow Skills.",
@@ -657,8 +657,8 @@ export const projects: readonly Project[] = [
         kind: "list",
         items: [
           {
-            es: "Next.js 16 con App Router y estructura feature-based por dominio.",
-            en: "Next.js 16 with App Router and a domain-based feature structure.",
+            es: "Next.js con App Router y estructura feature-based por dominio.",
+            en: "Next.js with App Router and a domain-based feature structure.",
           },
           {
             es: "Supabase para base de datos y autenticación, separado entre browser, server y proxy.",
