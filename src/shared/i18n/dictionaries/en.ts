@@ -112,8 +112,11 @@ const en = {
     title: "Services",
     lead: "I choose the delivery based on what your business needs: from a landing page to a custom system. We can also start with a short session to define what will be done.",
     modeLabel: "Service",
-    deliverables: "What is included",
     cta: "Inquire about this service",
+    unsureTitle: "Not sure which one fits?",
+    unsureBody:
+      "We can talk for 30 minutes to define what to build first, what it costs, and where to start.",
+    unsureCta: "Go to contact",
     fitTitle: "We will work well together if...",
     fit: [
       "You have a concrete idea or business problem and need to turn it into a real website, app, or system.",

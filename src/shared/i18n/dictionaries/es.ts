@@ -110,8 +110,11 @@ const es = {
     title: "Servicios",
     lead: "Elijo la entrega según lo que tu negocio necesita: desde una landing hasta un sistema a medida. Podemos empezar con una sesión corta para definir qué se va a hacer.",
     modeLabel: "Servicio",
-    deliverables: "Qué incluye",
     cta: "Cotizar este servicio",
+    unsureTitle: "¿No encaja en una sola opción?",
+    unsureBody:
+      "Hablamos 30 minutos para definir qué conviene construir primero, cuánto cuesta y por dónde empezar.",
+    unsureCta: "Ir a contacto",
     fitTitle: "Podemos trabajar juntos si...",
     fit: [
       "Tienes una idea o un problema concreto en tu negocio y necesitas convertirlo en una web, app o sistema real.",

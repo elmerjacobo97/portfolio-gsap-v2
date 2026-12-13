@@ -12,6 +12,7 @@ import { cn } from "@/shared/lib/cn";
 import { requestContactScope } from "@/shared/lib/contact-scope";
 import { MOTION_EASE, prefersReducedMotion } from "@/shared/lib/motion";
 import { Reveal } from "@/shared/components/motion/reveal";
+import { ArrowLink } from "@/shared/components/ui/arrow-link";
 import { SectionHeader } from "@/shared/components/ui/section-header";
 
 export function Services({
@@ -60,8 +61,12 @@ export function Services({
 				<SectionHeader index={dict.index} title={dict.title} lead={dict.lead} />
 			</div>
 
-			<Reveal tall className="grid-page mt-12 items-start gap-y-4 md:mt-16">
-				<div className="border-rule bg-surface-inset col-span-12 flex flex-col gap-1.5 rounded-2xl border p-2.5 lg:col-span-5">
+			<Reveal
+				tall
+				className="grid-page mt-12 items-start gap-y-4 md:mt-16 lg:items-stretch"
+			>
+				<div className="border-rule bg-surface-inset col-span-12 flex flex-col justify-between gap-8 rounded-2xl border p-6 sm:p-8 lg:col-span-5 lg:p-10">
+					<div className="flex flex-col gap-1.5">
 					{services.map((service, index) => {
 						const selected = index === active;
 						const mobilePanelId = `service-panel-${service.code}-mobile`;
@@ -149,9 +154,40 @@ export function Services({
 							</div>
 						);
 					})}
+					</div>
+
+					<div className="border-rule border-t pt-6">
+						<p className="u-label text-accent">{dict.unsureTitle}</p>
+						<p className="text-body text-text-secondary mt-2.5 text-[0.9375rem] leading-relaxed">
+							{dict.unsureBody}
+						</p>
+						<ArrowLink
+							href="#contact"
+							tone="outline"
+							direction="down"
+							className="u-meta mt-5"
+						>
+							{dict.unsureCta}
+						</ArrowLink>
+					</div>
 				</div>
 
 				<div className="border-rule bg-surface-inset relative col-span-12 hidden overflow-hidden rounded-2xl border lg:col-span-7 lg:grid lg:min-h-[36rem]">
+					{services.map((service) => (
+						<div
+							key={`sizer-${service.code}`}
+							aria-hidden="true"
+							inert
+							className="pointer-events-none invisible col-start-1 row-start-1 flex flex-col justify-between p-6 select-none sm:p-8 lg:p-10"
+						>
+							<ServiceDetails
+								service={service}
+								dict={dict}
+								locale={locale}
+								isSizer
+							/>
+						</div>
+					))}
 					<AnimatePresence mode="wait" initial={false}>
 						<m.article
 							key={activeService.code}
@@ -160,8 +196,8 @@ export function Services({
 							initial={reduced ? false : { opacity: 0, y: 8 }}
 							animate={{ opacity: 1, y: 0 }}
 							exit={reduced ? undefined : { opacity: 0 }}
-							transition={{ duration: 0.3, ease: MOTION_EASE }}
-							className="col-start-1 row-start-1 flex flex-col justify-between p-8 lg:p-10"
+							transition={{ duration: 0.25, ease: MOTION_EASE }}
+							className="col-start-1 row-start-1 flex flex-col justify-between p-6 sm:p-8 lg:p-10"
 						>
 							<ServiceDetails
 								service={activeService}
@@ -207,15 +243,21 @@ function ServiceDetails({
 	dict,
 	locale,
 	onQuote,
+	isSizer = false,
 }: {
 	service: (typeof services)[number];
 	dict: Dictionary["services"];
 	locale: Locale;
-	onQuote: (
+	onQuote?: (
 		event: React.MouseEvent<HTMLAnchorElement>,
 		scopeIndex: number,
 	) => void;
+	isSizer?: boolean;
 }) {
+	const Heading = isSizer ? "p" : "h3";
+	const ctaClasses =
+		"group/arrow-link u-meta bg-accent-fill !text-on-accent hover:bg-accent-fill/90 hover:!text-on-accent focus-visible:!outline-text inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-3 whitespace-nowrap transition-[scale,transform,background-color,color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99]";
+
 	return (
 		<>
 			<div className="relative z-10">
@@ -231,16 +273,15 @@ function ServiceDetails({
 					</span>
 				</div>
 
-				<h3 className="text-h2 u-wide mt-8 max-w-[18ch]">
+				<Heading className="text-h2 u-wide mt-8 max-w-[18ch]">
 					{t(service.title, locale)}
-				</h3>
+				</Heading>
 				<p className="text-lead text-text-secondary mt-5 max-w-[44ch]">
 					{t(service.pitch, locale)}
 				</p>
 			</div>
 
-			<div className="relative z-10 mt-10 lg:grid lg:grid-cols-[8rem_1fr] lg:gap-8">
-				<p className="u-label mb-4 lg:mb-0">{dict.deliverables}</p>
+			<div className="relative z-10 mt-10">
 				<ul className="border-rule divide-rule divide-y border-y list-disc pl-6">
 					{t(service.deliverables, locale).map((item) => (
 						<li
@@ -254,21 +295,28 @@ function ServiceDetails({
 			</div>
 
 			<div className="relative z-10 mt-10">
-				<a
-					href="#contact"
-					onClick={(event) => onQuote(event, service.scopeIndex)}
-					data-analytics-event="contact_cta_click"
-					data-analytics-source={`service-${service.code}`}
-					className="group/arrow-link u-meta bg-accent-fill !text-on-accent hover:bg-accent-fill/90 hover:!text-on-accent focus-visible:!outline-text inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-3 whitespace-nowrap transition-[scale,transform,background-color,color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99]"
-				>
-					<span>{dict.cta}</span>
-					<ArrowDown
-						aria-hidden
-						size={16}
-						strokeWidth={1.75}
-						className="inline-block transition-transform duration-250 ease-(--ease-motion) group-hover/arrow-link:translate-y-1 group-focus-visible/arrow-link:translate-y-1"
-					/>
-				</a>
+				{isSizer ? (
+					<span className={ctaClasses}>
+						<span>{dict.cta}</span>
+						<ArrowDown aria-hidden size={16} strokeWidth={1.75} />
+					</span>
+				) : (
+					<a
+						href="#contact"
+						onClick={(event) => onQuote?.(event, service.scopeIndex)}
+						data-analytics-event="contact_cta_click"
+						data-analytics-source={`service-${service.code}`}
+						className={ctaClasses}
+					>
+						<span>{dict.cta}</span>
+						<ArrowDown
+							aria-hidden
+							size={16}
+							strokeWidth={1.75}
+							className="inline-block transition-transform duration-250 ease-(--ease-motion) group-hover/arrow-link:translate-y-1 group-focus-visible/arrow-link:translate-y-1"
+						/>
+					</a>
+				)}
 			</div>
 		</>
 	);

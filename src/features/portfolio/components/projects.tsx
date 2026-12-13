@@ -19,7 +19,10 @@ export function Projects({
 	const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
 	return (
-		<section id="projects" className="py-[var(--spacing-section)]">
+		<section
+			id="projects"
+			className="border-rule border-t py-[var(--spacing-section)]"
+		>
 			<div className="grid-page">
 				<SectionHeader index={dict.index} title={dict.title} lead={dict.lead} />
 			</div>

@@ -23,8 +23,9 @@ export function Contact({
 	return (
 		<section
 			id="contact"
-			className="border-rule grid-page border-t py-[var(--spacing-section)]"
+			className="border-rule border-t py-[var(--spacing-section)]"
 		>
+			<div className="grid-page">
 			<Reveal className="col-span-12">
 				<p className="u-label text-accent mb-5">{dict.index}</p>
 				<h2 className="text-display u-wide">{dict.title}</h2>
@@ -77,6 +78,7 @@ export function Contact({
 					</div>
 				</div>
 			</Reveal>
+			</div>
 		</section>
 	);
 }
