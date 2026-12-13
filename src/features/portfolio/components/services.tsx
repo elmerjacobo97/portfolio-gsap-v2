@@ -241,11 +241,11 @@ function ServiceDetails({
 
 			<div className="relative z-10 mt-10 lg:grid lg:grid-cols-[8rem_1fr] lg:gap-8">
 				<p className="u-label mb-4 lg:mb-0">{dict.deliverables}</p>
-				<ul className="border-rule divide-rule divide-y border-y">
+				<ul className="border-rule divide-rule divide-y border-y list-disc pl-6">
 					{t(service.deliverables, locale).map((item) => (
 						<li
 							key={item}
-							className="text-body text-text-secondary marker:text-accent list-disc py-3 pl-5"
+							className="text-body text-text-secondary marker:text-accent py-3"
 						>
 							{item}
 						</li>
