@@ -103,13 +103,13 @@ export const projects: readonly Project[] = [
     category: "project",
     order: 3,
     year: 2026,
-    client: { es: "Open source · InsForge", en: "Open source · InsForge" },
+    client: { es: "Open source · Individual", en: "Open source · Individual" },
     repoUrl: "https://github.com/elmerjacobo97/forge",
     stack: [
       "Next.js",
       "React",
       "TypeScript",
-      "InsForge",
+      "Supabase",
       "Tailwind CSS",
       "Node.js",
       "Claude Code",
@@ -185,8 +185,8 @@ export const projects: readonly Project[] = [
         kind: "list",
         items: [
           {
-            es: "Monorepo con Next.js 16, React 19, TypeScript estricto, Tailwind CSS 4, shadcn/ui e InsForge (Postgres con RLS, auth y realtime).",
-            en: "Monorepo with Next.js 16, React 19, strict TypeScript, Tailwind CSS 4, shadcn/ui, and InsForge (Postgres with RLS, auth, and realtime).",
+            es: "Monorepo con Next.js 16, React 19, TypeScript estricto, Tailwind CSS 4, shadcn/ui y Supabase (Postgres con RLS, auth y realtime).",
+            en: "Monorepo with Next.js 16, React 19, strict TypeScript, Tailwind CSS 4, shadcn/ui, and Supabase (Postgres with RLS, auth, and realtime).",
           },
           {
             es: "Cada feature nace de una spec versionada y se cubre con tests de Vitest. Construido con Claude Code y Cursor.",
