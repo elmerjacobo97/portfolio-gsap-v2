@@ -64,9 +64,9 @@ export function About({
 							</div>
 						))}
 					</dl>
-
-					{children}
 				</Reveal>
+
+				{children}
 			</div>
 		</section>
 	);

@@ -72,9 +72,6 @@ const en = {
     openLive: "View live",
     openRepo: "Source code",
     stackLabel: "Stack",
-    activityLabel: "GitHub activity",
-    activitySummary: "contributions in the last year",
-    activityCta: "View GitHub profile",
   },
 
   experience: {
@@ -105,6 +102,43 @@ const en = {
       { value: "4+", label: "products in production" },
     ],
     portraitAlt: "Portrait of Elmer Jacobo Otiniano",
+    activity: {
+      label: "GitHub activity",
+      summary: "contributions in the last year",
+      cta: "View GitHub profile",
+      updatedHint: "Public data · refreshed daily",
+      tabs: {
+        trend: "Trend",
+        calendar: "Calendar",
+      },
+      stats: {
+        total: "Contributions",
+        activeDays: "Active days",
+        bestStreak: "Best streak",
+        peakMonth: "Peak month",
+        daysUnit: "days",
+      },
+      chart: {
+        monthlyAria: "Monthly GitHub contributions over the last 12 months",
+        heatmapAria: "Annual GitHub contributions calendar",
+        contributionSingular: "contribution",
+        contributionPlural: "contributions",
+        noContributions: "No contributions",
+        activeDaysShort: "active days",
+        dayPeakShort: "daily peak",
+        ofYearShort: "of year",
+        ofTotalShort: "of",
+        hoverHint: "Hover or select a period to inspect details",
+        less: "Less",
+        more: "More",
+      },
+      languages: {
+        label: "Languages in public repos",
+        reposUnit: "repos",
+        repoSingular: "repo",
+        other: "Other",
+      },
+    },
   },
 
   services: {

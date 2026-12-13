@@ -32,7 +32,7 @@ export default async function Home({
       <Experience dict={dict.experience} locale={locale} />
       <Projects dict={dict.projects} locale={locale} />
       <About dict={dict.about}>
-        <GithubActivity dict={dict.projects} />
+        <GithubActivity dict={dict.about.activity} locale={locale} />
       </About>
       <Resources dict={dict.resources} locale={locale} />
       {/* <Testimonials dict={dict.testimonials} locale={locale} /> */}
