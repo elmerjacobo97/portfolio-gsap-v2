@@ -57,17 +57,17 @@ export function GithubLanguagesBar({
 
 	return (
 		<div className="border-rule mt-6 border-t pt-6">
-			<div className="flex flex-wrap items-baseline justify-between gap-2">
+			<div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
 				<p className="u-label text-accent">{labels.label}</p>
-				<p className="u-meta text-text-dim tabular-nums">
+				<p className="u-label text-text-dim min-h-[1.35em] truncate tabular-nums sm:text-right">
 					{activeItem ? (
 						<>
 							<span className="text-text">{displayName(activeItem)}</span>
-							<span aria-hidden className="text-outline mx-2">
+							<span aria-hidden className="text-outline mx-1.5">
 								·
 							</span>
-							{activeItem.count} {ofTotalShort} {totalRepos} {labels.reposUnit} (
-							{activeItem.percentage}%)
+							{activeItem.count} {ofTotalShort} {totalRepos} ({activeItem.percentage}
+							%)
 						</>
 					) : (
 						`${totalRepos} ${labels.reposUnit}`

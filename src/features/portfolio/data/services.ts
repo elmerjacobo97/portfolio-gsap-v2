@@ -253,15 +253,15 @@ export const services: readonly Service[] = [
 		deliverables: {
 			es: [
 				"Pasar tus datos a un sistema nuevo sin perderlos (Laravel, PostgreSQL)",
-				"Pruebas automáticas que detectan errores antes de que los vea un usuario",
-				"Cobros con Stripe si tu negocio los necesita",
-				"Revisión de qué parte hace qué, para que cambiar algo no rompa otra cosa",
+				"Cobros con Stripe y pruebas automáticas antes de que un error llegue al usuario",
+				"Despliegue en servidores Linux/VM (Google Cloud o AWS por SSH), dominios, SSL y redirecciones",
+				"Revisión de arquitectura para que cambiar una parte no rompa otra",
 			],
 			en: [
 				"Moving your data to a new system without losing it (Laravel, PostgreSQL)",
-				"Automated tests that catch errors before a user sees them",
-				"Stripe payments if your business needs them",
-				"A review of which part does what, so changing one thing does not break another",
+				"Stripe billing and automated tests that catch errors before users see them",
+				"Linux/VM server setup (Google Cloud or AWS over SSH), domains, SSL certificates, and redirects",
+				"Architecture review so changing one part does not break another",
 			],
 		},
 		timeline: {
@@ -315,25 +315,25 @@ export const services: readonly Service[] = [
 		code: "05",
 		scopeIndex: 4,
 		title: {
-			es: "IA y automatización",
-			en: "AI and automation",
+			es: "IA en productos digitales",
+			en: "AI for digital products",
 		},
 		pitch: {
-			es: "IA para una tarea concreta de tu negocio. Primero definimos la tarea; después elegimos la solución más simple.",
-			en: "AI for one concrete task in your business. We define the task first, then choose the simplest solution.",
+			es: "Integro IA en webs, apps o sistemas a medida para resolver una tarea concreta de tu negocio. Primero definimos el problema; después elegimos la solución más simple.",
+			en: "I integrate AI into websites, apps, or custom systems for one concrete task in your business. We define the problem first, then choose the simplest solution.",
 		},
 		deliverables: {
 			es: [
-				"Asistentes que responden, generan texto o extraen datos dentro de tu producto",
-				"Asistentes de IA con límites claros y revisión humana antes de actuar",
-				"Instrucciones guardadas con historial de cambios para que tu equipo las reutilice",
-				"Documentación para mantenerlo sin depender de una instrucción suelta",
+				"Funciones con IA integradas en tu web, app o panel (generación, clasificación o extracción de datos)",
+				"Salidas estructuradas y predecibles conectadas a los datos reales de tu producto",
+				"Límites claros, validaciones y revisión humana antes de ejecutar acciones críticas",
+				"Prompts versionados y documentación para mantenerlo sin depender de pruebas sueltas",
 			],
 			en: [
-				"Assistants that answer, generate text, or extract data inside your product",
-				"AI assistants with clear limits and human review before they act",
-				"Saved instructions with change history for your team to reuse",
-				"Documentation to maintain it without depending on a single loose prompt",
+				"AI features integrated into your website, app, or dashboard (generation, classification, or data extraction)",
+				"Structured, predictable outputs wired to your product's real data",
+				"Clear guardrails, validation, and human review before critical actions",
+				"Versioned prompts and documentation so your team can maintain it cleanly",
 			],
 		},
 		timeline: {
@@ -379,6 +379,78 @@ export const services: readonly Service[] = [
 					},
 					start: 2.3,
 					span: 0.7,
+				},
+			],
+		},
+	},
+	{
+		code: "06",
+		scopeIndex: 5,
+		title: {
+			es: "Asesoría en agentes de IA",
+			en: "AI agent consulting",
+		},
+		pitch: {
+			es: "Sesiones prácticas 1-a-1 o para equipos para trabajar con agentes de IA en proyectos reales (Claude Code, OpenCode, Codex y similares): skills, MCP y flujos completos.",
+			en: "Hands-on 1-on-1 or team sessions to work with AI coding agents on real projects (Claude Code, OpenCode, Codex, and similar tools): skills, MCP, and end-to-end workflows.",
+		},
+		deliverables: {
+			es: [
+				"Configuración de agentes, servidores MCP y permisos adaptados a tu stack y repositorio",
+				"Creación de skills propios, agentes personalizados e instrucciones versionadas en git",
+				"Flujo completo para planificar, auditar y programar sin depender de prompts improvisados",
+				"Práctica directa sobre tu proyecto real y guía documentada para reutilizar con tu equipo",
+			],
+			en: [
+				"Agent setup, MCP servers, and permissions tailored to your stack and repository",
+				"Authoring custom skills, specialized agents, and git-versioned instructions",
+				"End-to-end workflow to plan, verify, and ship code without improvised prompts",
+				"Live practice on your real codebase plus documented guides your team can reuse",
+			],
+		},
+		timeline: {
+			duration: { es: "1–2 semanas", en: "1–2 weeks" },
+			totalWeeks: 2,
+			phases: [
+				{
+					label: { es: "Diagnóstico", en: "Assessment" },
+					weekRange: { es: "Sem 1", en: "Wk 1" },
+					detail: {
+						es: "Revisamos tu flujo actual, herramientas y puntos de fricción.",
+						en: "Review your current workflow, tools, and bottlenecks.",
+					},
+					start: 0,
+					span: 0.5,
+				},
+				{
+					label: { es: "Setup y MCP", en: "Setup & MCP" },
+					weekRange: { es: "Sem 1", en: "Wk 1" },
+					detail: {
+						es: "Configuramos agentes, servidores MCP y reglas del repositorio.",
+						en: "Configure agents, MCP servers, and repository rules.",
+					},
+					start: 0.4,
+					span: 0.65,
+				},
+				{
+					label: { es: "Skills y agentes", en: "Skills & agents" },
+					weekRange: { es: "Sem 2", en: "Wk 2" },
+					detail: {
+						es: "Creamos skills propios y agentes a medida de tu proyecto.",
+						en: "Build custom skills and tailored agents for your project.",
+					},
+					start: 1,
+					span: 0.6,
+				},
+				{
+					label: { es: "Práctica y guía", en: "Practice & docs" },
+					weekRange: { es: "Sem 2", en: "Wk 2" },
+					detail: {
+						es: "Sesión aplicada en vivo y documentación lista para el equipo.",
+						en: "Live working session and handoff docs for your team.",
+					},
+					start: 1.5,
+					span: 0.5,
 				},
 			],
 		},

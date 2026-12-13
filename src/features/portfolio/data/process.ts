@@ -35,8 +35,8 @@ export const processSteps: readonly ProcessStep[] = [
 		code: "04",
 		title: { es: "Entregar y acompañar", en: "Deliver and support" },
 		body: {
-			es: "Dejo el proyecto publicado con tu dominio, con seguimiento para que siga funcionando y el código documentado en tu cuenta. Después acordamos si sigo dando mantenimiento o si lo toma tu equipo.",
-			en: "I leave the project published on your domain, monitored so it keeps working, with the code documented in your account. Then we agree on whether I keep maintaining it or your team takes over.",
+			es: "Dejo el proyecto publicado en producción (servidor en Google Cloud o AWS por SSH, o Vercel), con tu dominio, certificados SSL, redirecciones y el código documentado en tu cuenta. Después acordamos si sigo dando mantenimiento o si lo toma tu equipo.",
+			en: "I launch the project to production (Google Cloud or AWS server over SSH, or Vercel), with your domain, SSL certificates, redirects, and documented code in your account. Then we agree on whether I keep maintaining it or your team takes over.",
 		},
 	},
 ];
