@@ -38,12 +38,6 @@ export function PostCard({
 				.filter(Boolean)
 				.join(" ")}
 		>
-			<div aria-hidden className="pointer-events-none absolute right-5 -bottom-4 select-none">
-				<Numeral className="!text-[clamp(3.5rem,6vw,6rem)] opacity-15">
-					<span data-post-number>{String(index + 1).padStart(2, "0")}</span>
-				</Numeral>
-			</div>
-
 			<div className="border-rule relative flex items-baseline justify-between gap-6 border-b pb-3">
 				<div className="u-meta text-text-dim flex min-w-0 flex-wrap gap-x-3 gap-y-1">
 					<span data-post-number className="text-accent">
@@ -57,7 +51,7 @@ export function PostCard({
 				</span>
 			</div>
 
-			<div className="relative mt-5 flex-1">
+			<div className="relative mt-5 flex flex-1 flex-col">
 				<h3 className="text-h2 u-wide">
 					<TransitionLink
 						href={href}
@@ -66,9 +60,19 @@ export function PostCard({
 						{post.title}
 					</TransitionLink>
 				</h3>
-				<p className="text-body text-text-secondary mt-3 line-clamp-3 max-w-[58ch]">
-					{post.description}
-				</p>
+				<div className="mt-3 flex flex-1 items-end justify-between gap-6">
+					<p className="text-body text-text-secondary line-clamp-3 max-w-[54ch] self-start">
+						{post.description}
+					</p>
+					<div
+						aria-hidden
+						className="hidden shrink-0 -rotate-6 self-end pr-1 pb-0.5 select-none sm:block"
+					>
+						<Numeral className="!text-[clamp(3.5rem,5.5vw,5.5rem)] leading-[0.82] opacity-75 transition-[opacity,-webkit-text-stroke-color] duration-300 group-hover:opacity-100 group-hover:[-webkit-text-stroke-color:var(--color-accent)]">
+							<span data-post-number>{String(index + 1).padStart(2, "0")}</span>
+						</Numeral>
+					</div>
+				</div>
 			</div>
 
 			<div className="border-rule relative mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t pt-3">
