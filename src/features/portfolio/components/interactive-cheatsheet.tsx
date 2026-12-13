@@ -21,6 +21,7 @@ export function InteractiveCheatsheet({
 	};
 }) {
 	const bodyRef = useRef<HTMLDivElement>(null);
+	const buttonTimersRef = useRef(new WeakMap<HTMLButtonElement, number>());
 	const [query, setQuery] = useState("");
 
 	useEffect(() => {
@@ -114,6 +115,10 @@ export function InteractiveCheatsheet({
 
 		try {
 			await navigator.clipboard.writeText(text);
+			const timers = buttonTimersRef.current;
+			const previous = timers.get(target);
+			if (previous !== undefined) window.clearTimeout(previous);
+
 			target.dataset.copied = "true";
 
 			const preview = text.length > 56 ? `${text.slice(0, 56)}…` : text;
@@ -123,11 +128,15 @@ export function InteractiveCheatsheet({
 				duration: 1800,
 			});
 
-			window.setTimeout(() => {
-				delete target.dataset.copied;
-			}, 1600);
+			timers.set(
+				target,
+				window.setTimeout(() => {
+					delete target.dataset.copied;
+					timers.delete(target);
+				}, 1600),
+			);
 		} catch {
-			// Clipboard API may be unavailable in insecure contexts.
+			toast.error(labels.copyHint, { id: "cheatsheet-copy", duration: 2200 });
 		}
 	}
 

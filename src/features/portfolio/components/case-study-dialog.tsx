@@ -80,12 +80,20 @@ export function CaseStudyDialog({
 	return createPortal(
 		<dialog
 			ref={dialogRef}
+			{...({ closedby: "any" } as Record<string, string>)}
 			aria-labelledby="case-study-dialog-title"
 			onClose={onClose}
 			onClick={(event) => {
-				if (event.target === event.currentTarget) {
-					dialogRef.current?.close();
-				}
+				if ("closedBy" in HTMLDialogElement.prototype) return;
+				const dialog = dialogRef.current;
+				if (!dialog || event.target !== dialog) return;
+				const rect = dialog.getBoundingClientRect();
+				const inside =
+					rect.top <= event.clientY &&
+					event.clientY <= rect.bottom &&
+					rect.left <= event.clientX &&
+					event.clientX <= rect.right;
+				if (!inside) dialog.close();
 			}}
 			className="bg-canvas border-rule-strong text-text backdrop:bg-scrim/80 backdrop:backdrop-blur-md fixed inset-0 z-[60] m-auto h-[92dvh] max-h-none w-[min(64rem,94vw)] max-w-none flex-col border p-0 open:flex"
 		>

@@ -2,8 +2,6 @@ import { fileURLToPath } from 'node:url'
 
 import type { NextConfig } from 'next'
 
-import { defaultLocale } from './src/shared/i18n/config'
-
 const nextConfig: NextConfig = {
   turbopack: {
     // A stray lockfile in a parent directory makes Next infer the wrong root.
@@ -25,28 +23,6 @@ const nextConfig: NextConfig = {
             value: 'camera=(), microphone=(), geolocation=()',
           },
         ],
-      },
-    ]
-  },
-  async redirects() {
-    return [
-      {
-        source: '/',
-        destination: `/${defaultLocale}`,
-        // 307, not 308: a permanent redirect gets cached by the browser and
-        // would fight the Accept-Language negotiation planned for Phase 6.
-        permanent: false,
-      },
-      // Locale-less short links for social posts (watermarks, bios).
-      {
-        source: '/blog',
-        destination: `/${defaultLocale}/blog`,
-        permanent: false,
-      },
-      {
-        source: '/blog/:slug',
-        destination: `/${defaultLocale}/blog/:slug`,
-        permanent: false,
       },
     ]
   },

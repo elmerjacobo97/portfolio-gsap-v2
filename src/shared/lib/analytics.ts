@@ -2,6 +2,8 @@ import { track } from '@vercel/analytics'
 
 export const ANALYTICS_EVENTS = [
   'linkedin_click',
+  'github_click',
+  'tiktok_click',
   'project_view',
   'post_view',
   'contact_submit',

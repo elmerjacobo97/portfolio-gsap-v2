@@ -494,6 +494,16 @@ html.light .post-body pre.shiki span {
    semantic theme tokens so dark and light modes share one visual grammar.
    ========================================================================== */
 
+/* Prevent background page scroll chaining under modal dialogs (touch & desktop). */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
 .cheatsheet-body {
   display: flex;
   flex-direction: column;
@@ -718,9 +728,9 @@ html.light .post-body pre.shiki span {
   font-size: var(--text-micro);
   letter-spacing: var(--text-micro--letter-spacing);
   text-transform: uppercase;
-  color: var(--color-text-dim);
-  background: var(--color-surface);
-  border: 1px solid var(--color-rule);
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-rule-strong);
   padding: 0.3rem 0.6rem;
   cursor: pointer;
   transition: border-color 150ms, color 150ms, background-color 150ms;

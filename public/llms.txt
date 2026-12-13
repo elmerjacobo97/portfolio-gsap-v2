@@ -1,0 +1,58 @@
+# Elmer Jacobo
+
+> Full-stack software engineer based in Trujillo, Peru. Builds websites, mobile apps, custom internal systems, Stripe/API integrations, and applied AI workflows (Claude Code, Agent Skills, MCP) for small and mid-sized businesses.
+
+- Website (ES): https://elmerjacobo.dev/es
+- Website (EN): https://elmerjacobo.dev/en
+- Contact: contacto@elmerjacobo.dev
+- LinkedIn: https://linkedin.com/in/elmerjacobo97
+- GitHub: https://github.com/elmerjacobo97
+- TikTok: https://www.tiktok.com/@elmerjacobo.dev
+
+## Services
+
+- Landing pages and websites (Next.js, React, Tailwind CSS, SEO, performance)
+- Mobile apps (React Native, Flutter)
+- Custom web systems and internal admin panels (Laravel, Next.js, PostgreSQL, Supabase)
+- Payments, webhooks, and third-party API integrations (Stripe, REST APIs, background jobs)
+- Applied AI and developer workflow automation (Claude Code, Agent Skills, MCP, structured LLM integrations)
+
+## Selected Experience & Production Systems
+
+- **Tarjetly**: B2B SaaS corporate digital cards platform with Stripe subscriptions and Groq AI profile generation (200+ active users). https://tarjetly.com
+- **IBC Admin Platform**: Modular Laravel + Inertia + React financial control platform for events and projects. https://ibctechnologies.net/
+- **TlalocApp**: Rainwater harvesting monitoring on web and Android with PostGIS maps and satellite data (180+ active users). https://admin.tlalocapp.com
+- **Sismol**: Operations dashboard for rainwater harvesting sensors, threshold alerts, and reports. https://sismol.c2e.mx/
+- **Pluviora**: Flutter rainwater harvesting calculator used in Peru, Mexico, and Nicaragua. https://pluviora.abeha.mx/
+
+## Open Source & Personal Products
+
+- **Gastly**: Personal finance app (Next.js 16, Supabase, TanStack Query, Zod). https://github.com/elmerjacobo97/Gastly
+- **cmac**: Rust CLI for analyzing and safely cleaning macOS disk space with Homebrew distribution and an Agent Skill. https://github.com/elmerjacobo97/cmac
+- **Forge**: Developer workspace across web, CLI, and remote MCP (Next.js 16, InsForge). https://github.com/elmerjacobo97/forge
+- **Spec Flow Skills**: Eight open-source Agent Skills for spec-driven development across Claude Code, Cursor, Codex, Antigravity, and OpenCode. https://github.com/elmerjacobo97/spec-flow-skills
+- **Architecture Skills**: Open-source architecture rules for Next.js, React, Nuxt, and Flutter. https://github.com/elmerjacobo97/tech-architecture-skills
+- **DriftWatch**: Node.js schema-drift monitor with Telegram, Slack, and Discord alerts. https://github.com/elmerjacobo97/driftwatch
+
+## Interactive Cheatsheets & PDF Resources
+
+- All resources (ES): https://elmerjacobo.dev/es/resources
+- All resources (EN): https://elmerjacobo.dev/en/resources
+- [Claude Code Cheatsheet](https://elmerjacobo.dev/es/resources/claude-code-cheatsheet)
+- [OpenCode Cheatsheet](https://elmerjacobo.dev/es/resources/opencode-cheatsheet)
+- [Laravel 13 Cheatsheet](https://elmerjacobo.dev/es/resources/laravel-13-cheatsheet)
+- [React 19.3 Cheatsheet](https://elmerjacobo.dev/es/resources/react-19-cheatsheet)
+- [Next.js 16.5 Cheatsheet](https://elmerjacobo.dev/es/resources/nextjs-16-cheatsheet)
+- [Tailwind CSS 4.3 Cheatsheet](https://elmerjacobo.dev/es/resources/tailwind-4-cheatsheet)
+- [TypeScript 7.0 Cheatsheet](https://elmerjacobo.dev/es/resources/typescript-7-cheatsheet)
+- [cmac Cheatsheet](https://elmerjacobo.dev/es/resources/cmac-cheatsheet)
+- [Git Cheatsheet](https://elmerjacobo.dev/es/resources/git-cheatsheet)
+- [Docker Cheatsheet](https://elmerjacobo.dev/es/resources/docker-cheatsheet)
+
+## Technical Blog & Feeds
+
+- Blog (ES): https://elmerjacobo.dev/es/blog
+- Blog (EN): https://elmerjacobo.dev/en/blog
+- RSS Feed (ES): https://elmerjacobo.dev/es/rss.xml
+- RSS Feed (EN): https://elmerjacobo.dev/en/rss.xml
+- Sitemap: https://elmerjacobo.dev/sitemap.xml
