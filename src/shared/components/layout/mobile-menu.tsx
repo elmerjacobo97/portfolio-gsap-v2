@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { X } from "lucide-react";
 
 import { TransitionLink } from "@/shared/components/motion/transition-link";
+import { useScrollSmootherDialog } from "@/shared/lib/use-scroll-smoother-dialog";
 import type { NavLink } from "./nav-types";
 
 export function MobileMenu({
@@ -23,13 +24,7 @@ export function MobileMenu({
 }) {
 	const dialogRef = useRef<HTMLDialogElement>(null);
 
-	useEffect(() => {
-		const dialog = dialogRef.current;
-		if (!dialog) return;
-
-		if (open && !dialog.open) dialog.showModal();
-		if (!open && dialog.open) dialog.close();
-	}, [open]);
+	useScrollSmootherDialog(open, dialogRef);
 
 	return (
 		<dialog

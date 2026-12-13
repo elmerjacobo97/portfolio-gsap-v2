@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeShiki from "@shikijs/rehype";
@@ -213,10 +214,15 @@ export default async function BlogArticle({ params }: { params: Params }) {
 					</header>
 
 					{post.cover ? (
-						<img
+						<Image
 							src={post.cover}
 							alt={post.coverAlt ?? ""}
-							className="border-rule mt-10 w-full border"
+							width={1200}
+							height={630}
+							sizes="(max-width: 1024px) 100vw, 66vw"
+							priority
+							unoptimized={!post.cover.startsWith("/")}
+							className="border-rule mt-10 h-auto w-full border"
 						/>
 					) : null}
 

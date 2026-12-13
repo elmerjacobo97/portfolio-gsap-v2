@@ -25,6 +25,7 @@ const en = {
     theme: "Change theme",
     activateLight: "Activate light mode",
     activateDark: "Activate dark mode",
+    search: "Search site",
   },
 
   hero: {
@@ -48,6 +49,12 @@ const en = {
     artifactKind: "Method",
     artifactStatus: "Each step leaves a visible decision",
     artifactSteps: ["Problem", "Decision", "Build", "Launch"],
+    artifactDeliverables: [
+      "Written scope and priorities before quoting.",
+      "Architecture, fixed estimate, and delivery date.",
+      "Weekly working demos on a live staging link.",
+      "Documented code, production deploy, and repo in your account.",
+    ],
   },
 
   ticker: {
@@ -155,13 +162,13 @@ const en = {
   },
 
   faq: {
-    index: "08",
+    index: "07",
     title: "Questions",
     lead: "What people usually ask before we start: how I work, how long it takes, what I need from you, and how we agree on what gets delivered and when.",
   },
 
   contact: {
-    index: "09",
+    index: "08",
     title: "Contact",
     lead: "Tell me what you want to build, improve, or fix. I reply within 24 hours.",
     channelsTitle: "Direct channels",
@@ -226,7 +233,7 @@ const en = {
   },
 
   blog: {
-    index: "10",
+    index: "09",
     title: "Blog",
     lead: "I write about how digital products get built and kept alive: decisions, costs, and process for small and mid-sized businesses.",
     searchLabel: "Search articles",
@@ -258,6 +265,30 @@ const en = {
     title: "Page not found",
     body: "The route you are looking for does not exist or was renamed.",
     cta: "Back home",
+  },
+
+  commandPalette: {
+    label: "Command palette",
+    placeholder: "Search articles, guides, projects, or actions...",
+    empty: "No results match that search.",
+    close: "Close",
+    hintNavigate: "navigate",
+    hintSelect: "open",
+    hintClose: "close",
+    groups: {
+      actions: "Quick actions",
+      navigation: "Navigation",
+      resources: "Interactive guides",
+      blog: "Articles",
+      projects: "Projects & experience",
+    },
+    actions: {
+      toggleTheme: "Toggle theme (Light / Dark)",
+      switchLocale: "Switch language to Español",
+      whatsapp: "Message on WhatsApp",
+      copyEmail: "Copy contact email",
+      emailCopied: "Email copied",
+    },
   },
 } as const satisfies Dictionary;
 

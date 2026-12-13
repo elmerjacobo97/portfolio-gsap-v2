@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type {
 	AnchorHTMLAttributes,
 	HTMLAttributes,
@@ -29,9 +30,26 @@ function MdxLink({
 
 function MdxImage({
 	alt = "",
-	...props
+	src,
+	width,
+	height,
+	className,
 }: ImgHTMLAttributes<HTMLImageElement>) {
-	return <img alt={alt} loading="lazy" decoding="async" {...props} />;
+	if (typeof src !== "string" || !src) return null;
+	const parsedWidth = Number(width) || 1200;
+	const parsedHeight = Number(height) || 675;
+
+	return (
+		<Image
+			src={src}
+			alt={alt}
+			width={parsedWidth}
+			height={parsedHeight}
+			sizes="(max-width: 1024px) 100vw, 66vw"
+			unoptimized={!src.startsWith("/")}
+			className={className ? `h-auto w-full ${className}` : "h-auto w-full"}
+		/>
+	);
 }
 
 function MdxTable(props: HTMLAttributes<HTMLTableElement>) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type RefObject } from "react";
+import { useRef, useState, type RefObject } from "react";
 import { ArrowDown } from "lucide-react";
 
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
@@ -207,6 +207,8 @@ function HeroView({
 	whatsappPrefill: string;
 	rootRef: RefObject<HTMLElement | null>;
 }) {
+	const [activeStep, setActiveStep] = useState(0);
+
 	return (
 		<section
 			ref={rootRef}
@@ -287,29 +289,64 @@ function HeroView({
 				<div className="hero-artifact border-rule bg-surface-inset order-3 col-span-12 mt-10 border lg:order-none lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:mt-10 lg:self-start">
 					<div className="border-rule flex items-center justify-between border-b px-4 py-3">
 						<span className="u-label text-accent">{dict.artifactLabel}</span>
-						<span className="u-label text-text-muted">{dict.artifactKind}</span>
+						<span className="u-label text-text-muted tabular-nums">
+							{dict.artifactKind} · {String(activeStep + 1).padStart(2, "0")}/
+							{String(dict.artifactSteps.length).padStart(2, "0")}
+						</span>
 					</div>
 					<ol className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-						{dict.artifactSteps.map((step, index) => (
-							<li
-								key={step}
-								className="hero-artifact-step border-rule flex flex-col border-r border-b p-3 last:border-r-0 md:border-b-0 lg:border-b lg:even:border-r-0 lg:nth-[n+3]:border-b-0 xl:border-b-0 xl:even:border-r xl:last:border-r-0"
-							>
-								<span className="flex items-center justify-between gap-2">
-									<span className="u-label text-outline">
-										{String(index + 1).padStart(2, "0")}
-									</span>
-									<span
-										aria-hidden
-										className="bg-accent-fill border-on-accent block size-2 shrink-0 rounded-full border"
-									/>
-								</span>
-								<span className="u-meta mt-8">{step}</span>
-							</li>
-						))}
+						{dict.artifactSteps.map((step, index) => {
+							const selected = activeStep === index;
+							return (
+								<li
+									key={step}
+									className="hero-artifact-step border-rule border-r border-b last:border-r-0 md:border-b-0 lg:border-b lg:even:border-r-0 lg:nth-[n+3]:border-b-0 xl:border-b-0 xl:even:border-r xl:last:border-r-0"
+								>
+									<button
+										type="button"
+										aria-pressed={selected}
+										onMouseEnter={() => setActiveStep(index)}
+										onFocus={() => setActiveStep(index)}
+										onClick={() => setActiveStep(index)}
+										className={`flex h-full w-full cursor-pointer flex-col p-3 text-left transition-colors duration-200 ${
+											selected
+												? "bg-surface-raised text-text"
+												: "text-text-secondary hover:bg-surface/60"
+										}`}
+									>
+										<span className="flex w-full items-center justify-between gap-2">
+											<span
+												className={`u-label transition-colors duration-200 ${
+													selected ? "text-accent" : "text-outline"
+												}`}
+											>
+												{String(index + 1).padStart(2, "0")}
+											</span>
+											<span
+												aria-hidden
+												className={`block size-2 shrink-0 rounded-full border transition-colors duration-200 ${
+													selected
+														? "bg-accent-fill border-on-accent"
+														: "border-rule-strong bg-transparent"
+												}`}
+											/>
+										</span>
+										<span className="u-meta mt-8">{step}</span>
+									</button>
+								</li>
+							);
+						})}
 					</ol>
-					<p className="u-label border-rule text-text-muted border-t px-4 py-3">
-						{dict.artifactStatus}
+					<p
+						aria-live="polite"
+						className="border-rule flex min-h-14 items-center gap-3 border-t px-4 py-3 sm:min-h-12"
+					>
+						<span className="u-label text-accent shrink-0 tabular-nums">
+							{String(activeStep + 1).padStart(2, "0")}
+						</span>
+						<span className="text-body text-text-secondary text-[0.875rem] leading-snug">
+							{dict.artifactDeliverables[activeStep] ?? dict.artifactStatus}
+						</span>
 					</p>
 				</div>
 			</div>

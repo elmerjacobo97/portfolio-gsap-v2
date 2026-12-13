@@ -6,7 +6,15 @@ import "../globals.css";
 
 import { getDictionary } from "@/shared/i18n/get-dictionary";
 import { defaultLocale, hasLocale, locales, localeTag } from "@/shared/i18n/config";
+import { t } from "@/shared/i18n/t";
 import { site } from "@/shared/lib/site";
+import { getPosts } from "@/features/blog/services/posts";
+import { projects } from "@/features/portfolio/data/projects";
+import { resources } from "@/features/portfolio/data/resources";
+import {
+	CommandPalette,
+	type CommandPaletteItem,
+} from "@/shared/components/layout/command-palette";
 import { Footer } from "@/shared/components/layout/footer";
 import { GridOverlay } from "@/shared/components/layout/grid-overlay";
 import { Nav } from "@/shared/components/layout/nav";
@@ -118,7 +126,10 @@ export default async function RootLayout({
 	// Keep this root layout renderable for an invalid locale. The page or
 	// catch-all below can then throw `notFound()` and reach `[locale]/not-found`.
 	const locale = hasLocale(requestedLocale) ? requestedLocale : defaultLocale;
-	const dict = await getDictionary(locale);
+	const [dict, posts] = await Promise.all([
+		getDictionary(locale),
+		getPosts(locale),
+	]);
 
 	// Absolute, not bare hashes: these links also work from future nested routes.
 	// Nav intercepts them for smooth scrolling only when the target is on the page.
@@ -131,6 +142,47 @@ export default async function RootLayout({
 		{ href: `/${locale}#contact`, label: dict.nav.collaborate },
 		{ href: `/${locale}/blog`, label: dict.nav.blog, highlight: true },
 	];
+
+	const paletteItems: CommandPaletteItem[] = [
+		...navLinks.map((link) => ({
+			id: `nav-${link.href}`,
+			group: "navigation" as const,
+			title: link.label,
+			href: link.href,
+		})),
+		...resources.map((resource) => ({
+			id: `res-${resource.slug}`,
+			group: "resources" as const,
+			title: t(resource.title, locale),
+			subtitle: resource.category,
+			keywords: [...resource.tags, resource.slug].join(" "),
+			href: `/${locale}/resources/${resource.slug}`,
+		})),
+		...posts.map((post) => ({
+			id: `post-${post.slug}`,
+			group: "blog" as const,
+			title: post.title,
+			subtitle: post.category ?? `${post.readingMinutes} ${dict.blog.readingUnit}`,
+			keywords: [...post.tags, post.slug, post.description].join(" "),
+			href: `/${locale}/blog/${post.slug}`,
+		})),
+		...projects.map((project) => ({
+			id: `proj-${project.slug}`,
+			group: "projects" as const,
+			title: t(project.title, locale),
+			subtitle: t(project.tagline, locale),
+			keywords: [
+				...project.stack,
+				t(project.client, locale),
+				t(project.role, locale),
+			].join(" "),
+			href: `/${locale}#${project.category === "experience" ? "experience" : "projects"}`,
+		})),
+	];
+
+	const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+		dict.contact.whatsappPrefill,
+	)}`;
 
 	return (
 		// The font variables MUST sit on <html>. `--font-sans` is declared at
@@ -179,6 +231,13 @@ export default async function RootLayout({
 						darkThemeLabel={dict.nav.activateDark}
 						menuLabel={dict.nav.menu}
 						closeLabel={dict.nav.close}
+						searchLabel={dict.nav.search}
+					/>
+					<CommandPalette
+						locale={locale}
+						items={paletteItems}
+						dict={dict.commandPalette}
+						whatsappHref={whatsappHref}
 					/>
 					<ScrollProgress />
 					<Cursor />

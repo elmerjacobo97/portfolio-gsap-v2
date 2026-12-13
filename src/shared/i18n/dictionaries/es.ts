@@ -23,6 +23,7 @@ const es = {
     theme: "Cambiar tema",
     activateLight: "Activar modo claro",
     activateDark: "Activar modo oscuro",
+    search: "Buscar en el sitio",
   },
 
   hero: {
@@ -46,6 +47,12 @@ const es = {
     artifactKind: "Método",
     artifactStatus: "Cada paso deja una decisión visible",
     artifactSteps: ["Problema", "Decisión", "Construcción", "Lanzamiento"],
+    artifactDeliverables: [
+      "Alcance y prioridades por escrito antes de cotizar.",
+      "Arquitectura, costo cerrado y fecha de entrega.",
+      "Demos reales cada semana en un enlace de pruebas.",
+      "Código documentado, deploy en producción y repo en tu cuenta.",
+    ],
   },
 
   ticker: {
@@ -153,13 +160,13 @@ const es = {
   },
 
   faq: {
-    index: "08",
+    index: "07",
     title: "Preguntas",
     lead: "Lo que suelen preguntarme antes de empezar: cómo trabajo, cuánto tarda, qué necesito de ti y cómo acordamos qué se entrega y cuándo.",
   },
 
   contact: {
-    index: "09",
+    index: "08",
     title: "Contacto",
     lead: "Cuéntame qué quieres construir, mejorar o resolver. Respondo en menos de 24 horas.",
     channelsTitle: "Canales directos",
@@ -223,7 +230,7 @@ const es = {
   },
 
   blog: {
-    index: "10",
+    index: "09",
     title: "Blog",
     lead: "Escribo sobre cómo se construyen y se mantienen los productos digitales: decisiones, costos y procesos para negocios pequeños y medianos.",
     searchLabel: "Buscar artículos",
@@ -255,6 +262,30 @@ const es = {
     title: "Página no encontrada",
     body: "La ruta que buscas no existe o cambió de nombre.",
     cta: "Volver al inicio",
+  },
+
+  commandPalette: {
+    label: "Paleta de comandos",
+    placeholder: "Buscar artículos, guías, proyectos o acciones...",
+    empty: "Sin resultados para esa búsqueda.",
+    close: "Cerrar",
+    hintNavigate: "navegar",
+    hintSelect: "abrir",
+    hintClose: "cerrar",
+    groups: {
+      actions: "Acciones rápidas",
+      navigation: "Navegación",
+      resources: "Guías interactivas",
+      blog: "Artículos",
+      projects: "Proyectos y experiencia",
+    },
+    actions: {
+      toggleTheme: "Cambiar tema (Claro / Oscuro)",
+      switchLocale: "Cambiar idioma a English",
+      whatsapp: "Escribir por WhatsApp",
+      copyEmail: "Copiar email de contacto",
+      emailCopied: "Email copiado",
+    },
   },
 } as const;
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Menu } from "lucide-react";
+import { Menu, Search } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 import type { Locale } from "@/shared/i18n/config";
@@ -10,6 +10,7 @@ import type { NavLink } from "./nav-types";
 import { ScrollTrigger, useGSAP } from "@/shared/lib/gsap";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 import { BrandMark } from "./brand-mark";
+import { openCommandPalette } from "./command-palette";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { ThemeToggle } from "./theme-toggle";
@@ -23,6 +24,7 @@ export function Nav({
 	darkThemeLabel,
 	menuLabel,
 	closeLabel,
+	searchLabel,
 }: {
 	locale: Locale;
 	links: readonly NavLink[];
@@ -32,6 +34,7 @@ export function Nav({
 	darkThemeLabel: string;
 	menuLabel: string;
 	closeLabel: string;
+	searchLabel: string;
 }) {
 	const [open, setOpen] = useState(false);
 	const [activeSectionHref, setActiveSectionHref] = useState<string | null>(null);
@@ -119,6 +122,21 @@ export function Nav({
 					</nav>
 
 					<div className="col-span-6 flex items-center justify-end gap-4 xl:col-span-2">
+						<button
+							type="button"
+							onClick={openCommandPalette}
+							aria-label={searchLabel}
+							className="u-label text-text-dim hover:text-accent inline-flex items-center gap-1.5 py-2 transition-colors duration-200"
+						>
+							<Search
+								aria-hidden
+								size={14}
+								strokeWidth={1.5}
+								strokeLinecap="square"
+								strokeLinejoin="miter"
+							/>
+							<kbd className="hidden font-mono sm:inline">⌘K</kbd>
+						</button>
 						<LocaleSwitcher locale={locale} label={switchLabel} />
 						<ThemeToggle
 							label={themeLabel}
