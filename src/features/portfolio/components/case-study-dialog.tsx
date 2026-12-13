@@ -105,7 +105,7 @@ export function CaseStudyDialog({
 					type="button"
 					autoFocus
 					onClick={() => dialogRef.current?.close()}
-					className="u-label text-text hover:text-accent hover:bg-surface-raised inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg px-3 py-2 transition-colors duration-200"
+					className="u-label border-rule-strong text-text hover:text-accent hover:bg-surface-raised inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg border px-3 py-2 transition-colors duration-200"
 				>
 					{labels.close}
 					<X aria-hidden size={16} strokeWidth={1.75} />
