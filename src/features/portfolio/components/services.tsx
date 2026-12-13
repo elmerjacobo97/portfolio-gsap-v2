@@ -245,11 +245,8 @@ function ServiceDetails({
 					{t(service.deliverables, locale).map((item) => (
 						<li
 							key={item}
-							className="text-body text-text-secondary flex gap-4 py-3"
+							className="text-body text-text-secondary marker:text-accent list-disc py-3 pl-5"
 						>
-							<span aria-hidden className="text-accent">
-								/
-							</span>
 							{item}
 						</li>
 					))}
