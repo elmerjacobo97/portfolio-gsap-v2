@@ -141,7 +141,7 @@ export function Experience({
 				project={selectedProject}
 				locale={locale}
 				labels={{
-					close: dict.closeDetails,
+					close: dict.close,
 					openLive: dict.openLive,
 					openRepo: dict.openRepo,
 					stackLabel: dict.stackLabel,
