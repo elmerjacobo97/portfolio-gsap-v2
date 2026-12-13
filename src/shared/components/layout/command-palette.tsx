@@ -317,7 +317,10 @@ export function CommandPalette({
 			ref={dialogRef}
 			{...({ closedby: "any" } as Record<string, string>)}
 			aria-label={dict.label}
-			onClose={() => setOpen(false)}
+			onClose={() => {
+				inputRef.current?.blur();
+				setOpen(false);
+			}}
 			onClick={(event) => {
 				if ("closedBy" in HTMLDialogElement.prototype) return;
 				const dialog = dialogRef.current;
@@ -349,7 +352,7 @@ export function CommandPalette({
 					}}
 					onKeyDown={handleInputKeyDown}
 					placeholder={dict.placeholder}
-					className="text-body text-text placeholder:text-text-dim min-h-10 min-w-0 flex-1 bg-transparent outline-none"
+					className="text-base text-text placeholder:text-text-dim min-h-10 min-w-0 flex-1 bg-transparent outline-none sm:text-body"
 				/>
 				<button
 					type="button"
