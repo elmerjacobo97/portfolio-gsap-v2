@@ -18,7 +18,8 @@ const LEVEL_OPACITY = [
 type HoveredCell = {
 	day: ContributionDay;
 	weekIndex: number;
-	weekday: number;
+	x: number;
+	y: number;
 };
 
 export function GithubContributionChart({
@@ -34,11 +35,29 @@ export function GithubContributionChart({
 	locale: Locale;
 	labels: Dictionary["about"]["activity"]["chart"];
 }) {
+	const wrapperRef = useRef<HTMLDivElement>(null);
 	const scrollRef = useRef<HTMLDivElement>(null);
 	const [selectedDay, setSelectedDay] = useState<ContributionDay | null>(
 		days[days.length - 1] ?? null,
 	);
 	const [hoveredCell, setHoveredCell] = useState<HoveredCell | null>(null);
+
+	const updateHoveredCell = (
+		element: HTMLButtonElement,
+		day: ContributionDay,
+		weekIndex: number,
+	) => {
+		const wrapper = wrapperRef.current;
+		if (!wrapper) return;
+		const cellRect = element.getBoundingClientRect();
+		const wrapperRect = wrapper.getBoundingClientRect();
+		setHoveredCell({
+			day,
+			weekIndex,
+			x: cellRect.left - wrapperRect.left + cellRect.width / 2,
+			y: cellRect.top - wrapperRect.top,
+		});
+	};
 
 	useEffect(() => {
 		const container = scrollRef.current;
@@ -146,91 +165,95 @@ export function GithubContributionChart({
 			</div>
 
 			<div
-				ref={scrollRef}
-				role="group"
-				aria-label={labels.heatmapAria}
+				ref={wrapperRef}
+				className="relative"
 				onMouseLeave={() => setHoveredCell(null)}
-				className="overflow-x-auto pb-1"
 			>
-				<div className="relative min-w-[42rem] lg:min-w-0">
-					{hoveredCell && (
-						<div
-							role="status"
-							aria-live="polite"
-							style={{
-								left: `${((hoveredCell.weekIndex + 0.5) / weeks) * 100}%`,
-								top: `${((hoveredCell.weekday + 1) / 8) * 100}%`,
-							}}
-							className={cn(
-								"border-rule-strong bg-surface-raised pointer-events-none absolute z-20 hidden w-max -translate-y-[calc(100%+6px)] rounded-lg border px-2.5 py-1.5 shadow-lg sm:block",
-								hoveredCell.weekIndex <= 4
-									? "-translate-x-1"
-									: hoveredCell.weekIndex >= weeks - 5
-										? "-translate-x-[calc(100%-4px)]"
-										: "-translate-x-1/2",
-							)}
-						>
-							<p className="u-label text-accent">
-								{formatDayLabel(hoveredCell.day)}
-							</p>
-							<p className="u-meta text-text mt-0.5 tabular-nums">
-								{formatCountText(hoveredCell.day.count)}
-							</p>
-						</div>
-					)}
-
+				{hoveredCell && (
 					<div
-						aria-hidden
-						style={{ gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` }}
-						className="mb-2 grid gap-[3px]"
+						role="status"
+						aria-live="polite"
+						style={{
+							left: hoveredCell.x,
+							top: hoveredCell.y,
+						}}
+						className={cn(
+							"border-rule-strong bg-surface-raised pointer-events-none absolute z-20 hidden w-max -translate-y-[calc(100%+8px)] rounded-lg border px-2.5 py-1.5 shadow-lg sm:block",
+							hoveredCell.weekIndex <= 4
+								? "-translate-x-1"
+								: hoveredCell.weekIndex >= weeks - 5
+									? "-translate-x-[calc(100%-4px)]"
+									: "-translate-x-1/2",
+						)}
 					>
-						{monthMarkers.map((marker) => (
-							<span
-								key={`${marker.weekIndex}-${marker.label}`}
-								style={{ gridColumnStart: marker.weekIndex + 1 }}
-								className="font-mono text-[10px] uppercase text-text-dim whitespace-nowrap"
-							>
-								{marker.label}
-							</span>
-						))}
+						<p className="u-label text-accent">
+							{formatDayLabel(hoveredCell.day)}
+						</p>
+						<p className="u-meta text-text mt-0.5 tabular-nums">
+							{formatCountText(hoveredCell.day.count)}
+						</p>
 					</div>
+				)}
 
-					<div
-						style={{ gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` }}
-						className="grid grid-flow-col grid-rows-7 gap-[3px]"
-					>
-						{days.map((day, index) => {
-							const isSelected = selectedDay?.date === day.date;
-							const weekIndex = Math.floor((firstWeekday + index) / 7);
-							const weekday = (firstWeekday + index) % 7;
+				<div
+					ref={scrollRef}
+					role="group"
+					aria-label={labels.heatmapAria}
+					className="overflow-x-auto pb-1"
+				>
+					<div className="min-w-[42rem] lg:min-w-0">
+						<div
+							aria-hidden
+							style={{ gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` }}
+							className="mb-2 grid gap-[3px]"
+						>
+							{monthMarkers.map((marker) => (
+								<span
+									key={`${marker.weekIndex}-${marker.label}`}
+									style={{ gridColumnStart: marker.weekIndex + 1 }}
+									className="font-mono text-[10px] uppercase text-text-dim whitespace-nowrap"
+								>
+									{marker.label}
+								</span>
+							))}
+						</div>
 
-							return (
-								<button
-									key={day.date}
-									type="button"
-									aria-label={`${formatDayLabel(day)}: ${formatCountText(day.count)}`}
-									onMouseEnter={() => {
-										setSelectedDay(day);
-										setHoveredCell({ day, weekIndex, weekday });
-									}}
-									onFocus={() => {
-										setSelectedDay(day);
-										setHoveredCell({ day, weekIndex, weekday });
-									}}
-									onBlur={() => setHoveredCell(null)}
-									onClick={() => setSelectedDay(day)}
-									style={
-										index === 0 ? { gridRowStart: firstWeekday + 1 } : undefined
-									}
-									className={cn(
-										"bg-accent-fill block aspect-square w-full cursor-pointer rounded-[2px] transition-transform duration-150 focus-visible:outline-1 focus-visible:outline-offset-1",
-										LEVEL_OPACITY[day.level],
-										isSelected &&
-											"ring-1 ring-text ring-offset-1 ring-offset-surface",
-									)}
-								/>
-							);
-						})}
+						<div
+							style={{ gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` }}
+							className="grid grid-flow-col grid-rows-7 gap-[3px]"
+						>
+							{days.map((day, index) => {
+								const isSelected = selectedDay?.date === day.date;
+								const weekIndex = Math.floor((firstWeekday + index) / 7);
+
+								return (
+									<button
+										key={day.date}
+										type="button"
+										aria-label={`${formatDayLabel(day)}: ${formatCountText(day.count)}`}
+										onMouseEnter={(event) => {
+											setSelectedDay(day);
+											updateHoveredCell(event.currentTarget, day, weekIndex);
+										}}
+										onFocus={(event) => {
+											setSelectedDay(day);
+											updateHoveredCell(event.currentTarget, day, weekIndex);
+										}}
+										onBlur={() => setHoveredCell(null)}
+										onClick={() => setSelectedDay(day)}
+										style={
+											index === 0 ? { gridRowStart: firstWeekday + 1 } : undefined
+										}
+										className={cn(
+											"bg-accent-fill block aspect-square w-full cursor-pointer rounded-[2px] transition-transform duration-150 focus-visible:outline-1 focus-visible:outline-offset-1",
+											LEVEL_OPACITY[day.level],
+											isSelected &&
+												"ring-1 ring-text ring-offset-1 ring-offset-surface",
+										)}
+									/>
+								);
+							})}
+						</div>
 					</div>
 				</div>
 			</div>

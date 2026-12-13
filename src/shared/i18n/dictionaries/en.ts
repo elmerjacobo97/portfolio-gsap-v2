@@ -146,6 +146,8 @@ const en = {
     title: "Services",
     lead: "I choose the delivery based on what your business needs: from a landing page to a custom system. We can also start with a short session to define what will be done.",
     modeLabel: "Service",
+    timelineLabel: "Estimated delivery timeline",
+    weekPrefix: "W",
     cta: "Quote this service",
     unsureTitle: "Not sure which one fits?",
     unsureBody:

@@ -144,6 +144,8 @@ const es = {
     title: "Servicios",
     lead: "Elijo la entrega según lo que tu negocio necesita: desde una landing hasta un sistema a medida. Podemos empezar con una sesión corta para definir qué se va a hacer.",
     modeLabel: "Servicio",
+    timelineLabel: "Ruta estimada de entrega",
+    weekPrefix: "S",
     cta: "Cotizar este servicio",
     unsureTitle: "¿No encaja en una sola opción?",
     unsureBody:

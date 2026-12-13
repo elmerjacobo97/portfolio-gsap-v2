@@ -14,6 +14,7 @@ import { MOTION_EASE, prefersReducedMotion } from "@/shared/lib/motion";
 import { Reveal } from "@/shared/components/motion/reveal";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
 import { SectionHeader } from "@/shared/components/ui/section-header";
+import { ServiceTimeline } from "./service-timeline";
 
 export function Services({
 	dict,
@@ -292,6 +293,14 @@ function ServiceDetails({
 						</li>
 					))}
 				</ul>
+
+				<ServiceTimeline
+					timeline={service.timeline}
+					label={dict.timelineLabel}
+					weekPrefix={dict.weekPrefix}
+					locale={locale}
+					isSizer={isSizer}
+				/>
 			</div>
 
 			<div className="relative z-10 mt-10">
