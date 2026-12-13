@@ -24,7 +24,7 @@ export function Hero({
 	return (
 		<section
 			data-hero
-			className="hero-ambient relative flex min-h-svh flex-col justify-between pt-28 pb-8"
+			className="hero-ambient relative flex min-h-svh flex-col justify-between gap-8 pt-28 pb-8 lg:gap-0"
 		>
 			<div className="hero-inner grid-page flex-1 content-center">
 				<Reveal
