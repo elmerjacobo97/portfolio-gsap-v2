@@ -173,4 +173,20 @@ export const resources: readonly Resource[] = [
 		sizeKb: 309,
 		pages: 2,
 	},
+	{
+		slug: "flutter-3-cheatsheet",
+		category: "Flutter",
+		title: {
+			es: "Flutter 3.50: guía rápida",
+			en: "Flutter 3.50: cheatsheet",
+		},
+		description: {
+			es: "Referencia rápida con comandos de la CLI, atajos de flutter run, dependencias, builds multiplataforma, testing, Widget Previews y lo nuevo de Flutter 3.50.",
+			en: "Quick reference with CLI commands, flutter run shortcuts, dependencies, multi-platform builds, testing, Widget Previews, and what is new in Flutter 3.50.",
+		},
+		tags: ["Dart", "CLI", "Widget Previews", "Wasm"],
+		file: "/resources/flutter-3-cheatsheet.pdf",
+		sizeKb: 329,
+		pages: 2,
+	},
 ];

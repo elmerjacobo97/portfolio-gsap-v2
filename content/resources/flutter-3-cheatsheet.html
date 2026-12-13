@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Flutter 3.50: guía rápida · elmerjacobo.dev</title><link rel="stylesheet" href="cheatsheet.css"></head>
+<body>
+<div class="page"><header class="hero"><div class="top"><span>[ Referencia rápida · Español ]</span><span>elmerjacobo.dev</span></div><h1>Flutter 3.50</h1><p>CLI, desarrollo diario, builds multiplataforma, testing y lo nuevo de 3.50.</p><div class="facts"><span>Dart 3.14</span><span>Lanzado nov 2026</span><span>Impeller &amp; Wasm</span></div></header>
+<div class="cols"><div class="col">
+<section><h2><i>01</i>Entorno y proyectos</h2>
+<div class="row wide"><span class="key">flutter doctor -v</span><span>Revisa SDKs, emuladores y licencias; <code>--android-licenses</code> las acepta</span></div>
+<div class="row wide"><span class="key">flutter create mi_app</span><span>Crea proyecto; <code>--org com.miapp</code>, <code>--platforms=ios,android,web</code></span></div>
+<div class="row wide"><span class="key">flutter create -t package mi_pkg</span><span>Crea paquete Dart; también <code>module</code>, <code>plugin</code>, <code>plugin_ffi</code></span></div>
+<div class="row"><span class="key">flutter devices</span><span>Lista dispositivos físicos, simuladores y navegadores disponibles</span></div>
+<div class="row wide"><span class="key">flutter emulators --launch &lt;id&gt;</span><span>Lista emuladores instalados o arranca uno por su ID</span></div>
+<div class="row wide"><span class="keyset"><span class="key">flutter channel stable</span><span class="key">flutter upgrade</span></span><span>Cambia al canal estable y actualiza el SDK</span></div>
+<div class="row"><span class="key">flutter clean</span><span>Borra <code>build/</code> y <code>.dart_tool/</code> cuando una compilación queda corrupta</span></div>
+</section>
+<section><h2><i>02</i>Desarrollo diario y atajos</h2>
+<div class="row wide"><span class="key">flutter run -d &lt;id&gt;</span><span>Ejecuta en debug; <code>-t lib/main_dev.dart</code>, <code>--flavor dev</code></span></div>
+<div class="row wide"><span class="key">flutter run --profile</span><span>Modo perfilado en dispositivo real para medir FPS y memoria</span></div>
+<div class="row wide"><span class="key">flutter run --dart-define-from-file=.env</span><span>Inyecta variables en compilación (<code>String.fromEnvironment</code>)</span></div>
+<div class="row wide"><span class="key">flutter widget-preview start</span><span>Abre el Widget Previewer en el navegador (caché en <code>.widget_preview/</code>)</span></div>
+<div class="row wide"><span class="keyset"><span class="key">flutter attach</span><span class="key">flutter logs</span></span><span>Conecta hot reload a una app abierta · muestra logs en vivo</span></div>
+<h3>Atajos dentro de flutter run</h3>
+<div class="row"><span class="keyset"><span class="key">r</span><span class="key">R</span></span><span>Hot reload (conserva estado) · Hot restart (reinicia estado)</span></div>
+<div class="row"><span class="keyset"><span class="key">v</span><span class="key">p</span><span class="key">b</span></span><span>Abre DevTools · líneas de layout · alterna claro/oscuro</span></div>
+<div class="row"><span class="keyset"><span class="key">P</span><span class="key">i</span><span class="key">s</span></span><span>Overlay de rendimiento · inspector · captura <code>flutter.png</code></span></div>
+<div class="row"><span class="keyset"><span class="key">o</span><span class="key">w</span><span class="key">q</span></span><span>Simula otro SO · vuelca árbol de widgets · cierra (<code>d</code> desconecta)</span></div>
+</section>
+<div class="tip"><small>Tip</small><b>Nunca midas rendimiento en debug</b><p>En modo debug Flutter usa JIT y aserciones activas. Para medir jank o FPS usa siempre <code>flutter run --profile</code> en un dispositivo físico.</p></div>
+</div>
+<div class="col">
+<section><h2><i>03</i>Dependencias y calidad</h2>
+<div class="row"><span class="key">flutter pub get</span><span>Instala dependencias definidas en <code>pubspec.yaml</code></span></div>
+<div class="row wide"><span class="key">flutter pub add dio dev:build_runner</span><span>Añade dependencia normal y de desarrollo (prefijo <code>dev:</code>)</span></div>
+<div class="row wide"><span class="key">flutter pub remove dio</span><span>Elimina un paquete de <code>pubspec.yaml</code></span></div>
+<div class="row wide"><span class="key">flutter pub outdated</span><span>Muestra versiones resolubles y majors pendientes</span></div>
+<div class="row wide"><span class="key">flutter pub upgrade --major-versions</span><span>Sube paquetes al último major compatible y edita <code>pubspec.yaml</code></span></div>
+<div class="row wide"><span class="key">flutter pub deps --style=compact</span><span>Árbol de dependencias transitivas para detectar conflictos</span></div>
+<div class="row"><span class="key">flutter analyze</span><span>Análisis estático del proyecto; <code>--watch</code> para modo continuo</span></div>
+<div class="row wide"><span class="key">dart format .</span><span>Formatea todo el código; <code>--output=none --set-exit-if-changed</code> en CI</span></div>
+<div class="row wide"><span class="key">dart fix --apply</span><span>Aplica correcciones automáticas; <code>--dry-run</code> solo previsualiza</span></div>
+<div class="row"><span class="key">flutter gen-l10n</span><span>Genera clases de internacionalización desde archivos <code>.arb</code></span></div>
+</section>
+<section><h2><i>04</i>Compilación para producción</h2>
+<div class="row wide"><span class="key">flutter build appbundle</span><span>Genera <code>.aab</code> para Google Play (<code>--release</code> por defecto)</span></div>
+<div class="row wide"><span class="key">flutter build apk --split-per-abi</span><span>Genera APKs separados por arquitectura (arm64, armeabi-v7a)</span></div>
+<div class="row"><span class="key">flutter build ipa</span><span>Archiva y genera <code>.ipa</code> para App Store / TestFlight (macOS)</span></div>
+<div class="row wide"><span class="key">flutter build web --wasm</span><span>Compila Web a WebAssembly (fallback JS); <code>--web-content-hash</code></span></div>
+<div class="row wide"><span class="key">flutter build macos</span><span>Compila escritorio; también <code>windows</code> y <code>linux</code> en su SO</span></div>
+<div class="row wide"><span class="key">--obfuscate --split-debug-info=dir/</span><span>Ofusca símbolos Dart y guarda el mapa para desofuscar crashes</span></div>
+<div class="row wide"><span class="key">flutter symbolize -i log.txt -d dir/</span><span>Traduce un stack trace ofuscado usando el mapa de símbolos</span></div>
+<div class="row wide"><span class="key">--build-name=1.2.0 --build-number=42</span><span>Sobrescribe versión y build sin editar <code>pubspec.yaml</code></span></div>
+<div class="row"><span class="key">--analyze-size</span><span>Genera reporte de peso del binario release para DevTools</span></div>
+</section>
+</div></div><footer><span>Flutter 3.50 · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 1 / 2</span></footer></div>
+<div class="page"><div class="strip"><span>[ Flutter 3.50 ]</span><span>elmerjacobo.dev</span></div>
+<div class="cols"><div class="col">
+<section><h2><i>05</i>Testing y Widget Previews</h2>
+<div class="row"><span class="key">flutter test</span><span>Ejecuta tests unitarios y de widgets; pasa ruta para un archivo</span></div>
+<div class="row wide"><span class="key">flutter test --name="login"</span><span>Filtra tests por regex; <code>-t &lt;tag&gt;</code> filtra por etiquetas</span></div>
+<div class="row wide"><span class="key">flutter test --coverage</span><span>Genera cobertura LCOV en <code>coverage/lcov.info</code></span></div>
+<div class="row wide"><span class="key">flutter test --update-goldens</span><span>Regenera capturas de referencia para <code>matchesGoldenFile()</code></span></div>
+<div class="row wide"><span class="key">flutter test integration_test/</span><span>Corre tests de integración en emulador o dispositivo (<code>-d &lt;id&gt;</code>)</span></div>
+<pre>import 'package:flutter/widget_previews.dart';
+import 'package:material_ui/material_ui.dart';
+
+<i>@Preview(name: 'Botón', group: 'Formularios')</i>
+Widget submitPreview() =&gt; const SubmitButton();</pre>
+<p class="fine"><code>@Preview</code> funciona en funciones top-level, métodos estáticos y constructores sin parámetros obligatorios.</p>
+<pre><i>testWidgets</i>('muestra título', (tester) async {
+  await tester.<i>pumpWidget</i>(const MyApp());
+  await tester.<i>pumpAndSettle</i>();
+  expect(find.text('Hola'), findsOneWidget);
+});</pre>
+</section>
+<section><h2><i>06</i>Novedades de Flutter 3.50</h2>
+<div class="row wide"><span class="keyset"><span class="key">material_ui</span><span class="key">cupertino_ui</span></span><span>Paquetes independientes fuera del SDK; los imports integrados pasan a deprecados</span></div>
+<div class="row wide"><span class="key">dart fix --apply --code=migrate_design_widgets</span><span>Migra automáticamente los imports y widgets de diseño al paquete standalone</span></div>
+<div class="row wide"><span class="keyset"><span class="key">FFIgen</span><span class="key">JNIgen</span></span><span>Interop nativa directa y estable para C/Obj-C y Java/Kotlin sin <code>MethodChannel</code></span></div>
+<div class="row wide"><span class="key">--wasm --web-content-hash</span><span>Wasm suma Safari 26.2+ y Firefox 147+, con hashing para caché segura</span></div>
+<div class="row wide"><span class="key text">Swift Package Manager</span><span>Gestor de dependencias por defecto en iOS y macOS</span></div>
+<div class="row wide"><span class="key text">Android mínimo en 3.50</span><span>Exige JDK 17+, Gradle 9.3.1+, AGP 9.1.1+ y KGP 2.4.10+</span></div>
+<div class="row wide"><span class="key text">Dart 3.14 y accesibilidad</span><span>Analyzer más rápido, SIMD 128-bit real, <code>SemanticsRole.slider</code> y <code>dart:html</code> deprecado (<code>package:web</code>)</span></div>
+</section>
+<div class="tip"><small>3.x → 3.50</small><b>Diseño desacoplado del SDK</b><p>Los proyectos nuevos usan <code>material_ui</code> por defecto para recibir mejoras de Material 3 vía pub.dev sin esperar a otra versión de Flutter.</p></div>
+</div>
+<div class="col">
+<section><h2><i>07</i>Patrones y piezas clave</h2>
+<pre>// Variables inyectadas con --dart-define-from-file
+const apiUrl = <i>String.fromEnvironment('API_URL')</i>;
+
+class PriceTag extends StatelessWidget {
+  <i>const</i> PriceTag({super.key, required this.label});
+  final String label;
+  @override
+  Widget build(BuildContext context) =&gt; Text(label);
+}</pre>
+<div class="group"><h3>Layout diario</h3><div class="keyset"><span class="key">Row</span><span class="key">Column</span><span class="key">Stack</span><span class="key">Expanded</span><span class="key">Flexible</span><span class="key">ListView.builder</span><span class="key">CustomScrollView</span><span class="key">SafeArea</span></div></div>
+<div class="group"><h3>Estado y ciclo</h3><div class="keyset"><span class="key">StatelessWidget</span><span class="key">StatefulWidget</span><span class="key">initState</span><span class="key">dispose</span><span class="key">ValueNotifier</span><span class="key">FutureBuilder</span><span class="key">StreamBuilder</span></div></div>
+<div class="group"><h3>Archivos clave</h3><div class="keyset"><span class="key">pubspec.yaml</span><span class="key">analysis_options.yaml</span><span class="key">l10n.yaml</span></div></div>
+</section>
+<section><h2><i>08</i>Flujo recomendado</h2>
+<div class="step"><i>1</i><div><b>Entorno y vista previa</b>Verifica el entorno, ejecuta la app o abre el previewer para iterar UI de forma aislada.<div class="keys"><span class="key">flutter doctor</span><span class="key">widget-preview start</span></div></div></div>
+<div class="step"><i>2</i><div><b>Verificar calidad</b>Antes de subir cambios, formatea, analiza y corre la suite de tests.<div class="keys"><span class="key">dart format .</span><span class="key">flutter analyze</span><span class="key">flutter test</span></div></div></div>
+<div class="step"><i>3</i><div><b>Empaquetar release</b>Compila con ofuscación y guarda símbolos para desofuscar crashes en producción.<div class="keys"><span class="key">build appbundle</span><span class="key">--obfuscate</span></div></div></div>
+</section>
+<section><h2><i>09</i>Errores comunes</h2>
+<div class="row wide"><span class="key text">RenderFlex overflowed</span><span>Envuelve el hijo en <code>Expanded</code> o <code>Flexible</code>, o usa <code>SingleChildScrollView</code></span></div>
+<div class="row wide"><span class="key text">Vertical viewport unbounded height</span><span>Un <code>ListView</code> dentro de <code>Column</code> necesita <code>Expanded</code> o altura fija</span></div>
+<div class="row wide"><span class="key text">setState() called after dispose()</span><span>Comprueba <code>if (!mounted) return;</code> antes de actualizar estado tras un <code>await</code></span></div>
+<div class="row wide"><span class="key text">Build roto tras subir SDK</span><span>Ejecuta <code>flutter clean &amp;&amp; flutter pub get</code>; en Apple revisa SPM y Xcode</span></div>
+<div class="row wide"><span class="key text">Fallo de Gradle en 3.50</span><span>Actualiza a JDK 17+, Gradle 9.3.1+, AGP 9.1.1+ y KGP 2.4.10+</span></div>
+</section>
+<div class="tip"><small>Tip</small><b>Usa const y super.key siempre que puedas</b><p>Un widget <code>const</code> no se reconstruye cuando cambia el padre. En listas largas, usa siempre <code>ListView.builder</code> para crear solo los ítems visibles.</p></div>
+</div></div><footer><span>Flutter 3.50 · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 2 / 2</span></footer></div>
+</body></html>
