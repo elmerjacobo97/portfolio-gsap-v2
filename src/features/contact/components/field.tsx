@@ -60,7 +60,7 @@ export function Field({
 						defaultValue={defaultValue}
 						aria-invalid={error ? true : undefined}
 						aria-describedby={error ? errorId : undefined}
-						className={cn(control, "resize-none field-sizing-content")}
+						className={cn(control, "field-sizing-content min-h-32 resize-none")}
 					/>
 				) : options ? (
 					<select
