@@ -11,6 +11,7 @@ export function ThemedToaster() {
 			theme={resolvedTheme === "light" ? "light" : "dark"}
 			position="bottom-right"
 			closeButton
+			toastOptions={{ className: "!rounded-xl" }}
 		/>
 	);
 }

@@ -29,8 +29,7 @@ export function PostCard({
 	return (
 		<article
 			className={cn(
-				"post-card group border-rule hover:border-accent relative flex flex-col overflow-hidden border p-6 transition-colors duration-300 md:p-8",
-				"before:bg-accent-fill before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:opacity-0 before:transition-opacity before:duration-300 group-hover:before:opacity-100",
+				"post-card group border-rule bg-surface-inset hover:border-accent relative flex flex-col overflow-hidden rounded-2xl border p-6 transition-colors duration-250 md:p-8",
 				"col-span-12",
 				placement(index),
 			)}
@@ -39,8 +38,8 @@ export function PostCard({
 				.filter(Boolean)
 				.join(" ")}
 		>
-			<div aria-hidden className="pointer-events-none absolute right-4 -bottom-6 select-none">
-				<Numeral className="!text-[clamp(5rem,9vw,9rem)] opacity-25">
+			<div aria-hidden className="pointer-events-none absolute right-5 -bottom-4 select-none">
+				<Numeral className="!text-[clamp(3.5rem,6vw,6rem)] opacity-15">
 					<span data-post-number>{String(index + 1).padStart(2, "0")}</span>
 				</Numeral>
 			</div>

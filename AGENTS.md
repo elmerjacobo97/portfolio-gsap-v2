@@ -9,12 +9,12 @@
 
 ## Routing And Content
 
-- `src/app/[locale]/layout.tsx` is the root layout; there is intentionally no `src/app/layout.tsx`. Locales are `/es` and `/en`; `/` is a temporary `307` redirect to default locale `es`.
+- `src/app/[locale]/layout.tsx` is the root layout; there is intentionally no `src/app/layout.tsx`. Locales are `/es` and `/en`; `src/proxy.ts` negotiates `Accept-Language` for `/`, `/blog`, `/blog/:slug*`, `/resources`, and `/resources/:slug*` (`307` with `Vary: Accept-Language`, fallback `es`) while letting static files with extensions (e.g. `/resources/*.pdf`) pass through untouched.
 - App Router `params` are promises. Preserve existing async route signatures and `await params` usage.
 - Preserve `src/app/[locale]/[...rest]/page.tsx`, `[locale]/not-found.tsx`, and `src/app/global-not-found.tsx`: together they keep invalid and deep unknown paths inside the intended styled 404 flow.
 - Home composition is `src/app/[locale]/page.tsx`; project and professional-experience records live in `src/features/portfolio/data/projects.ts` and render directly on the home page. There is no project-detail route; the locale switcher swaps only the first path segment.
 - Portfolio content records live in `src/features/portfolio/data/`; site-wide public configuration lives in `src/shared/lib/site.ts`. `src/shared/i18n/dictionary.ts` derives the `Dictionary` shape from `dictionaries/es.ts`; update `en.ts` with every dictionary change.
-- Blog articles stay in root `content/blog/{es,en}/`; `src/features/blog/services/posts.ts` reads them relative to `process.cwd()` and is server-only.
+- Blog articles stay in root `content/blog/{es,en}/` and interactive resource cheatsheets stay in `content/resources/`; `src/features/blog/services/posts.ts` and `src/features/portfolio/services/resource-guides.ts` read them relative to `process.cwd()` and are server-only.
 - Testimonials, their data, and both translations are retained. Keep the import and render commented in the home page until explicitly requested otherwise.
 
 ## Source Structure
@@ -27,11 +27,11 @@
 
 ## Motion And Styling
 
-- Import GSAP and plugins only from `@/shared/lib/gsap`; registration is centralized there and uses deep imports. Never import `gsap/all`.
-- Use `useGSAP` with scoped refs and the shared reduced-motion/media queries from `src/shared/lib/motion.ts`. New animation must preserve `prefers-reduced-motion` behavior.
-- `SmoothProvider` owns `#smooth-wrapper` and `#smooth-content`. Viewport-fixed chrome must stay outside it as a sibling in `src/app/[locale]/layout.tsx`; use ScrollTrigger pinning instead of descendant `position: fixed` for sticky animated content.
-- Internal animated navigation depends on `TransitionLink`, `.curtain`, and `RouteMotion`; do not replace those links with plain navigation without preserving the route-transition and ScrollTrigger refresh flow.
-- Tailwind v4 tokens and custom utilities live in `src/app/globals.css`. Keep `@theme static`, use semantic color aliases, and leave native `scroll-behavior: auto` because ScrollSmoother owns scrolling. Keep `next/font` variable classes on `<html>`.
+- Animations use `framer-motion` wrapped in `MotionProvider` (`src/shared/components/motion/motion-provider.tsx`) with `<LazyMotion features={domAnimation} strict>` and `<MotionConfig reducedMotion="user">`. Always import `m` (not full `motion`) so `LazyMotion strict` keeps the client bundle minimal.
+- Shared motion tokens live in `src/shared/lib/motion.ts` (`MOTION_EASE = [0.22, 1, 0.36, 1]`, durations, delays, and reduced-motion helpers). Prefer `<Reveal>` for copy/mixed/card groups and `<MediaReveal>` for standalone media (`src/shared/components/motion/reveal.tsx`); keep entrances non-overlapping, avoid blur/rotation/horizontal travel/bounce, and preserve `prefers-reduced-motion` behavior.
+- Scrolling is 100% native (no scroll-jacking wrapper). Modal `<dialog>` elements synchronize with `useModalDialog` (`src/shared/lib/use-modal-dialog.ts`) for open/close state and ref-counted background scroll locking.
+- Internal links use `TransitionLink` (`src/shared/components/motion/transition-link.tsx`) for instant route navigation and native smooth scrolling on same-document `#hash` anchors (respecting `prefers-reduced-motion`).
+- Tailwind v4 tokens and custom utilities live in `src/app/globals.css`. Keep `@theme static`, use semantic color aliases, and keep `next/font` variable classes (`Space Grotesk`, `Plus Jakarta Sans`, `Geist Mono`) on `<html>`.
 - `DESIGN.md` documents the implemented visual tokens and interaction rules; consult it before changing frontend styling.
 
 ## Contact Form

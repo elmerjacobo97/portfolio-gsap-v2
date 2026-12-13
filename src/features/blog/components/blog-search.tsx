@@ -132,23 +132,15 @@ export function BlogSearch({
 							href={rssHref}
 							className="u-label text-text-dim hover:text-accent inline-flex items-center gap-1.5 transition-colors duration-200"
 						>
-							<Rss
-								aria-hidden
-								size={13}
-								strokeWidth={1.5}
-								strokeLinecap="square"
-								strokeLinejoin="miter"
-							/>
+							<Rss aria-hidden size={13} strokeWidth={1.75} />
 							{rssLabel}
 						</a>
 					</div>
-					<div className="border-rule bg-surface-inset relative mt-3 flex items-center border-y">
+					<div className="border-rule bg-surface-inset focus-within:border-accent relative mt-3 flex items-center rounded-xl border transition-colors duration-200">
 						<Search
 							aria-hidden
 							size={18}
-							strokeWidth={1.5}
-							strokeLinecap="square"
-							strokeLinejoin="miter"
+							strokeWidth={1.75}
 							className="text-text-dim ml-4 shrink-0"
 						/>
 						<input
@@ -163,15 +155,9 @@ export function BlogSearch({
 								type="button"
 								onClick={() => updateQuery("")}
 								aria-label={clearLabel}
-								className="text-text-dim hover:text-accent mr-3 inline-flex shrink-0 p-2 transition-colors duration-200"
+								className="text-text-dim hover:text-accent hover:bg-surface-raised mr-2 inline-flex shrink-0 rounded-lg p-2 transition-colors duration-200"
 							>
-								<X
-									aria-hidden
-									size={16}
-									strokeWidth={1.5}
-									strokeLinecap="square"
-									strokeLinejoin="miter"
-								/>
+								<X aria-hidden size={16} strokeWidth={1.75} />
 							</button>
 						) : null}
 					</div>
@@ -184,10 +170,10 @@ export function BlogSearch({
 								type="button"
 								onClick={() => updateCategory(item)}
 								aria-pressed={category === item}
-								className={`u-label border-rule border px-3 py-2 transition-colors duration-200 ${
+								className={`u-label border-rule rounded-lg border px-3 py-2 transition-colors duration-200 ${
 									category === item
-										? "bg-accent text-surface border-accent"
-										: "text-text-dim hover:text-accent"
+										? "bg-accent text-on-accent border-accent"
+										: "bg-surface-inset text-text-dim hover:border-rule-strong hover:text-accent"
 								}`}
 							>
 								{item || allLabel}

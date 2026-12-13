@@ -156,13 +156,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 						href={`/${locale}/blog`}
 						className="u-label text-text-dim hover:text-accent inline-flex items-center gap-2 transition-colors duration-200"
 					>
-						<ArrowLeft
-							aria-hidden
-							size={14}
-							strokeWidth={1.5}
-							strokeLinecap="square"
-							strokeLinejoin="miter"
-						/>
+						<ArrowLeft aria-hidden size={14} strokeWidth={1.75} />
 						{dict.blog.backToBlog}
 					</TransitionLink>
 
@@ -207,7 +201,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 							</span>
 						</div>
 
-						<h1 className="text-h2 u-wide mt-6">{post.title}</h1>
+						<h1 className="text-h1 u-wide mt-6">{post.title}</h1>
 						<p className="text-lead text-text-secondary mt-6 max-w-[58ch]">
 							{post.description}
 						</p>
@@ -222,7 +216,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 							sizes="(max-width: 1024px) 100vw, 66vw"
 							priority
 							unoptimized={!post.cover.startsWith("/")}
-							className="border-rule mt-10 h-auto w-full border"
+							className="border-rule mt-10 h-auto w-full rounded-2xl border"
 						/>
 					) : null}
 
@@ -256,7 +250,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 					{relatedPosts.length > 0 ? (
 						<section
 							aria-labelledby="related-posts-heading"
-							className="border-rule mt-16 border-t pt-8"
+							className="mt-16"
 						>
 							<h2
 								id="related-posts-heading"
@@ -264,12 +258,12 @@ export default async function BlogArticle({ params }: { params: Params }) {
 							>
 								{dict.blog.relatedTitle}
 							</h2>
-							<ul className="border-rule mt-6 border-t">
+							<ul className="border-rule bg-surface-inset divide-rule mt-5 divide-y overflow-hidden rounded-2xl border">
 								{relatedPosts.map((related) => (
-									<li key={related.slug} className="border-rule border-b">
+									<li key={related.slug}>
 										<TransitionLink
 											href={`/${locale}/blog/${related.slug}`}
-											className="group flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+											className="group hover:bg-surface/60 flex flex-col gap-2 px-6 py-5 transition-colors duration-200 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
 										>
 											<div className="min-w-0">
 												<p className="text-h3 text-text group-hover:text-accent transition-colors duration-200">
@@ -284,9 +278,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 											<ArrowUpRight
 												aria-hidden
 												size={16}
-												strokeWidth={1.5}
-												strokeLinecap="square"
-												strokeLinejoin="miter"
+												strokeWidth={1.75}
 												className="text-text-dim group-hover:text-accent shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
 											/>
 										</TransitionLink>
@@ -296,7 +288,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 						</section>
 					) : null}
 
-					<aside className="border-rule mt-16 border-t pt-8">
+					<aside className="border-rule bg-surface-inset mt-12 rounded-2xl border p-6 sm:p-8 lg:p-10">
 						<h2 className="text-h2 u-wide">{dict.blog.ctaTitle}</h2>
 						<p className="text-body text-text-secondary mt-4 max-w-[58ch]">
 							{dict.blog.ctaBody}

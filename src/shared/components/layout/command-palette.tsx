@@ -20,11 +20,10 @@ import { toast } from "sonner";
 
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
-import { gsap, ScrollSmoother } from "@/shared/lib/gsap";
-import { DUR, EASE, REDUCED } from "@/shared/lib/motion";
+import { prefersReducedMotion } from "@/shared/lib/motion";
 import { site } from "@/shared/lib/site";
 import { normalizeText } from "@/shared/lib/text";
-import { useScrollSmootherDialog } from "@/shared/lib/use-scroll-smoother-dialog";
+import { useModalDialog } from "@/shared/lib/use-modal-dialog";
 
 const OPEN_EVENT = "portfolio:command-palette";
 
@@ -54,9 +53,7 @@ export type CommandPaletteItem = {
 const ICON_PROPS = {
 	"aria-hidden": true,
 	size: 15,
-	strokeWidth: 1.5,
-	strokeLinecap: "square",
-	strokeLinejoin: "miter",
+	strokeWidth: 1.75,
 } as const;
 
 const GROUP_ORDER: readonly CommandGroup[] = [
@@ -101,7 +98,7 @@ export function CommandPalette({
 	const [query, setQuery] = useState("");
 	const [activeIndex, setActiveIndex] = useState(0);
 
-	useScrollSmootherDialog(open, dialogRef);
+	useModalDialog(open, dialogRef);
 
 	const allItems = useMemo<CommandPaletteItem[]>(() => {
 		const quickActions: CommandPaletteItem[] = [
@@ -221,7 +218,7 @@ export function CommandPalette({
 	}
 
 	function navigateInternal(href: string) {
-		const reduced = window.matchMedia(REDUCED).matches;
+		const reduced = prefersReducedMotion();
 		const url = new URL(href, window.location.origin);
 		const sameDocument =
 			url.pathname === window.location.pathname &&
@@ -231,15 +228,12 @@ export function CommandPalette({
 			const hash = url.hash.slice(1);
 			requestAnimationFrame(() => {
 				const target = hash ? document.getElementById(hash) : null;
-				const smoother = ScrollSmoother.get();
 				window.history.replaceState(
 					window.history.state,
 					"",
 					`${url.pathname}${url.search}${url.hash}`,
 				);
-				if (smoother) {
-					smoother.scrollTo(target ?? 0, !reduced, target ? "top top" : undefined);
-				} else if (target) {
+				if (target) {
 					target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
 				} else {
 					window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
@@ -248,22 +242,7 @@ export function CommandPalette({
 			return;
 		}
 
-		if (reduced) {
-			router.push(href);
-			return;
-		}
-
-		requestAnimationFrame(() => {
-			ScrollSmoother.get()?.paused(true);
-			gsap.to(".curtain", {
-				scaleY: 1,
-				transformOrigin: "bottom",
-				duration: DUR.base,
-				ease: EASE.cut,
-				overwrite: "auto",
-				onComplete: () => router.push(href),
-			});
-		});
+		router.push(href);
 	}
 
 	async function execute(item: CommandPaletteItem) {
@@ -351,7 +330,7 @@ export function CommandPalette({
 					event.clientX <= rect.right;
 				if (!inside) dialog.close();
 			}}
-			className="bg-canvas border-rule-strong text-text backdrop:bg-scrim/80 backdrop:backdrop-blur-md fixed inset-0 z-[70] mx-auto mt-[10dvh] mb-auto max-h-[78dvh] w-[min(42rem,94vw)] max-w-none flex-col border p-0 open:flex"
+			className="bg-canvas border-rule-strong text-text backdrop:bg-scrim/80 backdrop:backdrop-blur-md fixed inset-0 z-[70] mx-auto mt-[10dvh] mb-auto max-h-[78dvh] w-[min(42rem,94vw)] max-w-none flex-col overflow-hidden rounded-2xl border p-0 shadow-2xl open:flex"
 		>
 			<div className="border-rule bg-surface-inset flex items-center gap-3 border-b px-4 py-3">
 				<Search {...ICON_PROPS} size={17} className="text-accent shrink-0" />
@@ -376,7 +355,7 @@ export function CommandPalette({
 					type="button"
 					onClick={closeDialog}
 					aria-label={dict.close}
-					className="text-text-dim hover:text-accent inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center transition-colors duration-200"
+					className="text-text-dim hover:text-accent hover:bg-surface-raised inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center rounded-lg transition-colors duration-200"
 				>
 					<X {...ICON_PROPS} size={16} />
 				</button>
@@ -414,10 +393,10 @@ export function CommandPalette({
 												type="button"
 												onMouseEnter={() => setActiveIndex(flatIndex)}
 												onClick={() => void execute(item)}
-												className={`flex w-full items-center justify-between gap-4 border-l-2 px-5 py-2.5 text-left transition-colors duration-150 ${
+												className={`mx-2 flex w-[calc(100%-1rem)] items-center justify-between gap-4 rounded-xl px-4 py-2.5 text-left transition-colors duration-150 ${
 													isActive
-														? "bg-surface-raised border-accent text-text"
-														: "border-transparent text-text-secondary hover:bg-surface-inset"
+														? "bg-surface-raised text-text"
+														: "text-text-secondary hover:bg-surface-inset"
 												}`}
 											>
 												<span className="flex min-w-0 items-center gap-3">
@@ -459,20 +438,20 @@ export function CommandPalette({
 			<div className="border-rule bg-surface-inset u-label text-text-dim flex flex-wrap items-center justify-between gap-4 border-t px-5 py-3">
 				<div className="flex items-center gap-4">
 					<span className="inline-flex items-center gap-1.5">
-						<kbd className="border-rule-strong bg-surface-raised text-text border px-1.5 py-0.5 font-mono">
+						<kbd className="border-rule-strong bg-surface-raised text-text rounded-md border px-1.5 py-0.5 font-mono">
 							↑↓
 						</kbd>
 						{dict.hintNavigate}
 					</span>
 					<span className="inline-flex items-center gap-1.5">
-						<kbd className="border-rule-strong bg-surface-raised text-text border px-1.5 py-0.5 font-mono">
+						<kbd className="border-rule-strong bg-surface-raised text-text rounded-md border px-1.5 py-0.5 font-mono">
 							↵
 						</kbd>
 						{dict.hintSelect}
 					</span>
 				</div>
 				<span className="inline-flex items-center gap-1.5">
-					<kbd className="border-rule-strong bg-surface-raised text-text border px-1.5 py-0.5 font-mono">
+					<kbd className="border-rule-strong bg-surface-raised text-text rounded-md border px-1.5 py-0.5 font-mono">
 						ESC
 					</kbd>
 					{dict.hintClose}

@@ -9,7 +9,7 @@ import type { Project } from "../data/projects";
 import type { Locale } from "@/shared/i18n/config";
 import { t } from "@/shared/i18n/t";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
-import { useScrollSmootherDialog } from "@/shared/lib/use-scroll-smoother-dialog";
+import { useModalDialog } from "@/shared/lib/use-modal-dialog";
 import { MediaPlate } from "./media-plate";
 
 const INLINE_COMMAND_PATTERN =
@@ -36,7 +36,7 @@ function renderFormattedText(text: string) {
 		parts.push(
 			<code
 				key={`c-${tokenStart}`}
-				className="bg-surface-raised border-rule-strong text-accent inline-block border px-1.5 py-0.5 align-baseline font-mono text-[0.85em] leading-none font-medium"
+				className="bg-surface-raised border-rule-strong text-accent inline-block rounded-md border px-1.5 py-0.5 align-baseline font-mono text-[0.85em] leading-none font-medium"
 			>
 				{token}
 			</code>,
@@ -73,7 +73,7 @@ export function CaseStudyDialog({
 }) {
 	const dialogRef = useRef<HTMLDialogElement>(null);
 
-	useScrollSmootherDialog(Boolean(project), dialogRef);
+	useModalDialog(Boolean(project), dialogRef);
 
 	if (!project || typeof document === "undefined") return null;
 
@@ -95,7 +95,7 @@ export function CaseStudyDialog({
 					event.clientX <= rect.right;
 				if (!inside) dialog.close();
 			}}
-			className="bg-canvas border-rule-strong text-text backdrop:bg-scrim/80 backdrop:backdrop-blur-md fixed inset-0 z-[60] m-auto h-[92dvh] max-h-none w-[min(64rem,94vw)] max-w-none flex-col border p-0 open:flex"
+			className="bg-canvas border-rule-strong text-text backdrop:bg-scrim/80 backdrop:backdrop-blur-md fixed inset-0 z-[60] m-auto h-[92dvh] max-h-none w-[min(64rem,94vw)] max-w-none flex-col overflow-hidden rounded-2xl border p-0 shadow-2xl open:flex"
 		>
 			<div className="border-rule bg-surface-inset flex items-center justify-between gap-4 border-b px-6 py-4 sm:px-8">
 				<p className="u-label text-text-dim truncate">
@@ -105,16 +105,10 @@ export function CaseStudyDialog({
 					type="button"
 					autoFocus
 					onClick={() => dialogRef.current?.close()}
-					className="u-label text-text hover:text-accent inline-flex min-h-10 shrink-0 items-center gap-2 py-2 transition-colors duration-200"
+					className="u-label text-text hover:text-accent hover:bg-surface-raised inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg px-3 py-2 transition-colors duration-200"
 				>
 					{labels.close}
-					<X
-						aria-hidden
-						size={16}
-						strokeWidth={1.5}
-						strokeLinecap="square"
-						strokeLinejoin="miter"
-					/>
+					<X aria-hidden size={16} strokeWidth={1.75} />
 				</button>
 			</div>
 
@@ -131,7 +125,7 @@ export function CaseStudyDialog({
 				</p>
 
 				{project.metrics.length > 0 ? (
-					<dl className="bg-surface-inset border-rule divide-rule mt-8 grid grid-cols-1 divide-y border sm:grid-flow-col sm:auto-cols-fr sm:divide-x sm:divide-y-0">
+					<dl className="bg-surface-inset border-rule divide-rule mt-8 grid grid-cols-1 divide-y overflow-hidden rounded-xl border sm:grid-flow-col sm:auto-cols-fr sm:divide-x sm:divide-y-0">
 						{project.metrics.map((metric) => (
 							<div
 								key={t(metric.label, locale)}
@@ -157,7 +151,7 @@ export function CaseStudyDialog({
 						{project.gallery.map((item) => (
 							<div
 								key={item.src}
-								className="bg-surface border-rule overflow-hidden border"
+								className="bg-surface border-rule overflow-hidden rounded-xl border"
 							>
 								<Image
 									src={item.src}
@@ -231,7 +225,7 @@ export function CaseStudyDialog({
 							{project.stack.map((tech) => (
 								<li
 									key={tech}
-									className="bg-surface-inset border-rule text-text-secondary u-label border px-3 py-2"
+									className="bg-surface-inset border-rule text-text-secondary u-label rounded-md border px-2.5 py-1.5"
 								>
 									{tech}
 								</li>

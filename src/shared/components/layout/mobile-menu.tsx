@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { X } from "lucide-react";
 
 import { TransitionLink } from "@/shared/components/motion/transition-link";
-import { useScrollSmootherDialog } from "@/shared/lib/use-scroll-smoother-dialog";
+import { useModalDialog } from "@/shared/lib/use-modal-dialog";
 import type { NavLink } from "./nav-types";
 
 export function MobileMenu({
@@ -24,7 +24,7 @@ export function MobileMenu({
 }) {
 	const dialogRef = useRef<HTMLDialogElement>(null);
 
-	useScrollSmootherDialog(open, dialogRef);
+	useModalDialog(open, dialogRef);
 
 	return (
 		<dialog
@@ -43,13 +43,7 @@ export function MobileMenu({
 					className="u-label col-span-12 inline-flex items-center justify-end gap-2 text-right !text-current"
 				>
 					{closeLabel}
-					<X
-						aria-hidden
-						size={16}
-						strokeWidth={1.5}
-						strokeLinecap="square"
-						strokeLinejoin="miter"
-					/>
+					<X aria-hidden size={16} strokeWidth={1.75} />
 				</button>
 			</div>
 

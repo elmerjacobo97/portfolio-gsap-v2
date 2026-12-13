@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
+import { m, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
 
 import { submitContact } from "../actions/contact";
@@ -9,8 +10,7 @@ import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { trackEvent } from "@/shared/lib/analytics";
 import { subscribeContactScope } from "@/shared/lib/contact-scope";
-import { gsap, useGSAP } from "@/shared/lib/gsap";
-import { OK, REDUCED } from "@/shared/lib/motion";
+import { MOTION_EASE } from "@/shared/lib/motion";
 import { Field } from "./field";
 
 export function ContactForm({
@@ -24,6 +24,7 @@ export function ContactForm({
 		submitContact,
 		initialContactState,
 	);
+	const reduced = useReducedMotion();
 	const rootRef = useRef<HTMLDivElement>(null);
 	const mountedAtRef = useRef<HTMLInputElement>(null);
 	const hasSubmittedRef = useRef(false);
@@ -92,40 +93,6 @@ export function ContactForm({
 		};
 	}, [dict.scopeOptions]);
 
-	useGSAP(
-		() => {
-			const bar = rootRef.current?.querySelector(".submit-progress");
-			if (!bar) return;
-
-			if (!pending) {
-				gsap.set(bar, { scaleX: 0 });
-				return;
-			}
-
-			const mm = gsap.matchMedia();
-			mm.add(OK, () => {
-				const tween = gsap.fromTo(
-					bar,
-					{ scaleX: 0.08, transformOrigin: "left center" },
-					{
-						scaleX: 1,
-						duration: 0.9,
-						ease: "power2.inOut",
-						repeat: -1,
-						yoyo: true,
-					},
-				);
-				return () => tween.kill();
-			});
-			mm.add(REDUCED, () => {
-				gsap.set(bar, { scaleX: 1 });
-			});
-
-			return () => mm.revert();
-		},
-		{ scope: rootRef, dependencies: [pending], revertOnUpdate: true },
-	);
-
 	return (
 		<div ref={rootRef}>
 			<form
@@ -163,6 +130,7 @@ export function ContactForm({
 					<Field
 						name="name"
 						label={dict.name}
+						placeholder={dict.namePlaceholder}
 						autoComplete="name"
 						required
 						error={state.errors?.name}
@@ -171,6 +139,7 @@ export function ContactForm({
 					<Field
 						name="email"
 						label={dict.email}
+						placeholder={dict.emailPlaceholder}
 						type="email"
 						autoComplete="email"
 						required
@@ -180,6 +149,7 @@ export function ContactForm({
 					<Field
 						name="company"
 						label={dict.company}
+						placeholder={dict.companyPlaceholder}
 						autoComplete="organization"
 						defaultValue={state.values?.company}
 					/>
@@ -194,6 +164,7 @@ export function ContactForm({
 				<Field
 					name="message"
 					label={dict.message}
+					placeholder={dict.messagePlaceholder}
 					textarea
 					required
 					error={state.errors?.message}
@@ -203,21 +174,33 @@ export function ContactForm({
 				<button
 					type="submit"
 					disabled={pending}
-					className="u-meta border-accent text-accent hover:bg-accent-fill hover:text-on-accent relative overflow-hidden border px-8 py-4 transition-colors duration-300 disabled:cursor-wait disabled:opacity-70"
+					className="u-meta bg-accent-fill text-on-accent hover:bg-accent-fill/90 relative cursor-pointer overflow-hidden rounded-lg px-7 py-4 transition-[scale,transform,background-color,color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
 				>
 					<span className="relative z-10">
 						{pending ? dict.sending : dict.submit}
 					</span>
-					<span
+					<m.span
 						aria-hidden
-						className="submit-progress bg-accent-fill absolute inset-x-0 bottom-0 block h-0.5 origin-left"
-						style={{ transform: "scaleX(0)" }}
+						initial={false}
+						animate={
+							!pending
+								? { scaleX: 0 }
+								: reduced
+									? { scaleX: 1 }
+									: { scaleX: [0.08, 1, 0.08] }
+						}
+						transition={
+							pending && !reduced
+								? { duration: 1.4, ease: MOTION_EASE, repeat: Infinity }
+								: { duration: 0.25, ease: MOTION_EASE }
+						}
+						className="bg-accent-fill absolute inset-x-0 bottom-0 block h-0.5 origin-left"
 					/>
 				</button>
 				{state.ok ? (
 					<div
 						role="status"
-						className="border-accent bg-surface-inset border-l-2 px-4 py-4"
+						className="border-accent/40 bg-surface-inset rounded-xl border px-5 py-4"
 					>
 						<p className="u-label text-accent">{dict.successTitle}</p>
 						<p className="text-body text-text-secondary mt-2">

@@ -91,6 +91,13 @@ export function InteractiveCheatsheet({
 			if (matches) totalVisible += 1;
 		}
 
+		for (const col of container.querySelectorAll<HTMLElement>(".col")) {
+			const hasVisibleChild = Array.from(
+				col.querySelectorAll<HTMLElement>(":scope > section, :scope > .tip"),
+			).some((el) => !el.hidden);
+			col.hidden = !hasVisibleChild;
+		}
+
 		for (const page of container.querySelectorAll<HTMLElement>(".page")) {
 			const hasVisibleChild = Array.from(
 				page.querySelectorAll<HTMLElement>("section, .col > .tip"),
@@ -150,13 +157,11 @@ export function InteractiveCheatsheet({
 					<p className="u-label text-text-dim">{labels.copyHint}</p>
 				</div>
 
-				<div className="border-rule bg-surface-inset relative mt-3 flex items-center border-y">
+				<div className="border-rule bg-surface-inset focus-within:border-accent relative mt-3 flex items-center rounded-xl border transition-colors duration-200">
 					<Search
 						aria-hidden
 						size={18}
-						strokeWidth={1.5}
-						strokeLinecap="square"
-						strokeLinejoin="miter"
+						strokeWidth={1.75}
 						className="text-text-dim ml-4 shrink-0"
 					/>
 					<input
@@ -171,15 +176,9 @@ export function InteractiveCheatsheet({
 							type="button"
 							onClick={() => setQuery("")}
 							aria-label={labels.clearLabel}
-							className="text-text-dim hover:text-accent mr-3 inline-flex shrink-0 p-2 transition-colors duration-200"
+							className="text-text-dim hover:text-accent hover:bg-surface-raised mr-2 inline-flex shrink-0 rounded-lg p-2 transition-colors duration-200"
 						>
-							<X
-								aria-hidden
-								size={16}
-								strokeWidth={1.5}
-								strokeLinecap="square"
-								strokeLinejoin="miter"
-							/>
+							<X aria-hidden size={16} strokeWidth={1.75} />
 						</button>
 					) : null}
 				</div>

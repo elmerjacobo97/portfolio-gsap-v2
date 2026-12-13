@@ -313,7 +313,44 @@ export const projects: readonly Project[] = [
       },
     },
     gallery: [],
-    body: [],
+    body: [
+      {
+        kind: "heading",
+        text: { es: "Por qué existe", en: "Why it exists" },
+      },
+      {
+        kind: "para",
+        text: {
+          es: "Cuando le pides a un agente crear una app en Next.js, React, Nuxt o Flutter, toma decenas de decisiones de arquitectura por su cuenta y las esconde en el código. Estas skills fijan el estándar una sola vez por tecnología.",
+          en: "When you ask an agent to build a Next.js, React, Nuxt, or Flutter app, it makes dozens of architecture decisions on its own and buries them in code. These skills lock the standard once per stack.",
+        },
+      },
+      {
+        kind: "heading",
+        text: { es: "Qué incluye", en: "What is included" },
+      },
+      {
+        kind: "list",
+        items: [
+          {
+            es: "next-architecture y react-architecture: estructura feature-based, App Router o TanStack Router, TanStack Query, Zod, Tailwind CSS y shadcn/ui.",
+            en: "next-architecture and react-architecture: feature-based layout, App Router or TanStack Router, TanStack Query, Zod, Tailwind CSS, and shadcn/ui.",
+          },
+          {
+            es: "nuxt-architecture: Nuxt 4 con App directory, Nitro, Pinia, composables y validación con Zod.",
+            en: "nuxt-architecture: Nuxt 4 with App directory, Nitro, Pinia, composables, and Zod validation.",
+          },
+          {
+            es: "flutter-architecture: Riverpod con codegen, go_router, dio, freezed 3.0, fpdart y Clean Architecture opcional.",
+            en: "flutter-architecture: Riverpod codegen, go_router, dio, freezed 3.0, fpdart, and optional Clean Architecture.",
+          },
+          {
+            es: "Carga bajo demanda o como slash command (/next-architecture, /flutter-architecture) y se combina directo con Spec Flow Skills.",
+            en: "Loads on demand or as a slash command (/next-architecture, /flutter-architecture) and pairs directly with Spec Flow Skills.",
+          },
+        ],
+      },
+    ],
   },
   {
     slug: "driftwatch",
@@ -729,32 +766,103 @@ export const projects: readonly Project[] = [
     },
     metrics: [
       { value: "180+", label: { es: "usuarios activos", en: "active users" } },
-      { value: "2", label: { es: "plataformas", en: "platforms" } },
+      { value: "Web + Android", label: { es: "plataformas", en: "platforms" } },
+      { value: "PostGIS", label: { es: "datos geoespaciales", en: "geospatial data" } },
     ],
     gallery: [],
-    body: [],
+    body: [
+      {
+        kind: "heading",
+        text: { es: "Contexto", en: "Context" },
+      },
+      {
+        kind: "para",
+        text: {
+          es: "Instituciones y equipos de campo necesitaban registrar sistemas de captación pluvial en zonas rurales, consultar lluvia satelital y consolidar reportes desde un solo panel administrativo.",
+          en: "Institutions and field teams needed to register rainwater harvesting systems in rural areas, inspect satellite rainfall data, and consolidate reports from one admin dashboard.",
+        },
+      },
+      {
+        kind: "heading",
+        text: { es: "Qué construí", en: "What I built" },
+      },
+      {
+        kind: "list",
+        items: [
+          {
+            es: "App móvil en React Native con mapas interactivos, notificaciones push (Firebase + Notifee) y manejo de conectividad inestable en campo.",
+            en: "React Native field app with interactive maps, push notifications (Firebase + Notifee), and resilient handling for unstable field connectivity.",
+          },
+          {
+            es: "Panel administrativo en React, TypeScript, TanStack Router y TanStack Query para gestionar instalaciones, usuarios y reportes en Excel.",
+            en: "Admin dashboard in React, TypeScript, TanStack Router, and TanStack Query to manage installations, users, and Excel exports.",
+          },
+          {
+            es: "Backend en Laravel y PostgreSQL/PostGIS conectado a datos satelitales de precipitación (CHIRPS) desplegado en GCP.",
+            en: "Laravel and PostgreSQL/PostGIS backend wired to CHIRPS satellite rainfall data and deployed on GCP.",
+          },
+        ],
+      },
+    ],
   },
   {
     slug: "pluviora",
     category: "experience",
     order: 6,
-    year: 2024,
+    year: 2026,
     client: { es: "ABEHA · Captación pluvial", en: "ABEHA · Rainwater harvesting" },
     liveUrl: "https://pluviora.abeha.mx/",
-    stack: ["Flutter"],
+    stack: ["Flutter", "Dart", "Riverpod", "GoRouter", "Geolocator", "i18n (ES/EN)"],
     role: { es: "Desarrollador móvil", en: "Mobile developer" },
     title: { es: "Pluviora", en: "Pluviora" },
     tagline: {
-      es: "Calculadora de captación pluvial en producción.",
-      en: "Rainwater harvesting calculator in production.",
+      es: "Calculadora de captación pluvial para web y Android.",
+      en: "Rainwater harvesting calculator for web and Android.",
     },
     summary: {
-      es: "App en Flutter para calcular cuánta lluvia se puede captar, en uso en tres países: Perú, México y Nicaragua.",
-      en: "A Flutter app that calculates how much rainwater can be collected, in use in three countries: Peru, Mexico, and Nicaragua.",
+      es: "App en Flutter que calcula cuántos litros de lluvia puede captar un techo según área, material y ubicación GPS, traduciéndolo a botellas, duchas y días de suministro en Perú, México y Nicaragua.",
+      en: "Flutter app that estimates how many liters of rainwater a roof can collect from area, roof material, and GPS location, translating results into bottles, showers, and days of supply across Peru, Mexico, and Nicaragua.",
     },
-    metrics: [{ value: "3", label: { es: "países", en: "countries" } }],
+    metrics: [
+      { value: "3", label: { es: "países", en: "countries" } },
+      { value: "Web + Android", label: { es: "plataformas", en: "platforms" } },
+      { value: "ES / EN", label: { es: "idiomas", en: "languages" } },
+    ],
     gallery: [],
-    body: [],
+    body: [
+      {
+        kind: "heading",
+        text: { es: "Qué resuelve", en: "What it solves" },
+      },
+      {
+        kind: "para",
+        text: {
+          es: "Ayuda a familias, técnicos y organizaciones a estimar en segundos cuánta agua de lluvia pueden aprovechar en su techo, sin tablas manuales ni fórmulas técnicas complejas.",
+          en: "Helps families, technicians, and organizations estimate in seconds how much rainwater their roof can harvest, without manual lookup tables or complex formulas.",
+        },
+      },
+      {
+        kind: "heading",
+        text: { es: "Qué construí", en: "What I built" },
+      },
+      {
+        kind: "list",
+        items: [
+          {
+            es: "Calculadora reactiva con Riverpod, selector de materiales de techo, ajuste fino del coeficiente de escorrentía y hoja de resultados animada con equivalencias prácticas (botellas, duchas y días de suministro).",
+            en: "Reactive Riverpod calculator with roof material selector, runoff coefficient slider, and an animated results sheet with practical equivalencies (bottles, showers, and days of supply).",
+          },
+          {
+            es: "Detección automática de país, región y precipitación vía GPS (geolocator y reverse geocoding) con manejo explícito de permisos y selección manual como respaldo.",
+            en: "Automatic country, region, and rainfall detection via GPS (geolocator and reverse geocoding) with explicit permission states and manual selection fallback.",
+          },
+          {
+            es: "Internacionalización completa en español e inglés (.arb + intl), tema claro/oscuro persistido sin parpadeo al arrancar y cobertura con tests unitarios y de widgets.",
+            en: "Full Spanish and English localization (.arb + intl), flash-free persisted light/dark themes, and unit plus widget test coverage.",
+          },
+        ],
+      },
+    ],
   },
 ];
 

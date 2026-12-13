@@ -64,28 +64,16 @@ export function CodeBlock({
 			<button
 				type="button"
 				onClick={handleCopy}
-				className={`u-label absolute top-2.5 right-2.5 z-10 inline-flex min-h-7 min-w-7 items-center gap-1.5 border px-2.5 py-1.5 transition-colors duration-200 ${
+				className={`u-label absolute top-2.5 right-2.5 z-10 inline-flex min-h-7 min-w-7 items-center gap-1.5 rounded-md border px-2.5 py-1.5 transition-colors duration-200 ${
 					copied
 						? "bg-accent-fill border-accent-fill text-on-accent"
 						: "bg-surface-raised border-rule-strong text-text hover:border-accent hover:text-accent"
 				}`}
 			>
 				{copied ? (
-					<Check
-						aria-hidden
-						size={13}
-						strokeWidth={1.5}
-						strokeLinecap="square"
-						strokeLinejoin="miter"
-					/>
+					<Check aria-hidden size={13} strokeWidth={1.75} />
 				) : (
-					<Copy
-						aria-hidden
-						size={13}
-						strokeWidth={1.5}
-						strokeLinecap="square"
-						strokeLinejoin="miter"
-					/>
+					<Copy aria-hidden size={13} strokeWidth={1.75} />
 				)}
 				<span>{copied ? copiedLabel : copyLabel}</span>
 			</button>

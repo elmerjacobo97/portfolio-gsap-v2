@@ -1,12 +1,8 @@
-"use client";
-
 import Image from "next/image";
-import { useRef } from "react";
 
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { Counter } from "@/shared/components/motion/counter";
-import { gsap, useGSAP } from "@/shared/lib/gsap";
-import { DUR, EASE, OK } from "@/shared/lib/motion";
+import { MediaReveal, Reveal } from "@/shared/components/motion/reveal";
 import { SectionHeader } from "@/shared/components/ui/section-header";
 
 export function About({
@@ -16,88 +12,26 @@ export function About({
 	dict: Dictionary["about"];
 	children?: React.ReactNode;
 }) {
-	const rootRef = useRef<HTMLElement>(null);
-
-	useGSAP(
-		() => {
-			const mm = gsap.matchMedia();
-
-			mm.add(OK, () => {
-				const entrance = gsap.timeline({
-					scrollTrigger: {
-						trigger: rootRef.current,
-						start: "top 72%",
-						once: true,
-					},
-				});
-
-				entrance
-					.from(".about-portrait", {
-						clipPath: "inset(0% 0% 100% 0%)",
-						duration: DUR.slow,
-						ease: EASE.brutal,
-						immediateRender: false,
-					})
-					.from(
-						".about-bio p",
-						{
-							opacity: 0,
-							y: 24,
-							stagger: 0.12,
-							duration: DUR.base,
-							ease: EASE.settle,
-							immediateRender: false,
-						},
-						"-=0.55",
-					);
-
-				// Cross-fade only ever touches opacity — never `filter: grayscale()`,
-				// which forces a full repaint of the layer on every frame on mobile.
-				gsap.to(".about-portrait-color", {
-					opacity: 1,
-					ease: "none",
-					scrollTrigger: {
-						trigger: rootRef.current,
-						start: "top 60%",
-						end: "bottom center",
-						scrub: true,
-					},
-				});
-			});
-
-			return () => mm.revert();
-		},
-		{ scope: rootRef },
-	);
-
 	return (
 		<section
 			id="about"
-			ref={rootRef}
 			className="border-rule border-t py-[var(--spacing-section)]"
 		>
 			<div className="grid-page">
 				<SectionHeader index={dict.index} title={dict.title} />
 
-				<div className="about-portrait bg-surface border-rule @container relative col-span-12 mt-16 aspect-4/5 overflow-hidden border sm:col-span-8 sm:col-start-3 lg:col-span-5 lg:col-start-1">
+				<MediaReveal className="bg-surface border-rule @container relative col-span-12 mt-16 aspect-4/5 overflow-hidden rounded-2xl border sm:col-span-8 sm:col-start-3 lg:col-span-5 lg:col-start-1">
 					<Image
 						src="/images/profile/elmer-jacobo-portrait.webp"
 						alt={dict.portraitAlt}
 						fill
 						sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 42vw"
-						className="object-cover grayscale"
+						className="object-cover"
 					/>
-					<Image
-						src="/images/profile/elmer-jacobo-portrait.webp"
-						alt=""
-						fill
-						sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 42vw"
-						className="about-portrait-color object-cover opacity-0"
-					/>
-				</div>
+				</MediaReveal>
 
-				<div className="col-span-12 mt-12 lg:col-span-6 lg:col-start-7 lg:mt-16">
-					<div className="about-bio space-y-6">
+				<Reveal className="col-span-12 mt-12 lg:col-span-6 lg:col-start-7 lg:mt-16">
+					<div className="space-y-6">
 						{dict.bio.map((para) => (
 							<p key={para} className="text-lead text-text-secondary">
 								{para}
@@ -128,7 +62,7 @@ export function About({
 					</dl>
 
 					{children}
-				</div>
+				</Reveal>
 			</div>
 		</section>
 	);

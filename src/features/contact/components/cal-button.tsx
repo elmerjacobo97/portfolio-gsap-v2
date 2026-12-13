@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { site } from "@/shared/lib/site";
-import { useScrollSmootherDialog } from "@/shared/lib/use-scroll-smoother-dialog";
+import { useModalDialog } from "@/shared/lib/use-modal-dialog";
 import type { Locale } from "@/shared/i18n/config";
 import { ChannelRow } from "./channel-row";
 
@@ -31,7 +31,7 @@ export function CalButton({
 	const [open, setOpen] = useState(false);
 	const dialogRef = useRef<HTMLDialogElement>(null);
 
-	useScrollSmootherDialog(open, dialogRef);
+	useModalDialog(open, dialogRef);
 
 	const dialog = (
 		<dialog
@@ -41,23 +41,17 @@ export function CalButton({
 			onClick={(event) => {
 				if (event.target === event.currentTarget) dialogRef.current?.close();
 			}}
-			className="bg-canvas/95 text-text m-auto h-[94dvh] max-h-none w-[min(72rem,96vw)] max-w-none border-0 p-0 backdrop:bg-canvas/70 backdrop:backdrop-blur-md open:flex open:flex-col"
+			className="bg-canvas/95 border-rule-strong text-text m-auto h-[94dvh] max-h-none w-[min(72rem,96vw)] max-w-none overflow-hidden rounded-2xl border p-0 shadow-2xl backdrop:bg-canvas/70 backdrop:backdrop-blur-md open:flex open:flex-col"
 		>
 			<div className="page-pad flex justify-end py-5">
 				<button
 					type="button"
 					autoFocus
 					onClick={() => dialogRef.current?.close()}
-					className="u-meta text-text hover:text-accent inline-flex items-center gap-2 transition-colors duration-200"
+					className="u-meta text-text hover:text-accent hover:bg-surface-inset inline-flex items-center gap-2 rounded-lg px-3 py-2 transition-colors duration-200"
 				>
 					{closeLabel}
-					<X
-						aria-hidden
-						size={16}
-						strokeWidth={1.5}
-						strokeLinecap="square"
-						strokeLinejoin="miter"
-					/>
+					<X aria-hidden size={16} strokeWidth={1.75} />
 				</button>
 			</div>
 			<div className="page-pad flex-1 overflow-auto pb-8">

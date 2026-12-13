@@ -10,16 +10,14 @@ import { TransitionLink } from "@/shared/components/motion/transition-link";
 const ICON_PROPS = {
 	"aria-hidden": true,
 	size: 16,
-	strokeWidth: 1.5,
-	strokeLinecap: "square",
-	strokeLinejoin: "miter",
+	className: "shrink-0",
+	strokeWidth: 1.75,
 } as const;
 
-// Shared by every action: icon always visible, label visible from `md` up.
-// `sr-only` keeps the accessible name below `md`, where only the icon fits.
+// Shared by every action. Full-width stacked list from `md`; 2-column grid on mobile.
 const actionClasses =
-	"u-meta inline-flex min-h-11 items-center justify-center gap-2 px-3 py-3 whitespace-nowrap transition-[background-color,color,border-color] duration-200 md:px-4";
-const labelClasses = "sr-only md:not-sr-only";
+	"u-meta inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-3 whitespace-nowrap transition-[scale,transform,background-color,color,border-color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99] md:w-full md:justify-start md:px-4";
+const labelClasses = "";
 
 export function ResourceCard({
 	resource,
@@ -47,30 +45,26 @@ export function ResourceCard({
 
 	return (
 		<article
-			className="resource-item border-rule grid grid-cols-12 gap-x-[var(--spacing-gutter)] gap-y-6 border-b py-8 md:py-10"
+			className="resource-item border-rule bg-surface-inset hover:border-rule-strong grid gap-6 rounded-2xl border p-6 transition-colors duration-250 sm:p-8 md:grid-cols-[minmax(0,1fr)_15rem] md:gap-0 lg:grid-cols-[minmax(0,1fr)_17rem]"
 			data-resource-search={searchText}
 		>
-			<div className="col-span-12 md:col-span-3">
-				<p className="u-meta text-accent">
-					<span data-resource-number>
+			<div className="min-w-0 md:pr-8 lg:pr-10">
+				<div className="u-label flex flex-wrap items-center gap-x-3 gap-y-2">
+					<span data-resource-number className="u-meta text-accent tabular-nums">
 						{String(index + 1).padStart(2, "0")}
 					</span>
-				</p>
-				<p className="u-label text-text-dim mt-2 flex items-center gap-2">
-					<FileText {...ICON_PROPS} size={14} />
-					{dict.formatLabel} · {resource.sizeKb} KB · {resource.pages}{" "}
-					{dict.pagesUnit}
-				</p>
-				{dict.languageBadge ? (
-					<p className="u-label border-rule-strong text-text-dim mt-3 inline-block border px-2 py-1">
-						{dict.languageBadge}
-					</p>
-				) : null}
-			</div>
+					<span aria-hidden className="text-outline">
+						/
+					</span>
+					<span className="text-accent">{resource.category}</span>
+					{dict.languageBadge ? (
+						<span className="border-rule-strong bg-surface text-text-dim rounded-md border px-2 py-0.5">
+							{dict.languageBadge}
+						</span>
+					) : null}
+				</div>
 
-			<div className="col-span-12 md:col-span-9">
-				<p className="u-label text-accent">{resource.category}</p>
-				<h3 className="text-h2 u-wide mt-3">
+				<h3 className="text-h2 u-wide mt-4">
 					<TransitionLink
 						href={guideHref}
 						className="hover:text-accent transition-colors duration-200"
@@ -78,19 +72,32 @@ export function ResourceCard({
 						{t(resource.title, locale)}
 					</TransitionLink>
 				</h3>
-				<p className="text-body text-text-secondary mt-4 max-w-[58ch]">
+				<p className="text-body text-text-secondary mt-3 max-w-[58ch]">
 					{t(resource.description, locale)}
 				</p>
-				<ul className="u-label text-text-dim mt-5 flex flex-wrap gap-x-4 gap-y-1">
+				<ul className="mt-5 flex flex-wrap gap-2">
 					{resource.tags.map((tag) => (
-						<li key={tag}>#{tag}</li>
+						<li
+							key={tag}
+							className="border-rule bg-surface u-label text-text-secondary rounded-md border px-2.5 py-1.5"
+						>
+							{tag}
+						</li>
 					))}
 				</ul>
+			</div>
 
-				<div className="mt-8 flex flex-wrap gap-3">
+			<div className="border-rule flex flex-col gap-4 border-t pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8 lg:pl-10">
+				<p className="u-label text-text-dim flex items-center gap-2">
+					<FileText {...ICON_PROPS} size={14} />
+					{dict.formatLabel} · {resource.sizeKb} KB · {resource.pages}{" "}
+					{dict.pagesUnit}
+				</p>
+
+				<div className="grid grid-cols-2 gap-2 md:flex md:flex-col md:gap-2.5">
 					<TransitionLink
 						href={guideHref}
-						className={`${actionClasses} bg-accent-fill !text-on-accent hover:bg-accent-fill/90`}
+						className={`${actionClasses} bg-accent-fill !text-on-accent hover:bg-accent-fill/90 col-span-2 md:col-auto`}
 					>
 						<BookOpen {...ICON_PROPS} />
 						<span>{dict.readGuideLabel}</span>
@@ -99,7 +106,7 @@ export function ResourceCard({
 					<button
 						type="button"
 						onClick={() => onPreview(resource)}
-						className={`${actionClasses} border-rule-strong text-text hover:border-accent hover:text-accent hidden border md:inline-flex`}
+						className={`${actionClasses} border-rule-strong text-text hover:border-accent hover:text-accent cursor-pointer border max-md:hidden`}
 					>
 						<Eye {...ICON_PROPS} />
 						<span className={labelClasses}>{dict.previewLabel}</span>

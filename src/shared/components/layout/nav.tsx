@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, Search } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 import type { Locale } from "@/shared/i18n/config";
 import { cn } from "@/shared/lib/cn";
 import type { NavLink } from "./nav-types";
-import { ScrollTrigger, useGSAP } from "@/shared/lib/gsap";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 import { BrandMark } from "./brand-mark";
 import { openCommandPalette } from "./command-palette";
@@ -40,33 +39,40 @@ export function Nav({
 	const [activeSectionHref, setActiveSectionHref] = useState<string | null>(null);
 	const pathname = usePathname();
 
-	// Scroll-spy: highlight the link whose home-page section crosses 60% of the
-	// viewport. Sections missing from the page (blog, 404) are skipped.
-	useGSAP(
-		() => {
-			const triggers = links.flatMap((link) => {
-				const sectionId = link.href.split("#")[1];
-				const section = sectionId && document.getElementById(sectionId);
-				if (!section) return [];
+	// Scroll-spy: highlight the link whose home-page section crosses the mid-band
+	// of the viewport. Sections missing from the page (blog, 404) are skipped.
+	useEffect(() => {
+		const entries = links.flatMap((link) => {
+			const sectionId = link.href.split("#")[1];
+			const section = sectionId ? document.getElementById(sectionId) : null;
+			return section ? [{ section, href: link.href }] : [];
+		});
 
-				return ScrollTrigger.create({
-					trigger: section,
-					start: "top 60%",
-					end: "bottom 60%",
-					onToggle: ({ isActive }) =>
-						setActiveSectionHref((current) =>
-							isActive ? link.href : current === link.href ? null : current,
-						),
+		if (entries.length === 0) return;
+
+		const visible = new Set<string>();
+		const observer = new IntersectionObserver(
+			(records) => {
+				records.forEach((record) => {
+					const match = entries.find((item) => item.section === record.target);
+					if (!match) return;
+					if (record.isIntersecting) visible.add(match.href);
+					else visible.delete(match.href);
 				});
-			});
 
-			return () => {
-				triggers.forEach((trigger) => trigger.kill());
-				setActiveSectionHref(null);
-			};
-		},
-		{ dependencies: [pathname] },
-	);
+				const active = entries.find((item) => visible.has(item.href));
+				setActiveSectionHref(active ? active.href : null);
+			},
+			{ rootMargin: "-35% 0px -55% 0px", threshold: 0 },
+		);
+
+		entries.forEach(({ section }) => observer.observe(section));
+
+		return () => {
+			observer.disconnect();
+			setActiveSectionHref(null);
+		};
+	}, [links, pathname]);
 
 	const isActive = (href: string) =>
 		href.includes("#")
@@ -91,7 +97,7 @@ export function Nav({
 
 					<nav
 						aria-label="Primary"
-						className="relative z-10 col-span-6 hidden justify-center xl:col-span-9 xl:flex 2xl:gap-3"
+						className="relative z-10 col-span-6 hidden items-center justify-center gap-1 xl:col-span-9 xl:flex 2xl:gap-1.5"
 					>
 						{links.map((link) => (
 							<TransitionLink
@@ -99,9 +105,9 @@ export function Nav({
 								href={link.href}
 								aria-current={isActive(link.href) ? "location" : undefined}
 								className={cn(
-									"u-label hover:text-accent focus-visible:text-accent inline-flex items-center px-2 py-3 tracking-[0.12em] text-[0.75rem] 2xl:px-3 2xl:tracking-[0.16em] whitespace-nowrap transition-colors duration-200",
+									"u-label hover:text-accent hover:bg-surface-inset focus-visible:text-accent inline-flex items-center rounded-lg px-3.5 py-2 tracking-[0.12em] text-[0.75rem] whitespace-nowrap transition-colors duration-200",
 									isActive(link.href)
-										? "text-accent"
+										? "bg-surface-raised text-accent"
 										: link.highlight
 											? "text-text"
 											: "text-text-dim",
@@ -116,26 +122,20 @@ export function Nav({
 										<span className="bg-accent-fill relative size-1.5 rounded-full" />
 									</span>
 								)}
-								[&nbsp;{link.label}&nbsp;]
+								{link.label}
 							</TransitionLink>
 						))}
 					</nav>
 
-					<div className="col-span-6 flex items-center justify-end gap-4 xl:col-span-2">
+					<div className="col-span-6 flex items-center justify-end gap-2.5 xl:col-span-2">
 						<button
 							type="button"
 							onClick={openCommandPalette}
 							aria-label={searchLabel}
-							className="u-label text-text-dim hover:text-accent inline-flex items-center gap-1.5 py-2 transition-colors duration-200"
+							className="u-label text-text-dim hover:text-accent hover:bg-surface-inset inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 transition-colors duration-200"
 						>
-							<Search
-								aria-hidden
-								size={14}
-								strokeWidth={1.5}
-								strokeLinecap="square"
-								strokeLinejoin="miter"
-							/>
-							<kbd className="hidden font-mono sm:inline">⌘K</kbd>
+							<Search aria-hidden size={14} strokeWidth={1.75} />
+							<kbd className="hidden font-mono text-[0.6875rem] sm:inline">⌘K</kbd>
 						</button>
 						<LocaleSwitcher locale={locale} label={switchLabel} />
 						<ThemeToggle
@@ -148,17 +148,11 @@ export function Nav({
 							onClick={() => setOpen(true)}
 							aria-expanded={open}
 							className={cn(
-								"u-label text-text hover:text-accent inline-flex items-center gap-2 py-2 transition-colors duration-200 xl:hidden",
+								"u-label text-text hover:text-accent hover:bg-surface-inset inline-flex items-center gap-2 rounded-lg px-3 py-2 transition-colors duration-200 xl:hidden",
 							)}
 						>
 							{menuLabel}
-							<Menu
-								aria-hidden
-								size={14}
-								strokeWidth={1.5}
-								strokeLinecap="square"
-								strokeLinejoin="miter"
-							/>
+							<Menu aria-hidden size={14} strokeWidth={1.75} />
 						</button>
 					</div>
 				</div>

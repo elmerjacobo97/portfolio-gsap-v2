@@ -179,8 +179,11 @@ const en = {
       "Hi Elmer, I saw your portfolio and I would like to talk about a project.",
     form: {
       name: "Name",
+      namePlaceholder: "Your full name",
       email: "Email",
+      emailPlaceholder: "you@company.com",
       company: "Company",
+      companyPlaceholder: "Optional · Company or project",
       scope: "What needs solving",
       scopeOptions: [
         "Landing page or website",
@@ -192,6 +195,8 @@ const en = {
         "I am still defining it",
       ],
       message: "Tell me what you want to solve",
+      messagePlaceholder:
+        "What you are building, your main goal, and any target timeline...",
       submit: "Send message",
       privacyNote: "I use your details only to reply. Nothing is shared.",
       sending: "Sending message",
@@ -229,7 +234,7 @@ const en = {
     localTime: "Local time",
     social: "Social",
     rights: "All rights reserved",
-    builtWith: "Next.js · GSAP · Tailwind",
+    builtWith: "Next.js · Motion · Tailwind",
   },
 
   blog: {

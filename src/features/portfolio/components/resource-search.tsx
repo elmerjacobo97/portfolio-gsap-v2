@@ -101,13 +101,11 @@ export function ResourceSearch({
 				<label htmlFor="resource-search" className="u-label text-accent">
 					{label}
 				</label>
-				<div className="border-rule relative mt-3 flex items-center border-y bg-surface-inset">
+				<div className="border-rule bg-surface-inset focus-within:border-accent relative mt-3 flex items-center rounded-xl border transition-colors duration-200">
 					<Search
 						aria-hidden
 						size={18}
-						strokeWidth={1.5}
-						strokeLinecap="square"
-						strokeLinejoin="miter"
+						strokeWidth={1.75}
 						className="text-text-dim ml-4 shrink-0"
 					/>
 					<input
@@ -122,15 +120,9 @@ export function ResourceSearch({
 							type="button"
 							onClick={() => updateQuery("")}
 							aria-label={clearLabel}
-							className="text-text-dim hover:text-accent mr-3 inline-flex shrink-0 p-2 transition-colors duration-200"
+							className="text-text-dim hover:text-accent hover:bg-surface-raised mr-2 inline-flex shrink-0 rounded-lg p-2 transition-colors duration-200"
 						>
-							<X
-								aria-hidden
-								size={16}
-								strokeWidth={1.5}
-								strokeLinecap="square"
-								strokeLinejoin="miter"
-							/>
+							<X aria-hidden size={16} strokeWidth={1.75} />
 						</button>
 					) : null}
 				</div>

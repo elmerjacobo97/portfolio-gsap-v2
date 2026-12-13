@@ -20,7 +20,7 @@ export function MediaPlate({
 		<div
 			className={cn(
 				// @container keeps the media plate tied to its card column, not the viewport.
-				"bg-surface border-rule @container relative overflow-hidden border",
+				"bg-surface border-rule @container relative overflow-hidden rounded-2xl border",
 				wide ? "aspect-16/10 sm:aspect-[16/8]" : "aspect-16/10",
 				className,
 			)}

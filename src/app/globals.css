@@ -11,7 +11,7 @@
   --color-ink-900: #0f0f0e;
   --color-ink-850: #141413; /* raised surfaces, media wells */
   --color-ink-800: #1a1a18; /* cards */
-  --color-ink-700: #282825; /* hairline rules — the visible grid */
+  --color-ink-700: #282825; /* hairline rules */
   --color-ink-600: #3e3e39; /* outlined numerals, disabled */
 
   --color-chalk-50: #f3f0e8; /* primary text — warm off-white, never #fff */
@@ -24,7 +24,7 @@
   --color-bone-500: #e8dcc0; /* THE accent */
   --color-bone-600: #cdbf9e;
   --color-bone-700: #a39678;
-  --color-bone-800: #3d372a; /* route curtain — dark bone without a bright flash */
+  --color-bone-800: #3d372a;
 
   --color-alert-500: #ff4a1c; /* form errors only — never the accent */
 
@@ -46,52 +46,52 @@
   --color-scrim: var(--color-ink-950);
 
   /* ── TYPE ───────────────────────────────────────────────────────────── */
-  --font-display: var(--font-sora), "Helvetica Neue", Arial, sans-serif;
-  --font-sans: var(--font-sora), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-space-grotesk), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-jakarta), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
 
-  --text-mega: clamp(3.25rem, 12.5vw, 15rem);
-  --text-mega--line-height: 0.82;
-  --text-mega--letter-spacing: -0.02em;
-  --text-mega--font-weight: 800;
+  --text-mega: clamp(3.25rem, 10.5vw, 10.5rem);
+  --text-mega--line-height: 0.92;
+  --text-mega--letter-spacing: -0.03em;
+  --text-mega--font-weight: 700;
 
-  --text-numeral: clamp(4rem, 14vw, 16rem);
-  --text-numeral--line-height: 0.78;
-  --text-numeral--letter-spacing: -0.05em;
-  --text-numeral--font-weight: 800;
+  --text-numeral: clamp(3.5rem, 11vw, 10rem);
+  --text-numeral--line-height: 0.88;
+  --text-numeral--letter-spacing: -0.04em;
+  --text-numeral--font-weight: 700;
 
-  --text-display: clamp(2.75rem, 7.5vw, 8rem);
-  --text-display--line-height: 0.88;
-  --text-display--letter-spacing: -0.02em;
+  --text-display: clamp(2.5rem, 6vw, 5.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.025em;
   --text-display--font-weight: 700;
 
-  --text-h1: clamp(2rem, 4.6vw, 4.25rem);
-  --text-h1--line-height: 0.94;
-  --text-h1--letter-spacing: -0.02em;
+  --text-h1: clamp(2rem, 4vw, 3.5rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.025em;
   --text-h1--font-weight: 700;
 
-  --text-h2: clamp(1.625rem, 3vw, 2.75rem);
-  --text-h2--line-height: 1;
+  --text-h2: clamp(1.375rem, 2.2vw, 2rem);
+  --text-h2--line-height: 1.16;
   --text-h2--letter-spacing: -0.02em;
   --text-h2--font-weight: 700;
 
-  --text-h3: clamp(1.25rem, 1.9vw, 1.625rem);
-  --text-h3--line-height: 1.1;
-  --text-h3--letter-spacing: -0.01em;
+  --text-h3: clamp(1.125rem, 1.45vw, 1.375rem);
+  --text-h3--line-height: 1.28;
+  --text-h3--letter-spacing: -0.015em;
   --text-h3--font-weight: 600;
 
   --text-lead: clamp(1.0625rem, 1.5vw, 1.4375rem);
-  --text-lead--line-height: 1.42;
+  --text-lead--line-height: 1.52;
 
   --text-body: clamp(0.9375rem, 1vw, 1.0625rem);
-  --text-body--line-height: 1.55;
+  --text-body--line-height: 1.65;
 
   --text-meta: 0.8125rem; /* 13px — mono meta rails */
-  --text-meta--line-height: 1.1;
+  --text-meta--line-height: 1.35;
   --text-meta--letter-spacing: 0.12em;
 
   --text-micro: 0.6875rem; /* 11px — eyebrows, indices */
-  --text-micro--line-height: 1.1;
+  --text-micro--line-height: 1.35;
   --text-micro--letter-spacing: 0.2em;
 
   /* ── LAYOUT ─────────────────────────────────────────────────────────── */
@@ -101,7 +101,8 @@
   --spacing-hair: 1px;
 
   /* ── MOTION ─────────────────────────────────────────────────────────── */
-  --ease-brutal: cubic-bezier(0.16, 1, 0.3, 1); /* CSS twin of expo.out */
+  --ease-motion: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-brutal: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ── UTILITIES ────────────────────────────────────────────────────────── */
@@ -125,23 +126,13 @@
   padding-inline: var(--spacing-gutter);
 }
 
-/*
- * Hairline bed for placeholder plates. Same 1px language as GridOverlay but a
- * coarser rhythm (quarters, thirds) so it reads as the texture inside a well
- * rather than competing with the page grid showing through behind it.
- */
-@utility plate-bed {
-  background-image:
-    repeating-linear-gradient(
-      to right,
-      var(--color-rule) 0 1px,
-      transparent 1px 25%
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      var(--color-rule) 0 1px,
-      transparent 1px 33.333%
-    );
+/* Subtle top ambient studio light for the hero canvas. */
+@utility hero-ambient {
+  background-image: radial-gradient(
+    ellipse 75% 50% at 50% -12%,
+    color-mix(in srgb, var(--color-accent) 9%, transparent),
+    transparent 72%
+  );
 }
 
 /* The hard horizontal rule motif. */
@@ -152,10 +143,10 @@
   background: var(--color-rule);
 }
 
-/* The heavy uppercase display voice — Sora at wght 800. */
+/* The heavy uppercase display voice — Space Grotesk at 700. */
 @utility u-wide {
   font-family: var(--font-display);
-  font-variation-settings: "wght" 800;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
@@ -276,6 +267,7 @@
 .post-body pre {
   overflow-x: auto;
   border: 1px solid var(--color-rule);
+  border-radius: 0.75rem;
   /* Shiki sets an inline background; keep the site's inset surface. */
   background: var(--color-surface-inset) !important;
   padding: 1.25rem 1.5rem;
@@ -303,6 +295,7 @@ html.light .post-body pre.shiki span {
 .post-body img {
   width: 100%;
   border: 1px solid var(--color-rule);
+  border-radius: 1rem;
   margin-block: 2.5rem;
 }
 
@@ -342,11 +335,15 @@ html.light .post-body pre.shiki span {
   html {
     background: var(--color-canvas);
     color-scheme: dark;
-    /* MUST stay auto — native smooth scrolling fights ScrollSmoother. */
     scroll-behavior: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  section[id],
+  .post-body :is(h2, h3)[id] {
+    scroll-margin-top: 5.5rem;
   }
 
   html.light {
@@ -373,7 +370,7 @@ html.light .post-body pre.shiki span {
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
     color: var(--color-text);
-    /* Do NOT set overflow here — ScrollSmoother owns the wrapper. */
+    caret-color: var(--color-accent);
   }
 
   h1,
@@ -396,43 +393,26 @@ html.light .post-body pre.shiki span {
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-    border-radius: 0;
-  }
-
-  /*
-   * Hidden via `transform`, NOT Tailwind's `scale-y-0` — that utility compiles
-   * to the independent CSS `scale` property, which composes on top of whatever
-   * `transform` GSAP writes. The curtain would animate while staying flat.
-   */
-  .curtain {
-    transform: scaleY(0);
-    transform-origin: bottom center;
-  }
-
-  .hero-char {
-    position: relative;
-    display: inline-block;
-  }
-
-  .hero-char::after {
-    content: attr(data-char);
-    position: absolute;
-    inset: 0;
-    color: var(--color-accent);
-    clip-path: inset(100% 0 0 0);
-    transition: clip-path 360ms var(--ease-brutal);
-    pointer-events: none;
-  }
-
-  .hero-char:hover::after {
-    clip-path: inset(0 0 0 0);
   }
 }
 
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 26s linear infinite;
+  will-change: transform;
+}
+
 /*
- * Belt to the JavaScript braces: every section already branches on
- * gsap.matchMedia, this catches CSS transitions and any keyframe animation
- * added later.
+ * Belt to MotionConfig reducedMotion="user": neutralizes CSS transitions and
+ * marquee keyframes when the user prefers reduced motion.
  */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -446,6 +426,7 @@ html.light .post-body pre.shiki span {
 
   .marquee-track {
     width: 100%;
+    animation: none !important;
     transform: none !important;
   }
 
@@ -456,35 +437,6 @@ html.light .post-body pre.shiki span {
 
   .marquee-copy-clone {
     display: none;
-  }
-}
-
-/* Horizontal process exists only when its ScrollTrigger exists. Keeping these
- * mechanics out of `md:` utilities prevents reduced-motion desktop users from
- * receiving a 400vw track with no animation to bring later panels onscreen. */
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .process-pin {
-    height: 100svh;
-    overflow: hidden;
-  }
-
-  .process-track {
-    display: flex;
-    height: 100%;
-    flex-wrap: nowrap;
-  }
-
-  .process-panel {
-    width: 100vw;
-    height: 100%;
-    flex-shrink: 0;
-    align-content: space-between;
-    border-top-width: 0;
-    padding-block: 13vh;
-  }
-
-  .process-progress-shell {
-    display: block;
   }
 }
 
@@ -596,7 +548,8 @@ dialog::backdrop {
   color: var(--color-accent);
   background: var(--color-surface-raised);
   border: 1px solid var(--color-rule-strong);
-  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  padding: 0.28rem 0.55rem;
   justify-self: start;
   text-align: left;
   word-break: break-word;
@@ -647,7 +600,7 @@ dialog::backdrop {
 .cheatsheet-body .tip {
   background: var(--color-surface-inset);
   border: 1px solid var(--color-rule);
-  border-left: 2px solid var(--color-accent);
+  border-radius: 0.875rem;
   padding: 1.125rem 1.25rem;
 }
 
@@ -721,8 +674,8 @@ dialog::backdrop {
 
 .cheatsheet-body .cs-pre-copy {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
+  top: 0.625rem;
+  right: 0.625rem;
   z-index: 1;
   font-family: var(--font-mono);
   font-size: var(--text-micro);
@@ -731,7 +684,8 @@ dialog::backdrop {
   color: var(--color-text);
   background: var(--color-surface-raised);
   border: 1px solid var(--color-rule-strong);
-  padding: 0.3rem 0.6rem;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.65rem;
   cursor: pointer;
   transition: border-color 150ms, color 150ms, background-color 150ms;
 }
@@ -751,6 +705,7 @@ dialog::backdrop {
   overflow-x: auto;
   background: var(--color-surface-inset);
   border: 1px solid var(--color-rule);
+  border-radius: 0.75rem;
   padding: 2.5rem 1.25rem 1rem;
   font-family: var(--font-mono);
   font-size: 0.8125rem;

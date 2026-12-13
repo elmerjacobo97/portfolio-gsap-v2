@@ -21,14 +21,12 @@ export function Footer({
         <div className="hidden border-rule border-b py-8 md:block">
           <Marquee duration={22}>
             {dict.marquee.map((phrase) => (
-              <span key={phrase} className="text-h1 u-wide flex items-center">
+              <span key={phrase} className="text-h2 u-wide flex items-center">
                 <span className="px-8">{phrase}</span>
                 <Asterisk
                   aria-hidden
                   size={24}
-                  strokeWidth={1.5}
-                  strokeLinecap="square"
-                  strokeLinejoin="miter"
+                  strokeWidth={1.75}
                   className="text-accent"
                 />
               </span>

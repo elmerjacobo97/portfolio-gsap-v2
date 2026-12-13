@@ -32,24 +32,12 @@ export function ThemeToggle({
 			aria-label={`${label}: ${nextLabel}`}
 			title={nextLabel}
 			onClick={() => setTheme(nextTheme)}
-			className="text-text-dim hover:text-accent inline-flex size-10 items-center justify-center rounded-none transition-colors duration-200"
+			className="text-text-dim hover:text-accent hover:bg-surface-inset inline-flex size-9 items-center justify-center rounded-lg transition-colors duration-200"
 		>
 			{currentTheme === "light" ? (
-				<Moon
-					aria-hidden
-					size={16}
-					strokeWidth={1.5}
-					strokeLinecap="square"
-					strokeLinejoin="miter"
-				/>
+				<Moon aria-hidden size={16} strokeWidth={1.75} />
 			) : (
-				<Sun
-					aria-hidden
-					size={16}
-					strokeWidth={1.5}
-					strokeLinecap="square"
-					strokeLinejoin="miter"
-				/>
+				<Sun aria-hidden size={16} strokeWidth={1.75} />
 			)}
 		</button>
 	);

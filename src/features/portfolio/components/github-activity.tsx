@@ -47,7 +47,7 @@ export async function GithubActivity({ dict }: { dict: Dictionary["projects"] })
 			/>
 
 			{profile && (
-				<ArrowLink href={profile} external className="mt-4">
+				<ArrowLink href={profile} external tone="outline" className="u-meta mt-5">
 					{dict.activityCta}
 				</ArrowLink>
 			)}

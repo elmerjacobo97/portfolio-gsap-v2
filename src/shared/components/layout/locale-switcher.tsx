@@ -27,7 +27,7 @@ export function LocaleSwitcher({
 		<TransitionLink
 			href={href}
 			prefetch
-			className="u-meta text-text-dim hover:text-accent inline-flex items-center py-2 transition-colors duration-200"
+			className="u-meta text-text-dim hover:text-accent hover:bg-surface-inset inline-flex items-center rounded-lg px-2.5 py-2 transition-colors duration-200"
 		>
 			{/*
 			 * No aria-label here. An aria-label that does not contain the visible

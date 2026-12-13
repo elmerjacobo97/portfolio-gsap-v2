@@ -16,7 +16,7 @@ export function Callout({
 	children?: ReactNode;
 }) {
 	return (
-		<aside className="border-rule bg-surface-inset my-8 border p-5 md:p-6">
+		<aside className="border-rule bg-surface-inset my-8 rounded-xl border p-5 md:p-6">
 			<p className="u-label mb-3">
 				<span
 					className={cn(

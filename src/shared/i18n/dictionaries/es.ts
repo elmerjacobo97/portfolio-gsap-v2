@@ -177,8 +177,11 @@ const es = {
       "Hola Elmer, vi tu portafolio y quiero conversar sobre un proyecto.",
     form: {
       name: "Nombre",
+      namePlaceholder: "Tu nombre completo",
       email: "Email",
+      emailPlaceholder: "tu@empresa.com",
       company: "Empresa",
+      companyPlaceholder: "Opcional · Empresa o proyecto",
       scope: "Qué necesitas resolver",
       scopeOptions: [
         "Landing o sitio web",
@@ -190,6 +193,8 @@ const es = {
         "Todavía lo estoy definiendo",
       ],
       message: "Cuéntame qué quieres resolver",
+      messagePlaceholder:
+        "Qué estás construyendo, tu objetivo principal y si tienes una fecha ideal...",
       submit: "Enviar mensaje",
       privacyNote: "Uso tus datos solo para responderte. No se comparten.",
       sending: "Enviando mensaje",
@@ -226,7 +231,7 @@ const es = {
     localTime: "Hora local",
     social: "Redes",
     rights: "Todos los derechos reservados",
-    builtWith: "Next.js · GSAP · Tailwind",
+    builtWith: "Next.js · Motion · Tailwind",
   },
 
   blog: {

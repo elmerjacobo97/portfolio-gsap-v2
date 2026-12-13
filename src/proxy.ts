@@ -29,8 +29,14 @@ function negotiateLocale(acceptLanguage: string | null): Locale {
 }
 
 export function proxy(request: NextRequest) {
-	const locale = negotiateLocale(request.headers.get("accept-language"));
 	const { pathname, search } = request.nextUrl;
+
+	// Never redirect static files served from `public/` (e.g. `/resources/*.pdf`).
+	if (/\.[a-z0-9]+$/i.test(pathname)) {
+		return NextResponse.next();
+	}
+
+	const locale = negotiateLocale(request.headers.get("accept-language"));
 	const targetPath = pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
 	const destination = new URL(`${targetPath}${search}`, request.url);
 

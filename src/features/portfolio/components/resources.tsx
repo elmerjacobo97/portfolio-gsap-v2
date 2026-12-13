@@ -40,6 +40,7 @@ export function Resources({
 								tone="outline"
 								analyticsEvent="resource_view"
 								analyticsSource="view-all"
+								className="u-meta"
 							>
 								{dict.viewAllLabel}
 							</ArrowLink>

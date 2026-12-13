@@ -1,8 +1,7 @@
 "use client";
 
 import type { PostHeading } from "../utils/headings";
-import { ScrollSmoother } from "@/shared/lib/gsap";
-import { REDUCED } from "@/shared/lib/motion";
+import { prefersReducedMotion } from "@/shared/lib/motion";
 
 export function TableOfContents({
 	title,
@@ -31,16 +30,10 @@ export function TableOfContents({
 		if (!target) return;
 
 		event.preventDefault();
-		const reduced = window.matchMedia(REDUCED).matches;
-		const smoother = ScrollSmoother.get();
+		const reduced = prefersReducedMotion();
 
 		window.history.replaceState(null, "", `#${id}`);
-
-		if (smoother) {
-			smoother.scrollTo(target, !reduced, "top 112px");
-		} else {
-			target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-		}
+		target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
 	}
 
 	const items = headings.reduce<Array<PostHeading & { marker: string }>>(
@@ -57,7 +50,7 @@ export function TableOfContents({
 	return (
 		<nav
 			aria-label={title}
-			className="bg-surface-inset border-rule mt-10 border px-6 py-5"
+			className="bg-surface-inset border-rule mt-10 rounded-xl border px-6 py-5"
 		>
 			<p className="u-label text-accent">{title}</p>
 			<ol className="mt-4 space-y-2">

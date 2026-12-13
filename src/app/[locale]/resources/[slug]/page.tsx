@@ -87,13 +87,7 @@ export default async function ResourceDetail({ params }: { params: Params }) {
 						href={`/${locale}/resources`}
 						className="u-label text-text-dim hover:text-accent inline-flex items-center gap-2 transition-colors duration-200"
 					>
-						<ArrowLeft
-							aria-hidden
-							size={14}
-							strokeWidth={1.5}
-							strokeLinecap="square"
-							strokeLinejoin="miter"
-						/>
+						<ArrowLeft aria-hidden size={14} strokeWidth={1.75} />
 						{dict.resources.backToResources}
 					</TransitionLink>
 
@@ -104,13 +98,7 @@ export default async function ResourceDetail({ params }: { params: Params }) {
 								/
 							</span>
 							<span className="inline-flex items-center gap-1.5">
-								<FileText
-									aria-hidden
-									size={13}
-									strokeWidth={1.5}
-									strokeLinecap="square"
-									strokeLinejoin="miter"
-								/>
+								<FileText aria-hidden size={13} strokeWidth={1.75} />
 								{dict.resources.formatLabel} · {resource.sizeKb} KB ·{" "}
 								{resource.pages} {dict.resources.pagesUnit}
 							</span>
@@ -119,7 +107,7 @@ export default async function ResourceDetail({ params }: { params: Params }) {
 									<span aria-hidden className="text-outline">
 										/
 									</span>
-									<span className="border-rule-strong text-text-secondary border px-2 py-0.5">
+									<span className="border-rule-strong bg-surface-inset text-text-secondary rounded-md border px-2 py-0.5">
 										{dict.resources.languageBadge}
 									</span>
 								</>
@@ -143,15 +131,9 @@ export default async function ResourceDetail({ params }: { params: Params }) {
 								download
 								data-analytics-event="resource_download"
 								data-analytics-source={`${resource.slug}-detail`}
-								className="u-meta bg-accent-fill !text-on-accent hover:bg-accent-fill/90 inline-flex min-h-11 items-center gap-2 px-4 py-3 transition-colors duration-200"
+								className="u-meta bg-accent-fill !text-on-accent hover:bg-accent-fill/90 inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-3 transition-[scale,transform,background-color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99]"
 							>
-								<Download
-									aria-hidden
-									size={16}
-									strokeWidth={1.5}
-									strokeLinecap="square"
-									strokeLinejoin="miter"
-								/>
+								<Download aria-hidden size={16} strokeWidth={1.75} />
 								{dict.resources.downloadLabel}
 							</a>
 							<ArrowLink

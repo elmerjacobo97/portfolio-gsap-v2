@@ -4,10 +4,10 @@ import type { Project } from "../data/projects";
 import type { Locale } from "@/shared/i18n/config";
 import { t } from "@/shared/i18n/t";
 import { cn } from "@/shared/lib/cn";
+import { MediaReveal, Reveal } from "@/shared/components/motion/reveal";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
 import { MediaPlate } from "./media-plate";
 
-/** Editorial project link. Motion belongs to the section entrance, not hover. */
 const PLACEMENT = [
 	"lg:col-span-10 lg:col-start-2",
 	"lg:col-span-6 lg:col-start-1",
@@ -38,11 +38,11 @@ export function ProjectCard({
 	return (
 		<article
 			className={cn(
-				"project-card group col-span-12",
+				"project-card group col-span-12 flex h-full flex-col",
 				PLACEMENT[index % PLACEMENT.length],
 			)}
 		>
-			<div className="flex items-baseline justify-between gap-6 border-rule border-y py-3">
+			<div className="flex items-baseline justify-between gap-6">
 				<div className="u-meta text-text-dim flex min-w-0 flex-wrap gap-x-3 gap-y-1">
 					<span className="text-accent">
 						{String(index + 1).padStart(2, "0")}
@@ -58,15 +58,17 @@ export function ProjectCard({
 				</span>
 			</div>
 
-			<MediaPlate
-				project={project}
-				locale={locale}
-				wide={index === 0}
-				className="project-card-media mt-5 border-rule-strong transition-[border-color] duration-300 group-hover:border-accent"
-			/>
+			<MediaReveal className="mt-5">
+				<MediaPlate
+					project={project}
+					locale={locale}
+					wide={index === 0}
+					className="border-rule-strong transition-[border-color] duration-250 ease-(--ease-motion) group-hover:border-accent"
+				/>
+			</MediaReveal>
 
-			<div className="mt-5">
-				<h3 className="text-h2 u-wide transition-colors duration-300 group-hover:text-accent">
+			<Reveal className="mt-6 flex flex-1 flex-col">
+				<h3 className="text-h2 u-wide transition-colors duration-250 group-hover:text-accent">
 					{title}
 				</h3>
 				<p className="text-lead text-text mt-3 max-w-[46ch]">
@@ -77,16 +79,16 @@ export function ProjectCard({
 				</p>
 
 				{project.metrics.length > 0 ? (
-					<dl className="border-rule mt-5 flex flex-wrap gap-x-8 gap-y-3 border-t pt-4">
+					<dl className="bg-surface-inset border-rule divide-rule mt-6 grid grid-cols-1 divide-y overflow-hidden rounded-xl border sm:grid-flow-col sm:auto-cols-fr sm:divide-x sm:divide-y-0">
 						{project.metrics.map((metric) => (
 							<div
 								key={t(metric.label, locale)}
-								className="flex flex-col gap-1"
+								className="flex flex-col gap-1 px-4 py-3.5"
 							>
 								<dt className="u-label text-text-dim">
 									{t(metric.label, locale)}
 								</dt>
-								<dd className="u-meta text-accent">
+								<dd className="text-h3 u-wide text-accent">
 									{metric.value}
 								</dd>
 							</div>
@@ -94,14 +96,27 @@ export function ProjectCard({
 					</dl>
 				) : null}
 
-				<div className="mt-6 flex flex-wrap items-center gap-3">
+				{project.stack.length > 0 ? (
+					<ul className="mt-5 flex flex-wrap gap-2">
+						{project.stack.map((tech) => (
+							<li
+								key={tech}
+								className="border-rule bg-surface-inset u-label text-text-secondary rounded-md border px-2.5 py-1.5"
+							>
+								{tech}
+							</li>
+						))}
+					</ul>
+				) : null}
+
+				<div className="mt-auto flex flex-wrap items-center gap-3 pt-7">
 					{project.body.length > 0 ? (
 						<button
 							type="button"
 							onClick={() => onOpenDetails(project)}
 							data-analytics-event="project_view"
 							data-analytics-source={`${project.slug}-details`}
-							className="u-meta border-rule-strong text-text hover:border-accent hover:text-accent inline-flex min-h-11 items-center justify-center border px-4 py-3 whitespace-nowrap transition-[background-color,color,border-color] duration-200"
+							className="u-meta border-rule-strong text-text hover:border-accent hover:text-accent inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border px-4 py-3 whitespace-nowrap transition-[scale,transform,background-color,color,border-color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99]"
 						>
 							{viewDetailsLabel}
 						</button>
@@ -131,13 +146,7 @@ export function ProjectCard({
 						</ArrowLink>
 					) : null}
 				</div>
-			</div>
-
-			<div className="mt-5 border-rule border-t pt-3">
-				<p className="u-label text-text-dim leading-relaxed">
-					{project.stack.join(" · ")}
-				</p>
-			</div>
+			</Reveal>
 		</article>
 	);
 }

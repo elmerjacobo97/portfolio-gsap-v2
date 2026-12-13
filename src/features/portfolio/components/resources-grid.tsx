@@ -9,22 +9,18 @@ import { ResourceCard } from "./resource-card";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import type { Locale } from "@/shared/i18n/config";
 import { t } from "@/shared/i18n/t";
-import { gsap, useGSAP } from "@/shared/lib/gsap";
-import { DUR, EASE, OK } from "@/shared/lib/motion";
-import { useScrollSmootherDialog } from "@/shared/lib/use-scroll-smoother-dialog";
+import { Reveal } from "@/shared/components/motion/reveal";
+import { useModalDialog } from "@/shared/lib/use-modal-dialog";
 
 const ICON_PROPS = {
 	"aria-hidden": true,
 	size: 16,
-	strokeWidth: 1.5,
-	strokeLinecap: "square",
-	strokeLinejoin: "miter",
+	strokeWidth: 1.75,
 } as const;
 
 /**
  * The list of cards plus the preview dialog, shared by the home section
  * (a short slice of `resources`) and the `/resources` page (the full list).
- * Each mount gets its own scroll-triggered entrance and its own dialog state.
  */
 export function ResourcesGrid({
 	resources,
@@ -35,40 +31,14 @@ export function ResourcesGrid({
 	locale: Locale;
 	dict: Dictionary["resources"];
 }) {
-	const rootRef = useRef<HTMLDivElement>(null);
 	const dialogRef = useRef<HTMLDialogElement>(null);
 	const [active, setActive] = useState<Resource | null>(null);
 
-	useGSAP(
-		() => {
-			const mm = gsap.matchMedia();
-
-			mm.add(OK, () => {
-				gsap.from(".resource-item", {
-					opacity: 0,
-					y: 20,
-					stagger: 0.08,
-					duration: DUR.base,
-					ease: EASE.settle,
-					immediateRender: false,
-					scrollTrigger: {
-						trigger: rootRef.current,
-						start: "top 85%",
-						once: true,
-					},
-				});
-			});
-
-			return () => mm.revert();
-		},
-		{ scope: rootRef },
-	);
-
-	useScrollSmootherDialog(Boolean(active), dialogRef);
+	useModalDialog(Boolean(active), dialogRef);
 
 	return (
 		<>
-			<div ref={rootRef} className="resource-list border-rule border-t">
+			<Reveal tall className="resource-list space-y-5">
 				{resources.map((resource, index) => (
 					<ResourceCard
 						key={resource.slug}
@@ -79,29 +49,37 @@ export function ResourcesGrid({
 						onPreview={setActive}
 					/>
 				))}
-			</div>
+			</Reveal>
 
 			{active && typeof document !== "undefined"
 				? createPortal(
 						<dialog
 							ref={dialogRef}
+							{...({ closedby: "any" } as Record<string, string>)}
 							aria-label={t(active.title, locale)}
 							onClose={() => setActive(null)}
 							onClick={(event) => {
-								if (event.target === event.currentTarget) {
-									dialogRef.current?.close();
-								}
+								if ("closedBy" in HTMLDialogElement.prototype) return;
+								const dialog = dialogRef.current;
+								if (!dialog || event.target !== dialog) return;
+								const rect = dialog.getBoundingClientRect();
+								const inside =
+									rect.top <= event.clientY &&
+									event.clientY <= rect.bottom &&
+									rect.left <= event.clientX &&
+									event.clientX <= rect.right;
+								if (!inside) dialog.close();
 							}}
-							className="bg-surface border-rule-strong text-text backdrop:bg-scrim/80 fixed inset-0 z-[60] m-auto h-[90dvh] w-[min(64rem,92vw)] max-w-none flex-col border p-0 open:flex"
+							className="bg-surface border-rule-strong text-text backdrop:bg-scrim/80 fixed inset-0 z-[60] m-auto h-[90dvh] w-[min(64rem,92vw)] max-w-none flex-col overflow-hidden rounded-2xl border p-0 shadow-2xl open:flex"
 						>
-							<div className="border-rule flex items-center justify-between gap-4 border-b px-4 py-3">
+							<div className="border-rule bg-surface-inset flex items-center justify-between gap-4 border-b px-5 py-3.5">
 								<p className="u-label text-text-dim truncate">
 									{t(active.title, locale)}
 								</p>
 								<button
 									type="button"
 									onClick={() => dialogRef.current?.close()}
-									className="u-label text-text hover:text-accent inline-flex items-center gap-2 py-2 transition-colors duration-200"
+									className="u-label text-text hover:text-accent hover:bg-surface-raised inline-flex items-center gap-2 rounded-lg px-3 py-2 transition-colors duration-200"
 								>
 									{dict.closeLabel}
 									<X {...ICON_PROPS} />

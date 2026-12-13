@@ -29,12 +29,11 @@ export function ArrowLink({
   analyticsSource?: string
 }) {
   const classes = cn(
-    'group/arrow-link inline-flex gap-2 transition-[background-color,color] duration-200',
+    'group/arrow-link inline-flex gap-2 transition-[scale,transform,background-color,color,border-color] duration-250 ease-(--ease-motion)',
     tone === 'action' &&
-      'items-center justify-center bg-accent-fill !text-on-accent min-h-11 whitespace-nowrap px-4 py-3 hover:bg-accent-fill/90 hover:!text-on-accent focus-visible:!outline-text',
-    // Secondary action: same outline as the resource-card buttons (mono label, quiet border, accent on hover), so it never reads as the filled primary.
+      'items-center justify-center rounded-lg bg-accent-fill !text-on-accent min-h-11 whitespace-nowrap px-4 py-3 hover:scale-[1.01] active:scale-[0.99] hover:bg-accent-fill/90 hover:!text-on-accent focus-visible:!outline-text',
     tone === 'outline' &&
-      'u-meta items-center justify-center border border-rule-strong text-text min-h-11 whitespace-nowrap px-4 py-3 transition-[background-color,color,border-color] hover:border-accent hover:text-accent',
+      'items-center justify-center rounded-lg border border-rule-strong text-text min-h-11 whitespace-nowrap px-4 py-3 hover:scale-[1.01] active:scale-[0.99] hover:border-accent hover:text-accent',
     tone === 'default' && 'items-baseline text-text hover:text-accent',
     className,
   )
@@ -57,11 +56,9 @@ export function ArrowLink({
       <Icon
         aria-hidden
         size={16}
-        strokeWidth={1.5}
-        strokeLinecap="square"
-        strokeLinejoin="miter"
+        strokeWidth={1.75}
         className={cn(
-          'arrow inline-block transition-transform duration-300 ease-(--ease-brutal)',
+          'arrow inline-block transition-transform duration-250 ease-(--ease-motion)',
           iconMotion,
         )}
       />

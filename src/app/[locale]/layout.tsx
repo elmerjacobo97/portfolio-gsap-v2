@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Geist_Mono, Sora } from "next/font/google";
+import { Geist_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import "../globals.css";
 
 import { getDictionary } from "@/shared/i18n/get-dictionary";
@@ -16,28 +16,29 @@ import {
 	type CommandPaletteItem,
 } from "@/shared/components/layout/command-palette";
 import { Footer } from "@/shared/components/layout/footer";
-import { GridOverlay } from "@/shared/components/layout/grid-overlay";
 import { Nav } from "@/shared/components/layout/nav";
 import { SkipLink } from "@/shared/components/layout/skip-link";
 import { JsonLd } from "./_components/site-json-ld";
 import { buildAlternates } from "@/shared/lib/seo";
-import { Curtain } from "@/shared/components/motion/curtain";
-import { Cursor } from "@/shared/components/motion/cursor";
-import { Intro } from "@/shared/components/motion/intro";
-import { RouteMotion } from "@/shared/components/motion/route-motion";
+import { MotionProvider } from "@/shared/components/motion/motion-provider";
 import { ScrollProgress } from "@/shared/components/motion/scroll-progress";
-import { SmoothProvider } from "@/shared/components/motion/smooth-provider";
 import { ThemeProvider } from "@/shared/components/layout/theme-provider";
 import { ThemedToaster } from "@/shared/components/layout/themed-toaster";
 import { AnalyticsClickTracker } from "@/shared/components/layout/analytics-click-tracker";
 
 /**
- * Sora carries the whole display voice. Its open, geometric letterforms keep
- * the heavy uppercase headlines (`wght 800`) from fusing together. See the
- * `u-wide` utility in globals.css.
+ * Space Grotesk carries the architectural display voice; Plus Jakarta Sans
+ * keeps body copy and UI controls airy and legible; Geist Mono owns technical
+ * indices, metadata, and code.
  */
-const sora = Sora({
-	variable: "--font-sora",
+const spaceGrotesk = Space_Grotesk({
+	variable: "--font-space-grotesk",
+	subsets: ["latin", "latin-ext"],
+	display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+	variable: "--font-jakarta",
 	subsets: ["latin", "latin-ext"],
 	display: "swap",
 });
@@ -191,68 +192,52 @@ export default async function RootLayout({
 		// the guaranteed-invalid value and the whole type system falls back.
 		<html
 			lang={localeTag[locale]}
-			className={`${sora.variable} ${geistMono.variable}`}
+			className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${geistMono.variable}`}
 			// Extensions (LanguageTool, Grammarly…) stamp attributes on <html> before
 			// React hydrates. Suppressing here covers only this element.
 			suppressHydrationWarning
 		>
 			<body className="bg-canvas text-text">
 				<ThemeProvider>
-					{/*
-					 * Guarantees content for no-JS visitors and for the window before
-					 * hydration. The intro is server-rendered so it covers the page from
-					 * the first paint — without JS to dismiss it, it must not render.
-					 */}
-					<noscript>
-						<style>{`.intro{display:none!important}`}</style>
-					</noscript>
+					<MotionProvider>
+						{/* Guarantees visible content for no-JS visitors and crawlers. */}
+						<noscript>
+							<style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+						</noscript>
 
-					{/*
-					 * Everything down to (and including) <Cursor/> is `position: fixed`
-					 * chrome. It MUST stay a sibling of <SmoothProvider/> — the transform
-					 * ScrollSmoother applies to #smooth-content creates a containing
-					 * block, so a fixed element nested inside it would scroll with the
-					 * page instead of staying pinned to the viewport.
-					 */}
-					<JsonLd
-						locale={locale}
-						description={dict.meta.description}
-						role={dict.hero.role}
-					/>
+						<JsonLd
+							locale={locale}
+							description={dict.meta.description}
+							role={dict.hero.role}
+						/>
 
-					<SkipLink label={dict.nav.skipToContent} />
-					<GridOverlay />
-					<Nav
-						locale={locale}
-						links={navLinks}
-						switchLabel={dict.nav.switchTo}
-						themeLabel={dict.nav.theme}
-						lightThemeLabel={dict.nav.activateLight}
-						darkThemeLabel={dict.nav.activateDark}
-						menuLabel={dict.nav.menu}
-						closeLabel={dict.nav.close}
-						searchLabel={dict.nav.search}
-					/>
-					<CommandPalette
-						locale={locale}
-						items={paletteItems}
-						dict={dict.commandPalette}
-						whatsappHref={whatsappHref}
-					/>
-					<ScrollProgress />
-					<Cursor />
-					<Curtain />
-					<Intro />
+						<SkipLink label={dict.nav.skipToContent} />
+						<Nav
+							locale={locale}
+							links={navLinks}
+							switchLabel={dict.nav.switchTo}
+							themeLabel={dict.nav.theme}
+							lightThemeLabel={dict.nav.activateLight}
+							darkThemeLabel={dict.nav.activateDark}
+							menuLabel={dict.nav.menu}
+							closeLabel={dict.nav.close}
+							searchLabel={dict.nav.search}
+						/>
+						<CommandPalette
+							locale={locale}
+							items={paletteItems}
+							dict={dict.commandPalette}
+							whatsappHref={whatsappHref}
+						/>
+						<ScrollProgress />
 
-					<SmoothProvider>
 						<div className="relative z-10">
 							{children}
 							<Footer dict={dict.footer} locale={locale} />
 						</div>
-					</SmoothProvider>
 
-					<RouteMotion />
-					<ThemedToaster />
+						<ThemedToaster />
+					</MotionProvider>
 				</ThemeProvider>
 				<AnalyticsClickTracker />
 				<Analytics />
