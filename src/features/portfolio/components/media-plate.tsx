@@ -35,7 +35,7 @@ export function MediaPlate({
 						loading={wide ? "eager" : "lazy"}
 						sizes="(max-width: 768px) 100vw, 60vw"
 						className={cn(
-							"project-media size-full",
+							"project-media size-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-(--ease-motion) motion-safe:group-hover:scale-[1.02]",
 							project.cover.fit === "contain"
 								? "object-contain"
 								: "object-cover",

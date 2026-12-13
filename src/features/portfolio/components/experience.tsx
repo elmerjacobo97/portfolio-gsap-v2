@@ -55,7 +55,30 @@ export function Experience({
 							</div>
 
 							<div className="col-span-12 md:col-span-9">
-								<h3 className="text-h2 u-wide">{t(project.title, locale)}</h3>
+								<h3 className="text-h2 u-wide">
+									{project.body.length > 0 ? (
+										<button
+											type="button"
+											onClick={() => setSelectedProject(project)}
+											data-analytics-event="project_view"
+											data-analytics-source={`${project.slug}-title`}
+											className="decoration-accent hover:text-accent cursor-pointer text-left underline-offset-4 transition-colors duration-250 hover:underline focus-visible:underline"
+										>
+											{t(project.title, locale)}
+										</button>
+									) : project.liveUrl ? (
+										<a
+											href={project.liveUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="decoration-accent hover:text-accent underline-offset-4 transition-colors duration-250 hover:underline focus-visible:underline"
+										>
+											{t(project.title, locale)}
+										</a>
+									) : (
+										t(project.title, locale)
+									)}
+								</h3>
 								<p className="text-body text-text-secondary mt-4 max-w-[58ch]">
 									{t(project.summary, locale)}
 								</p>

@@ -48,8 +48,8 @@ export const projects: readonly Project[] = [
     role: { es: "Autor · Mantenedor", en: "Author · Maintainer" },
     title: { es: "cmac", en: "cmac" },
     tagline: {
-      es: "Encuentra qué ocupa espacio en tu Mac y libera disco con tu confirmación.",
-      en: "Find what takes up space on your Mac and free it with your approval.",
+      es: "Encuentra qué llena tu Mac y libera espacio seguro.",
+      en: "Find what fills your Mac and free space safely.",
     },
     summary: {
       es: "Herramienta de terminal en desarrollo que muestra qué ocupa espacio, limpia con tu confirmación y desinstala apps junto con los archivos que dejan.",
@@ -207,7 +207,7 @@ export const projects: readonly Project[] = [
     role: { es: "Autor · Mantenedor", en: "Author · Maintainer" },
     title: { es: "Spec Flow Skills", en: "Spec Flow Skills" },
     tagline: {
-      es: "Un método para que los asistentes de IA planifiquen antes de programar.",
+      es: "Un método para que la IA planifique antes de programar.",
       en: "A method for AI assistants to plan before they code.",
     },
     summary: {

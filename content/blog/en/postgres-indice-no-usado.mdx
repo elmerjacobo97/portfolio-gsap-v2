@@ -128,5 +128,3 @@ Autovacuum does this on its own most of the time. It falls behind after a bulk l
 2. Check whether the `WHERE` applies a function, a cast, or a `LIKE '%…%'` to the indexed column.
 3. Compare estimated rows against actual rows. If they look nothing alike, run `ANALYZE`.
 4. Measure before and after. If the time doesn't drop, the new index is dead weight: drop it.
-
-Is your SaaS slowing down with real data? [Write to me](https://elmerjacobo.dev/en#contact) and we'll go through the plans together.

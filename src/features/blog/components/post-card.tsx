@@ -5,7 +5,6 @@ import { placement } from "./post-placement";
 import { cn } from "@/shared/lib/cn";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
-import { Numeral } from "@/shared/components/ui/numeral";
 
 /** Editorial post card. Motion belongs to the list entrance; hover only changes color. */
 export function PostCard({
@@ -55,7 +54,7 @@ export function PostCard({
 				<h3 className="text-h2 u-wide">
 					<TransitionLink
 						href={href}
-						className="transition-colors duration-300 group-hover:text-accent"
+						className="decoration-accent underline-offset-4 transition-colors duration-300 group-hover:text-accent hover:underline focus-visible:underline"
 					>
 						{post.title}
 					</TransitionLink>
@@ -64,14 +63,13 @@ export function PostCard({
 					<p className="text-body text-text-secondary line-clamp-3 max-w-[54ch] self-start">
 						{post.description}
 					</p>
-					<div
+					<span
 						aria-hidden
-						className="hidden shrink-0 -rotate-6 self-end pr-1 pb-0.5 select-none sm:block"
+						data-post-number
+						className="u-wide hidden shrink-0 self-end text-[clamp(3rem,5.5vw,5.25rem)] leading-[0.8] text-transparent select-none [-webkit-text-stroke:1px_var(--color-accent-fill)] sm:block"
 					>
-						<Numeral className="!text-[clamp(3.5rem,5.5vw,5.5rem)] leading-[0.82] opacity-75 transition-[opacity,-webkit-text-stroke-color] duration-300 group-hover:opacity-100 group-hover:[-webkit-text-stroke-color:var(--color-accent)]">
-							<span data-post-number>{String(index + 1).padStart(2, "0")}</span>
-						</Numeral>
-					</div>
+						{String(index + 1).padStart(2, "0")}
+					</span>
 				</div>
 			</div>
 

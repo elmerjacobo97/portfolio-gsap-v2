@@ -63,53 +63,86 @@ export function ProjectCard({
 					project={project}
 					locale={locale}
 					wide={index === 0}
-					className="border-rule-strong transition-[border-color] duration-250 ease-(--ease-motion) group-hover:border-accent"
+					className="border-rule"
 				/>
 			</MediaReveal>
 
 			<Reveal className="mt-6 flex flex-1 flex-col">
-				<h3 className="text-h2 u-wide transition-colors duration-250 group-hover:text-accent">
-					{title}
-				</h3>
-				<p className="text-lead text-text mt-3 max-w-[46ch]">
-					{t(project.tagline, locale)}
-				</p>
-				<p className="text-body text-text-secondary mt-3 max-w-[58ch]">
-					{t(project.summary, locale)}
-				</p>
-
-				{project.metrics.length > 0 ? (
-					<dl className="bg-surface-inset border-rule divide-rule mt-6 grid grid-cols-1 divide-y overflow-hidden rounded-xl border sm:grid-flow-col sm:auto-cols-fr sm:divide-x sm:divide-y-0">
-						{project.metrics.map((metric) => (
-							<div
-								key={t(metric.label, locale)}
-								className="flex flex-col gap-1 px-4 py-3.5"
+				<div className="flex-1">
+					<h3 className="text-h2 u-wide">
+						{project.body.length > 0 ? (
+							<button
+								type="button"
+								onClick={() => onOpenDetails(project)}
+								data-analytics-event="project_view"
+								data-analytics-source={`${project.slug}-title`}
+								className="decoration-accent cursor-pointer text-left underline-offset-4 transition-colors duration-250 group-hover:text-accent hover:underline focus-visible:underline"
 							>
-								<dt className="u-label text-text-dim">
-									{t(metric.label, locale)}
-								</dt>
-								<dd className="text-h3 u-wide text-accent">
-									{metric.value}
-								</dd>
-							</div>
-						))}
-					</dl>
-				) : null}
-
-				{project.stack.length > 0 ? (
-					<ul className="mt-5 flex flex-wrap gap-2">
-						{project.stack.map((tech) => (
-							<li
-								key={tech}
-								className="border-rule bg-surface-inset u-label text-text-secondary rounded-md border px-2.5 py-1.5"
+								{title}
+							</button>
+						) : project.liveUrl ? (
+							<a
+								href={project.liveUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="decoration-accent underline-offset-4 transition-colors duration-250 group-hover:text-accent hover:underline focus-visible:underline"
 							>
-								{tech}
-							</li>
-						))}
-					</ul>
-				) : null}
+								{title}
+							</a>
+						) : (
+							<span className="transition-colors duration-250 group-hover:text-accent">
+								{title}
+							</span>
+						)}
+					</h3>
+					<p className="text-lead text-text mt-3 max-w-[46ch]">
+						{t(project.tagline, locale)}
+					</p>
+					<p className="text-body text-text-secondary mt-3 max-w-[58ch]">
+						{t(project.summary, locale)}
+					</p>
+				</div>
 
-				<div className="mt-auto flex flex-wrap items-center gap-3 pt-7">
+				<div className="mt-6 flex flex-col">
+					{project.metrics.length > 0 ? (
+						<dl className="bg-surface-inset border-rule divide-rule grid grid-cols-1 divide-y overflow-hidden rounded-xl border sm:grid-flow-col sm:auto-cols-fr sm:divide-x sm:divide-y-0">
+							{project.metrics.map((metric) => (
+								<div
+									key={t(metric.label, locale)}
+									className="flex flex-col gap-1 px-4 py-3.5"
+								>
+									<dt className="u-label text-text-dim">
+										{t(metric.label, locale)}
+									</dt>
+									<dd className="text-h3 u-wide text-accent">
+										{metric.value}
+									</dd>
+								</div>
+							))}
+						</dl>
+					) : null}
+
+					{project.stack.length > 0 ? (
+						<ul className="mt-5 flex flex-wrap gap-2">
+							{(index > 0 ? project.stack.slice(0, 5) : project.stack).map(
+								(tech) => (
+									<li
+										key={tech}
+										className="border-rule bg-surface-inset u-label text-text-secondary rounded-md border px-2.5 py-1.5"
+									>
+										{tech}
+									</li>
+								),
+							)}
+							{index > 0 && project.stack.length > 5 ? (
+								<li className="border-rule bg-surface-inset u-label text-text-dim rounded-md border px-2.5 py-1.5 tabular-nums">
+									+{project.stack.length - 5}
+								</li>
+							) : null}
+						</ul>
+					) : null}
+
+					<div className="flex flex-wrap items-center gap-3 pt-7">
 					{project.body.length > 0 ? (
 						<button
 							type="button"
@@ -145,6 +178,7 @@ export function ProjectCard({
 							{openRepoLabel}
 						</ArrowLink>
 					) : null}
+					</div>
 				</div>
 			</Reveal>
 		</article>

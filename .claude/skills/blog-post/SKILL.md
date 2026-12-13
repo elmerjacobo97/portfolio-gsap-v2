@@ -61,7 +61,7 @@ Read 2 existing posts before writing (`deploy-google-cloud-claude-code-agent.mdx
 - No `# H1` (the title comes from frontmatter). `##` sections, short paragraphs, 700-1200 words.
 - Fenced code blocks with a language; only code that works or comes from the real source.
 - Inline links to docs or repos. `<Callout type="info" title="...">` only when it adds something.
-- End with what is useful: what to do now or where to see the project. No summary, no sign-off line.
+- End with what is useful: what to do now or where to see the project. No summary, no sign-off line, and **no contact CTA or `#contact` link** (e.g. "Escríbeme", "Cuéntame el caso", "Write to me") — the blog article layout already renders the "¿Hablamos de tu proyecto?" / "Let's talk about your project?" CTA card below every post.
 
 ## Steps
 

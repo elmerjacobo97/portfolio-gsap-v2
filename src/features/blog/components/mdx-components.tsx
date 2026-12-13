@@ -71,7 +71,7 @@ function createHeading(tag: "h2" | "h3", anchorLabel: string) {
 		return (
 			<Tag
 				id={id}
-				className={`group scroll-mt-28 ${className ?? ""}`.trim()}
+				className={`group scroll-mt-32 lg:scroll-mt-28 ${className ?? ""}`.trim()}
 				{...props}
 			>
 				{children}

@@ -68,7 +68,7 @@ export function ResourceCard({
 				<h3 className="text-h2 u-wide mt-4">
 					<TransitionLink
 						href={guideHref}
-						className="hover:text-accent transition-colors duration-200"
+						className="decoration-accent underline-offset-4 transition-colors duration-200 hover:text-accent hover:underline focus-visible:underline"
 					>
 						{t(resource.title, locale)}
 					</TransitionLink>

@@ -24,7 +24,10 @@ import { buildAlternates } from "@/shared/lib/seo";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
 import { createMdxComponents } from "@/features/blog/components/mdx-components";
-import { TableOfContents } from "@/features/blog/components/table-of-contents";
+import {
+	DesktopTableOfContents,
+	MobileTableOfContents,
+} from "@/features/blog/components/table-of-contents";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -119,6 +122,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 		getRelatedPosts(locale, post, 3),
 	]);
 	const headings = extractHeadings(post.content);
+	const hasToc = headings.length >= 2;
 	const mdxComponents = createMdxComponents({
 		copyCode: dict.blog.copyCode,
 		copiedCode: dict.blog.copiedCode,
@@ -149,9 +153,33 @@ export default async function BlogArticle({ params }: { params: Params }) {
 	});
 
 	return (
-		<main id="main" className="pt-32 pb-[var(--spacing-section)] md:pt-44">
-			<article className="grid-page">
-				<div className="col-span-12 lg:col-span-8 lg:col-start-3">
+		<main
+			id="main"
+			className={
+				hasToc
+					? "pt-16 pb-[var(--spacing-section)] lg:pt-44"
+					: "pt-32 pb-[var(--spacing-section)] md:pt-44"
+			}
+		>
+			{hasToc ? (
+				<MobileTableOfContents
+					title={dict.blog.tocTitle}
+					headings={headings}
+				/>
+			) : null}
+
+			<article
+				className={
+					hasToc ? "grid-page pt-10 md:pt-14 lg:pt-0" : "grid-page"
+				}
+			>
+				<div
+					className={
+						hasToc
+							? "col-span-12 lg:col-span-8 lg:col-start-1 xl:col-span-7 xl:col-start-2"
+							: "col-span-12 lg:col-span-8 lg:col-start-3"
+					}
+				>
 					<TransitionLink
 						href={`/${locale}/blog`}
 						className="u-label text-text-dim hover:text-accent inline-flex items-center gap-2 transition-colors duration-200"
@@ -177,22 +205,16 @@ export default async function BlogArticle({ params }: { params: Params }) {
 							<ul className="mt-4 flex flex-wrap gap-2">
 								{post.category ? (
 									<li>
-										<TransitionLink
-											href={`/${locale}/blog?category=${encodeURIComponent(post.category)}`}
-											className="u-label border-rule bg-surface-inset text-text-dim hover:border-rule-strong hover:text-accent inline-flex rounded-lg border px-3 py-2 transition-colors duration-200"
-										>
+										<span className="u-label border-rule bg-surface-inset text-text-dim inline-flex rounded-md border px-3 py-1.5">
 											{post.category}
-										</TransitionLink>
+										</span>
 									</li>
 								) : null}
 								{tags.map((tag) => (
 									<li key={tag}>
-										<TransitionLink
-											href={`/${locale}/blog?q=${encodeURIComponent(tag)}`}
-											className="u-label border-rule bg-surface-inset text-text-dim hover:border-rule-strong hover:text-accent inline-flex rounded-lg border px-3 py-2 transition-colors duration-200"
-										>
+										<span className="u-label border-rule bg-surface-inset text-text-dim inline-flex rounded-md border px-3 py-1.5">
 											{tag}
-										</TransitionLink>
+										</span>
 									</li>
 								))}
 							</ul>
@@ -216,8 +238,6 @@ export default async function BlogArticle({ params }: { params: Params }) {
 							className="border-rule mt-10 h-auto w-full rounded-2xl border"
 						/>
 					) : null}
-
-					<TableOfContents title={dict.blog.tocTitle} headings={headings} />
 
 					<div className="post-body mt-12">
 						<MDXRemote
@@ -263,7 +283,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 											className="group hover:bg-surface/60 flex flex-col gap-2 px-6 py-5 transition-colors duration-200 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
 										>
 											<div className="min-w-0">
-												<p className="text-h3 text-text group-hover:text-accent transition-colors duration-200">
+												<p className="text-h3 text-text decoration-accent group-hover:text-accent underline-offset-4 transition-colors duration-200 group-hover:underline group-focus-visible:underline">
 													{related.title}
 												</p>
 												<p className="u-label text-text-dim mt-2">
@@ -301,6 +321,13 @@ export default async function BlogArticle({ params }: { params: Params }) {
 						</ArrowLink>
 					</aside>
 				</div>
+
+				{hasToc ? (
+					<DesktopTableOfContents
+						title={dict.blog.tocTitle}
+						headings={headings}
+					/>
+				) : null}
 			</article>
 
 			<script
