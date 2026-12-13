@@ -48,8 +48,8 @@ export const projects: readonly Project[] = [
     role: { es: "Autor · Mantenedor", en: "Author · Maintainer" },
     title: { es: "cmac", en: "cmac" },
     tagline: {
-      es: "Mira qué llena el disco de tu Mac y límpialo con cuidado.",
-      en: "See what fills your Mac's disk and clean it safely.",
+      es: "Encuentra qué ocupa espacio en tu Mac y libera disco con tu confirmación.",
+      en: "Find what takes up space on your Mac and free it with your approval.",
     },
     summary: {
       es: "Herramienta de terminal en desarrollo que muestra qué ocupa espacio, limpia con tu confirmación y desinstala apps junto con los archivos que dejan.",
