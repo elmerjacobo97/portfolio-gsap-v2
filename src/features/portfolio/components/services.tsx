@@ -256,7 +256,7 @@ function ServiceDetails({
 }) {
 	const Heading = isSizer ? "p" : "h3";
 	const ctaClasses =
-		"group/arrow-link u-meta bg-accent-fill !text-on-accent hover:bg-accent-fill/90 hover:!text-on-accent focus-visible:!outline-text inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-3 whitespace-nowrap transition-[scale,transform,background-color,color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99]";
+		"group/arrow-link u-meta bg-accent-fill !text-on-accent hover:bg-accent-fill/90 hover:!text-on-accent focus-visible:!outline-text inline-flex min-h-11 w-full max-w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-center whitespace-normal transition-[scale,transform,background-color,color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99] sm:w-auto sm:whitespace-nowrap";
 
 	return (
 		<>
@@ -298,7 +298,7 @@ function ServiceDetails({
 				{isSizer ? (
 					<span className={ctaClasses}>
 						<span>{dict.cta}</span>
-						<ArrowDown aria-hidden size={16} strokeWidth={1.75} />
+						<ArrowDown aria-hidden size={16} strokeWidth={1.75} className="shrink-0" />
 					</span>
 				) : (
 					<a
@@ -313,7 +313,7 @@ function ServiceDetails({
 							aria-hidden
 							size={16}
 							strokeWidth={1.75}
-							className="inline-block transition-transform duration-250 ease-(--ease-motion) group-hover/arrow-link:translate-y-1 group-focus-visible/arrow-link:translate-y-1"
+							className="inline-block shrink-0 transition-transform duration-250 ease-(--ease-motion) group-hover/arrow-link:translate-y-1 group-focus-visible/arrow-link:translate-y-1"
 						/>
 					</a>
 				)}
