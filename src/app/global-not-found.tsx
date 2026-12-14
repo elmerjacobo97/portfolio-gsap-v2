@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Geist_Mono, Sora } from "next/font/google";
+import { GeistPixel } from "geist/font/pixel/variable";
 
 import "./globals.css";
 
@@ -11,18 +11,6 @@ import { getDictionary } from "@/shared/i18n/get-dictionary";
 import { NotFoundContent } from "@/shared/components/layout/not-found-content";
 import { ThemeProvider } from "@/shared/components/layout/theme-provider";
 import { ThemedToaster } from "@/shared/components/layout/themed-toaster";
-
-const sora = Sora({
-	variable: "--font-sora",
-	subsets: ["latin", "latin-ext"],
-	display: "swap",
-});
-
-const geistMono = Geist_Mono({
-	variable: "--font-geist-mono",
-	subsets: ["latin", "latin-ext"],
-	display: "swap",
-});
 
 export async function generateMetadata(): Promise<Metadata> {
 	const dict = await getDictionary(defaultLocale);
@@ -43,7 +31,7 @@ export default async function GlobalNotFound() {
 	return (
 		<html
 			lang={localeTag[defaultLocale]}
-			className={`${sora.variable} ${geistMono.variable}`}
+			className={GeistPixel.variable}
 			suppressHydrationWarning
 		>
 			<body className="bg-canvas text-text">

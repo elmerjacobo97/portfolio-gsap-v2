@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Geist_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import { GeistPixel } from "geist/font/pixel/variable";
 import "../globals.css";
 
 import { getDictionary } from "@/shared/i18n/get-dictionary";
@@ -26,29 +26,6 @@ import { ScrollProgress } from "@/shared/components/motion/scroll-progress";
 import { ThemeProvider } from "@/shared/components/layout/theme-provider";
 import { ThemedToaster } from "@/shared/components/layout/themed-toaster";
 import { AnalyticsClickTracker } from "@/shared/components/layout/analytics-click-tracker";
-
-/**
- * Space Grotesk carries the architectural display voice; Plus Jakarta Sans
- * keeps body copy and UI controls airy and legible; Geist Mono owns technical
- * indices, metadata, and code.
- */
-const spaceGrotesk = Space_Grotesk({
-	variable: "--font-space-grotesk",
-	subsets: ["latin", "latin-ext"],
-	display: "swap",
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-	variable: "--font-jakarta",
-	subsets: ["latin", "latin-ext"],
-	display: "swap",
-});
-
-const geistMono = Geist_Mono({
-	variable: "--font-geist-mono",
-	subsets: ["latin", "latin-ext"],
-	display: "swap",
-});
 
 export function generateStaticParams() {
 	return locales.map((locale) => ({ locale }));
@@ -189,11 +166,11 @@ export default async function RootLayout({
 	return (
 		// The font variables MUST sit on <html>. `--font-sans` is declared at
 		// `:root`, and custom-property substitution happens where the property is
-		// declared — putting them on <body> makes `var(--font-sora)` resolve to
+		// declared — putting them on <body> makes `var(--font-geist-pixel)` resolve to
 		// the guaranteed-invalid value and the whole type system falls back.
 		<html
 			lang={localeTag[locale]}
-			className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${geistMono.variable}`}
+			className={GeistPixel.variable}
 			// Extensions (LanguageTool, Grammarly…) stamp attributes on <html> before
 			// React hydrates. Suppressing here covers only this element.
 			suppressHydrationWarning

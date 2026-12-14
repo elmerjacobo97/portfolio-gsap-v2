@@ -1,7 +1,7 @@
 ---
 version: 2.8.0
 name: Elmer Jacobo Portfolio Design System
-description: Dark-default editorial/technical visual system with restrained concentric radii, Space Grotesk + Plus Jakarta Sans + Geist Mono typography, warm obsidian + bone palette, and Framer Motion reveals.
+description: Dark-default editorial/technical visual system with restrained concentric radii, Geist Pixel typography, warm obsidian + bone palette, and Framer Motion reveals.
 colors:
   primary: "#E8DCC0"
   accent: "{colors.primary}"
@@ -84,10 +84,10 @@ Corners follow a restrained, concentric precision scale — never `rounded-full`
 
 ## Typography Scale
 
-Three Google Fonts loaded on `<html>` (`src/app/[locale]/layout.tsx`):
-- **Display (`--font-display`):** `Space Grotesk` (`u-wide` uppercase bold).
-- **Body (`--font-sans`):** `Plus Jakarta Sans`.
-- **Mono (`--font-mono`):** `Geist Mono` (`u-label` and `u-meta`).
+One typeface, `Geist Pixel` (`GeistPixel` from the `geist` package), loaded on `<html>` (`src/app/[locale]/layout.tsx`) as `--font-geist-pixel`. `--font-display`, `--font-sans` and `--font-mono` all resolve to it, so the scale below differs by size, weight and case, not by family:
+- **Display (`--font-display`):** `Geist Pixel` (`u-wide` uppercase bold).
+- **Body (`--font-sans`):** `Geist Pixel`.
+- **Mono (`--font-mono`):** `Geist Pixel` (`u-label` and `u-meta`).
 
 | Token | Fluid CSS size | Role |
 | --- | --- | --- |

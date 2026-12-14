@@ -46,9 +46,9 @@
   --color-scrim: var(--color-ink-950);
 
   /* ── TYPE ───────────────────────────────────────────────────────────── */
-  --font-display: var(--font-space-grotesk), "Helvetica Neue", Arial, sans-serif;
-  --font-sans: var(--font-jakarta), "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+  --font-display: var(--font-geist-pixel), ui-monospace, "SF Mono", monospace;
+  --font-sans: var(--font-geist-pixel), ui-monospace, "SF Mono", monospace;
+  --font-mono: var(--font-geist-pixel), ui-monospace, "SF Mono", monospace;
 
   --text-mega: clamp(3.25rem, 10.5vw, 10.5rem);
   --text-mega--line-height: 0.92;
@@ -198,7 +198,7 @@
   background: var(--color-rule);
 }
 
-/* The heavy uppercase display voice — Space Grotesk at 700. */
+/* The heavy uppercase display voice — Geist Pixel at 700. */
 @utility u-wide {
   font-family: var(--font-display);
   font-weight: 700;

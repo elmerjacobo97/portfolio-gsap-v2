@@ -31,7 +31,7 @@
 - Shared motion tokens live in `src/shared/lib/motion.ts` (`MOTION_EASE = [0.22, 1, 0.36, 1]`, durations, delays, and reduced-motion helpers). Prefer `<Reveal>` for copy/mixed/card groups and `<MediaReveal>` for standalone media (`src/shared/components/motion/reveal.tsx`); keep entrances non-overlapping, avoid blur/rotation/horizontal travel/bounce, and preserve `prefers-reduced-motion` behavior.
 - Scrolling is 100% native (no scroll-jacking wrapper). Modal `<dialog>` elements synchronize with `useModalDialog` (`src/shared/lib/use-modal-dialog.ts`) for open/close state and ref-counted background scroll locking.
 - Internal links use `TransitionLink` (`src/shared/components/motion/transition-link.tsx`) for instant route navigation and native smooth scrolling on same-document `#hash` anchors (respecting `prefers-reduced-motion`).
-- Tailwind v4 tokens and custom utilities live in `src/app/globals.css`. Keep `@theme static`, use semantic color aliases, and keep `next/font` variable classes (`Space Grotesk`, `Plus Jakarta Sans`, `Geist Mono`) on `<html>`.
+- Tailwind v4 tokens and custom utilities live in `src/app/globals.css`. Keep `@theme static`, use semantic color aliases, and keep the `GeistPixel.variable` class (from `geist/font/pixel/variable`, `--font-geist-pixel`) on `<html>`.
 - `DESIGN.md` documents the implemented visual tokens and interaction rules; consult it before changing frontend styling.
 
 ## Contact Form
