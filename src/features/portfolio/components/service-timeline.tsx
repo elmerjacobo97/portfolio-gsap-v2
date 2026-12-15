@@ -21,13 +21,11 @@ export function ServiceTimeline({
 	label,
 	weekPrefix,
 	locale,
-	isSizer = false,
 }: {
 	timeline: Service["timeline"];
 	label: string;
 	weekPrefix: string;
 	locale: Locale;
-	isSizer?: boolean;
 }) {
 	const [activeIndex, setActiveIndex] = useState(0);
 	const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -52,11 +50,9 @@ export function ServiceTimeline({
 
 			<div
 				className="relative mt-4"
-				onMouseLeave={() => {
-					if (!isSizer) setHoveredIndex(null);
-				}}
+				onMouseLeave={() => setHoveredIndex(null)}
 			>
-				{!isSizer && hoveredPhase && (
+				{hoveredPhase && (
 					<div
 						role="status"
 						aria-live="polite"
@@ -115,7 +111,7 @@ export function ServiceTimeline({
 								<span
 									className={cn(
 										"truncate text-left text-[0.8125rem] transition-colors duration-200",
-										isActive && !isSizer
+										isActive
 											? "text-text font-medium"
 											: "text-text-secondary",
 									)}
@@ -124,7 +120,7 @@ export function ServiceTimeline({
 								</span>
 
 								<span className="bg-surface-inset/70 border-rule/70 relative block h-3 overflow-hidden rounded-sm border">
-									{isSizer || reduced ? (
+									{reduced ? (
 										<span
 											style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
 											className={cn(
@@ -158,17 +154,6 @@ export function ServiceTimeline({
 								</span>
 							</>
 						);
-
-						if (isSizer) {
-							return (
-								<div
-									key={t(phase.label, locale)}
-									className="grid grid-cols-[minmax(6.75rem,8.5rem)_1fr] items-center gap-3 py-0.5"
-								>
-									{rowContent}
-								</div>
-							);
-						}
 
 						return (
 							<button

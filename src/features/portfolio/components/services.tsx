@@ -173,22 +173,7 @@ export function Services({
 					</div>
 				</div>
 
-				<div className="surface-sheen border-rule bg-surface-inset relative col-span-12 hidden overflow-hidden rounded-2xl border lg:col-span-7 lg:grid lg:min-h-[36rem]">
-					{services.map((service) => (
-						<div
-							key={`sizer-${service.code}`}
-							aria-hidden="true"
-							inert
-							className="pointer-events-none invisible col-start-1 row-start-1 flex flex-col justify-between p-6 select-none sm:p-8 lg:p-10"
-						>
-							<ServiceDetails
-								service={service}
-								dict={dict}
-								locale={locale}
-								isSizer
-							/>
-						</div>
-					))}
+				<div className="surface-sheen border-rule bg-surface-inset relative col-span-12 hidden overflow-hidden rounded-2xl border lg:col-span-7 lg:block lg:min-h-[36rem]">
 					<AnimatePresence mode="wait" initial={false}>
 						<m.article
 							key={activeService.code}
@@ -198,7 +183,7 @@ export function Services({
 							animate={{ opacity: 1, y: 0 }}
 							exit={reduced ? undefined : { opacity: 0 }}
 							transition={{ duration: 0.25, ease: MOTION_EASE }}
-							className="col-start-1 row-start-1 flex flex-col justify-between p-6 sm:p-8 lg:p-10"
+							className="flex flex-col p-6 sm:p-8 lg:p-10"
 						>
 							<ServiceDetails
 								service={activeService}
@@ -244,7 +229,6 @@ function ServiceDetails({
 	dict,
 	locale,
 	onQuote,
-	isSizer = false,
 }: {
 	service: (typeof services)[number];
 	dict: Dictionary["services"];
@@ -253,36 +237,26 @@ function ServiceDetails({
 		event: React.MouseEvent<HTMLAnchorElement>,
 		scopeIndex: number,
 	) => void;
-	isSizer?: boolean;
 }) {
-	const Heading = isSizer ? "p" : "h3";
 	const ctaClasses =
 		"group/arrow-link u-meta bg-accent-fill !text-on-accent hover:bg-accent-fill/90 hover:!text-on-accent focus-visible:!outline-text inline-flex min-h-11 w-full max-w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-center whitespace-normal transition-[scale,transform,background-color,color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99] sm:w-auto sm:whitespace-nowrap";
 
 	return (
 		<>
 			<div className="relative z-10">
-				<div className="flex items-start justify-between gap-6">
-					<p className="u-label text-accent">
-						{dict.modeLabel} / {service.code}
-					</p>
-					<span
-						aria-hidden
-						className="u-wide text-[clamp(3rem,6vw,5.25rem)] leading-[0.8] text-transparent [-webkit-text-stroke:1px_var(--color-accent-fill)]"
-					>
-						{service.code}
-					</span>
-				</div>
+				<p className="u-label text-accent">
+					{dict.modeLabel} / {service.code}
+				</p>
 
-				<Heading className="text-h2 u-wide mt-8 max-w-[18ch]">
+				<h3 className="text-h2 u-wide mt-8 max-w-[18ch]">
 					{t(service.title, locale)}
-				</Heading>
+				</h3>
 				<p className="text-lead text-text-secondary mt-5 max-w-[44ch]">
 					{t(service.pitch, locale)}
 				</p>
 			</div>
 
-			<div className="relative z-10 mt-10">
+			<div className="relative z-10 mt-3">
 				<ul className="border-rule divide-rule divide-y border-y list-disc pl-6">
 					{t(service.deliverables, locale).map((item) => (
 						<li
@@ -299,33 +273,25 @@ function ServiceDetails({
 					label={dict.timelineLabel}
 					weekPrefix={dict.weekPrefix}
 					locale={locale}
-					isSizer={isSizer}
 				/>
 			</div>
 
-			<div className="relative z-10 mt-10">
-				{isSizer ? (
-					<span className={ctaClasses}>
-						<span>{dict.cta}</span>
-						<ArrowDown aria-hidden size={16} strokeWidth={1.75} className="shrink-0" />
-					</span>
-				) : (
-					<a
-						href="#contact"
-						onClick={(event) => onQuote?.(event, service.scopeIndex)}
-						data-analytics-event="contact_cta_click"
-						data-analytics-source={`service-${service.code}`}
-						className={ctaClasses}
-					>
-						<span>{dict.cta}</span>
-						<ArrowDown
-							aria-hidden
-							size={16}
-							strokeWidth={1.75}
-							className="inline-block shrink-0 transition-transform duration-250 ease-(--ease-motion) group-hover/arrow-link:translate-y-1 group-focus-visible/arrow-link:translate-y-1"
-						/>
-					</a>
-				)}
+			<div className="relative z-10 mt-6">
+				<a
+					href="#contact"
+					onClick={(event) => onQuote?.(event, service.scopeIndex)}
+					data-analytics-event="contact_cta_click"
+					data-analytics-source={`service-${service.code}`}
+					className={ctaClasses}
+				>
+					<span>{dict.cta}</span>
+					<ArrowDown
+						aria-hidden
+						size={16}
+						strokeWidth={1.75}
+						className="inline-block shrink-0 transition-transform duration-250 ease-(--ease-motion) group-hover/arrow-link:translate-y-1 group-focus-visible/arrow-link:translate-y-1"
+					/>
+				</a>
 			</div>
 		</>
 	);
