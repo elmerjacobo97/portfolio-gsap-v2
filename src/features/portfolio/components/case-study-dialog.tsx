@@ -5,7 +5,7 @@ import { Fragment, useRef } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
-import type { Project } from "../data/projects";
+import { formatMetricValue, type Project } from "../data/projects";
 import type { Locale } from "@/shared/i18n/config";
 import { t } from "@/shared/i18n/t";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
@@ -135,7 +135,7 @@ export function CaseStudyDialog({
 									{t(metric.label, locale)}
 								</dt>
 								<dd className="text-h3 u-wide text-accent">
-									{metric.value}
+									{formatMetricValue(metric.value, locale)}
 								</dd>
 							</div>
 						))}

@@ -1,4 +1,5 @@
-import type { Localized } from "@/shared/i18n/t";
+import type { Locale } from "@/shared/i18n/config";
+import { t, type Localized } from "@/shared/i18n/t";
 
 export type CaseBlock =
   | { kind: "heading"; text: Localized }
@@ -19,7 +20,7 @@ export type Project = {
   title: Localized;
   tagline: Localized;
   summary: Localized;
-  metrics: readonly { value: string; label: Localized }[];
+  metrics: readonly { value: string | Localized; label: Localized }[];
   cover?: {
     src: string;
     width: number;
@@ -623,7 +624,7 @@ export const projects: readonly Project[] = [
       },
       { value: "Vercel", label: { es: "deploy", en: "deployment" } },
       {
-        value: "Diario",
+        value: { es: "Diario", en: "Daily" },
         label: { es: "frecuencia de uso", en: "usage frequency" },
       },
     ],
@@ -696,14 +697,17 @@ export const projects: readonly Project[] = [
     },
     metrics: [
       {
-        value: "Interno",
+        value: { es: "Interno", en: "Internal" },
         label: { es: "tipo de producto", en: "product type" },
       },
       {
         value: "4",
         label: { es: "tecnologías núcleo", en: "core technologies" },
       },
-      { value: "Producción", label: { es: "estado", en: "status" } },
+      {
+        value: { es: "Producción", en: "Production" },
+        label: { es: "estado", en: "status" },
+      },
     ],
     gallery: [],
     body: [
@@ -864,6 +868,11 @@ export const projects: readonly Project[] = [
     ],
   },
 ];
+
+export const formatMetricValue = (
+  value: string | Localized,
+  locale: Locale,
+) => (typeof value === "string" ? value : t(value, locale));
 
 export const personalProjects = () =>
   projects

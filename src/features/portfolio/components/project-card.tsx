@@ -1,6 +1,6 @@
 "use client";
 
-import type { Project } from "../data/projects";
+import { formatMetricValue, type Project } from "../data/projects";
 import type { Locale } from "@/shared/i18n/config";
 import { t } from "@/shared/i18n/t";
 import { cn } from "@/shared/lib/cn";
@@ -115,7 +115,7 @@ export function ProjectCard({
 										{t(metric.label, locale)}
 									</dt>
 									<dd className="text-h3 u-wide text-accent">
-										{metric.value}
+										{formatMetricValue(metric.value, locale)}
 									</dd>
 								</div>
 							))}

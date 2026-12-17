@@ -8,7 +8,11 @@ import { SectionHeader } from "@/shared/components/ui/section-header";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { t } from "@/shared/i18n/t";
-import { professionalProjects, type Project } from "../data/projects";
+import {
+	formatMetricValue,
+	professionalProjects,
+	type Project,
+} from "../data/projects";
 import { CaseStudyDialog } from "./case-study-dialog";
 
 export function Experience({
@@ -94,7 +98,7 @@ export function Experience({
 													{t(metric.label, locale)}
 												</dt>
 												<dd className="text-h3 u-wide text-accent">
-													{metric.value}
+													{formatMetricValue(metric.value, locale)}
 												</dd>
 											</div>
 										))}
