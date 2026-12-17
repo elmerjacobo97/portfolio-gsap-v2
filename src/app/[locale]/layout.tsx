@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { GeistMono } from "geist/font/mono";
 import { GeistPixel } from "geist/font/pixel/variable";
 import "../globals.css";
 
@@ -164,13 +165,14 @@ export default async function RootLayout({
 	)}`;
 
 	return (
-		// The font variables MUST sit on <html>. `--font-sans` is declared at
-		// `:root`, and custom-property substitution happens where the property is
-		// declared — putting them on <body> makes `var(--font-geist-pixel)` resolve to
-		// the guaranteed-invalid value and the whole type system falls back.
+		// The font variables MUST sit on <html>. `--font-sans` and `--font-mono`
+		// are declared at `:root`, and custom-property substitution happens where
+		// the property is declared — putting them on <body> makes
+		// `var(--font-geist-pixel)` and `var(--font-geist-mono)` resolve to the
+		// guaranteed-invalid value and the whole type system falls back.
 		<html
 			lang={localeTag[locale]}
-			className={GeistPixel.variable}
+			className={`${GeistPixel.variable} ${GeistMono.variable}`}
 			// Extensions (LanguageTool, Grammarly…) stamp attributes on <html> before
 			// React hydrates. Suppressing here covers only this element.
 			suppressHydrationWarning

@@ -48,7 +48,7 @@
   /* ── TYPE ───────────────────────────────────────────────────────────── */
   --font-display: var(--font-geist-pixel), ui-monospace, "SF Mono", monospace;
   --font-sans: var(--font-geist-pixel), ui-monospace, "SF Mono", monospace;
-  --font-mono: var(--font-geist-pixel), ui-monospace, "SF Mono", monospace;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
 
   --text-mega: clamp(3.25rem, 10.5vw, 10.5rem);
   --text-mega--line-height: 0.92;
@@ -205,9 +205,9 @@
   text-transform: uppercase;
 }
 
-/* Mono eyebrow / index / meta label. */
+/* Eyebrow / index / meta label — Geist Pixel uppercase rail. */
 @utility u-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-micro);
   line-height: var(--text-micro--line-height);
   letter-spacing: var(--text-micro--letter-spacing);
@@ -216,7 +216,7 @@
 }
 
 @utility u-meta {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-meta);
   line-height: var(--text-meta--line-height);
   letter-spacing: var(--text-meta--letter-spacing);
@@ -258,7 +258,7 @@
 .post-body h3 {
   margin-top: 2.5rem;
   color: var(--color-text);
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: var(--text-meta);
   line-height: var(--text-meta--line-height);
   letter-spacing: var(--text-meta--letter-spacing);
@@ -368,7 +368,7 @@ html.light .post-body pre.shiki span {
 }
 
 .post-body th {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-micro);
   letter-spacing: var(--text-meta--letter-spacing);
   text-transform: uppercase;
@@ -579,14 +579,14 @@ dialog::backdrop {
 
 .cheatsheet-body section h2 i {
   font-style: normal;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-micro);
   letter-spacing: var(--text-micro--letter-spacing);
   color: var(--color-accent);
 }
 
 .cheatsheet-body section h3 {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-micro);
   letter-spacing: var(--text-micro--letter-spacing);
   text-transform: uppercase;
@@ -683,7 +683,7 @@ dialog::backdrop {
 
 .cheatsheet-body .tip small {
   display: block;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-micro);
   letter-spacing: var(--text-micro--letter-spacing);
   text-transform: uppercase;
@@ -716,7 +716,7 @@ dialog::backdrop {
 
 .cheatsheet-body .step > i {
   font-style: normal;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-meta);
   color: var(--color-accent);
   flex-shrink: 0;
@@ -754,7 +754,7 @@ dialog::backdrop {
   top: 0.625rem;
   right: 0.625rem;
   z-index: 1;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-micro);
   letter-spacing: var(--text-micro--letter-spacing);
   text-transform: uppercase;

@@ -84,10 +84,10 @@ Corners follow a restrained, concentric precision scale — never `rounded-full`
 
 ## Typography Scale
 
-One typeface, `Geist Pixel` (`GeistPixel` from the `geist` package), loaded on `<html>` (`src/app/[locale]/layout.tsx`) as `--font-geist-pixel`. `--font-display`, `--font-sans` and `--font-mono` all resolve to it, so the scale below differs by size, weight and case, not by family:
+Two companion Geist typefaces loaded on `<html>` (`src/app/[locale]/layout.tsx` and `src/app/global-not-found.tsx`): `Geist Pixel` (`GeistPixel`, `--font-geist-pixel`) for the site's editorial/UI voice, and `Geist Mono` (`GeistMono`, `--font-geist-mono`) for code, commands, keyboard shortcuts, and technical data axes:
 - **Display (`--font-display`):** `Geist Pixel` (`u-wide` uppercase bold).
-- **Body (`--font-sans`):** `Geist Pixel`.
-- **Mono (`--font-mono`):** `Geist Pixel` (`u-label` and `u-meta`).
+- **Body & UI labels (`--font-sans`):** `Geist Pixel` (standard copy, `u-label`, `u-meta`, eyebrows, buttons).
+- **Code & Technical Mono (`--font-mono`):** `Geist Mono` (blog code blocks & inline `<code>`, cheatsheet `<pre>` / `<code>` / `.key` command tokens, case-study inline command chips, `<kbd>` shortcuts, and GitHub chart / timeline data labels).
 
 | Token | Fluid CSS size | Role |
 | --- | --- | --- |
