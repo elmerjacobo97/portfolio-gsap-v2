@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Menu, Search } from "lucide-react";
 import { usePathname } from "next/navigation";
 
@@ -13,6 +13,21 @@ import { openCommandPalette } from "./command-palette";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { ThemeToggle } from "./theme-toggle";
+
+const subscribeNoop = () => () => {};
+
+function getShortcutSnapshot(): string {
+	const nav = navigator as Navigator & {
+		userAgentData?: { platform?: string };
+	};
+	const platform =
+		nav.userAgentData?.platform ?? navigator.platform ?? navigator.userAgent;
+	return /mac|iphone|ipad|ipod/i.test(platform) ? "⌘K" : "Ctrl K";
+}
+
+function getShortcutServerSnapshot(): string {
+	return "Ctrl K";
+}
 
 export function Nav({
 	locale,
@@ -38,6 +53,11 @@ export function Nav({
 	const [open, setOpen] = useState(false);
 	const [activeSectionHref, setActiveSectionHref] = useState<string | null>(null);
 	const pathname = usePathname();
+	const shortcutLabel = useSyncExternalStore(
+		subscribeNoop,
+		getShortcutSnapshot,
+		getShortcutServerSnapshot,
+	);
 
 	// Scroll-spy: highlight the link whose home-page section crosses the mid-band
 	// of the viewport. Sections missing from the page (blog, 404) are skipped.
@@ -135,7 +155,9 @@ export function Nav({
 							className="u-label text-text-dim hover:text-accent hover:bg-surface-inset inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 transition-colors duration-200"
 						>
 							<Search aria-hidden size={14} strokeWidth={1.75} />
-							<kbd className="hidden font-mono text-[0.6875rem] sm:inline">⌘K</kbd>
+							<kbd className="hidden font-mono text-[0.6875rem] sm:pointer-fine:inline">
+								{shortcutLabel}
+							</kbd>
 						</button>
 						<LocaleSwitcher locale={locale} label={switchLabel} />
 						<ThemeToggle
