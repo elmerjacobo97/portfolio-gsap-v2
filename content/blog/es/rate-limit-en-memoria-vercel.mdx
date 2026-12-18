@@ -1,0 +1,174 @@
+---
+title: 'Tu rate limit en memoria no protege nada en Vercel'
+description: >-
+  Un Map en memoria como rate limit funciona en local y falla en serverless,
+  porque cada instancia cuenta por su lado. Así lo reemplacé por un contador
+  atómico en Postgres con Supabase.
+date: '2026-12-18'
+category: Next.js y Arquitectura
+tags:
+  - Rate limiting
+  - Vercel
+  - Supabase
+  - Postgres
+  - Server Actions
+---
+
+El formulario de contacto de este sitio tenía rate limit desde el primer día. Cinco envíos por hora por IP, un `Map` en memoria y una función de veinte líneas. En local funciona: mandas seis peticiones seguidas y la sexta devuelve el error.
+
+El problema aparece al preguntarte qué pasa con ese `Map` cuando el sitio corre en Vercel. La respuesta no me gustó: el límite existe en el código y casi no existe en producción.
+
+## Qué hacía el limitador
+
+Esta es la versión original, la que sigue en mi repo como respaldo:
+
+```ts
+export function createRateLimiter({ windowMs, maxHits }: RateLimiterOptions) {
+  const hits = new Map<string, number[]>()
+
+  return function rateLimit(key: string): { ok: boolean } {
+    const now = Date.now()
+    const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs)
+
+    if (recent.length >= maxHits) {
+      hits.set(key, recent)
+      return { ok: false }
+    }
+
+    recent.push(now)
+    hits.set(key, recent)
+    return { ok: true }
+  }
+}
+```
+
+Es una ventana deslizante sencilla. Guarda las marcas de tiempo de cada IP y rechaza cuando ya hay `maxHits` dentro de la ventana. No tiene nada raro, y justo por eso engaña: en un servidor Node que corre un solo proceso es correcto.
+
+## Dónde se rompe
+
+El `Map` vive en la memoria del proceso. En serverless no hay un proceso: hay instancias que Vercel crea, reutiliza y destruye según el tráfico. Cada instancia arranca con su propio `Map` vacío.
+
+Si una IP manda ocho peticiones y caen cuatro en una instancia y cuatro en otra, ninguna llega a cinco. Pasan las ocho. Y no necesitas un atacante sofisticado: basta con que el tráfico se reparta, o con que una instancia nueva arranque en frío y olvide todo lo anterior.
+
+<RateLimitFlow />
+
+Lo que lo hace difícil de notar es que a veces sí funciona. Si la misma instancia atiende todo, el límite se cumple. Un limitador que protege "casi siempre" no se puede probar de forma confiable, así que nadie descubre el hueco hasta que lo necesita.
+
+## Qué necesita un límite compartido
+
+El conteo tiene que vivir fuera de las instancias, en un lugar que todas lean y escriban. Y la operación tiene que ser atómica: si dos peticiones leen "4" al mismo tiempo y las dos escriben "5", se perdió un golpe.
+
+Ya tenía Supabase en el proyecto para vistas y reacciones del blog, así que no quise sumar otro servicio. Postgres resuelve las dos cosas con un `insert ... on conflict do update`: la fila se bloquea durante el upsert y el incremento no se pisa.
+
+La tabla es mínima:
+
+```sql
+create table public.rate_limits (
+  key text primary key,
+  window_started_at timestamptz not null default now(),
+  hits integer not null default 0
+);
+
+alter table public.rate_limits enable row level security;
+```
+
+Sin políticas. Nadie con la publishable key puede tocarla; solo mi servidor con la secret key.
+
+## La función que cuenta
+
+Toda la lógica va en una función SQL, para que sea una sola llamada de red y una sola operación atómica:
+
+```sql
+create or replace function public.consume_rate_limit(
+  p_key text,
+  p_window_seconds integer,
+  p_max_hits integer
+) returns boolean
+language plpgsql
+set search_path = ''
+as $$
+declare
+  v_hits integer;
+begin
+  if p_window_seconds not between 1 and 86400 or p_max_hits < 1 then
+    raise exception 'invalid rate limit parameters';
+  end if;
+
+  insert into public.rate_limits as rl (key, window_started_at, hits)
+  values (p_key, now(), 1)
+  on conflict (key) do update set
+    hits = case
+      when rl.window_started_at <= now() - make_interval(secs => p_window_seconds) then 1
+      else rl.hits + 1
+    end,
+    window_started_at = case
+      when rl.window_started_at <= now() - make_interval(secs => p_window_seconds) then now()
+      else rl.window_started_at
+    end
+  returning hits into v_hits;
+
+  return v_hits <= p_max_hits;
+end;
+$$;
+```
+
+Devuelve `true` si la petición cabe dentro del límite y `false` si ya se pasó. Si la ventana expiró, reinicia el contador en el mismo `update`, sin un paso aparte.
+
+Esto cambia el algoritmo: pasé de ventana deslizante a ventana fija. Una ventana fija permite una ráfaga en el borde, por ejemplo cinco al final de una hora y cinco al inicio de la siguiente. Para un formulario de contacto lo acepto. Si fuera un login, pensaría otra vez en eso.
+
+Además, la función solo la ejecuta el rol de servidor:
+
+```sql
+revoke execute on function public.consume_rate_limit(text, integer, integer)
+  from public, anon, authenticated;
+grant execute on function public.consume_rate_limit(text, integer, integer)
+  to service_role;
+```
+
+Si la dejas con los permisos por defecto, cualquiera con la publishable key puede llamarla por la API y llenar tu tabla de claves.
+
+## Llamarla desde Next.js
+
+Del lado de la app, un limitador con la misma forma que el anterior, para no tocar los formularios:
+
+```ts
+export function createPersistentRateLimiter({
+  scope,
+  windowMs,
+  maxHits,
+}: PersistentRateLimiterOptions) {
+  const fallback = createRateLimiter({ windowMs, maxHits })
+  const windowSeconds = Math.ceil(windowMs / 1000)
+
+  return async function rateLimit(key: string): Promise<{ ok: boolean }> {
+    const hashedKey = createHash('sha256').update(`${scope}:${key}`).digest('hex')
+
+    try {
+      const { data, error } = await getSupabaseAdmin().rpc('consume_rate_limit', {
+        p_key: hashedKey,
+        p_window_seconds: windowSeconds,
+        p_max_hits: maxHits,
+      })
+      if (error) throw error
+      return { ok: data }
+    } catch (error) {
+      console.error(`[rate-limit:${scope}] falling back to memory:`, error)
+      return fallback(key)
+    }
+  }
+}
+```
+
+Tres decisiones que tomé aquí:
+
+- **La clave se hashea con SHA-256.** La IP y el email nunca quedan en texto plano en la tabla.
+- **El `scope` separa los contadores.** El límite por IP del contacto y el límite por email del newsletter no comparten fila.
+- **Si Supabase falla, vuelve el `Map`.** Prefiero que una caída de la base degrade la protección a un freno por instancia que dejar los formularios sin funcionar.
+
+El único cambio en las Server Actions fue pasar de `rateLimit(ip)` a `await rateLimit(ip)`.
+
+## Lo que sigue sin resolver
+
+Un rate limit por IP no frena a un bot con muchas IPs. Para eso puse Cloudflare Turnstile delante, y el contador persistente queda como segunda capa. Tampoco es lo más rápido: cada petición suma un viaje a la base. Para un formulario que recibe pocas peticiones al día me da igual; para una API con miles por segundo usaría Redis.
+
+Si tu limitador es un `Map` y corres en Vercel, trátalo como lo que es: un freno por instancia. Sirve de respaldo, pero no de defensa. Para un contador compartido te alcanza con una tabla, una función y el Postgres que probablemente ya tienes.

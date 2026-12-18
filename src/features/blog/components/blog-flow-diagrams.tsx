@@ -702,3 +702,149 @@ const POSTGRES_INDEX_SPEC: Record<Locale, FlowDiagramSpec> = {
 export function PostgresIndexFlow({ locale }: { locale: Locale }) {
 	return <FlowDiagram locale={locale} spec={POSTGRES_INDEX_SPEC[locale]} />;
 }
+
+/* -------------------------------------------------------------------------- */
+/*  6. Rate limit: per-instance Map vs one atomic counter in Postgres         */
+/* -------------------------------------------------------------------------- */
+const RATE_LIMIT_SPEC: Record<Locale, FlowDiagramSpec> = {
+	es: {
+		heading: "Por qué un rate limit en memoria deja pasar más de lo que dice el código",
+		subtitle:
+			"Cada instancia serverless tiene su propio Map. Si el tráfico se reparte entre varias, ninguna ve el total.",
+		nodes: ["Peticiones", "Instancias", "Contador", "Formulario"],
+		idleSubtitles: ["8 POST / hora", "A y B", "Límite: 5", "Envía correo"],
+		idleCaption:
+			"Elige un caso para ver qué pasa cuando la misma IP manda 8 peticiones con un límite de 5 por hora.",
+		modeA: {
+			label: "Map en memoria",
+			steps: [
+				{
+					id: "a1",
+					activeNode: 0,
+					activeArrows: [],
+					nodeSubtitles: ["8 POST / hora", "A y B", "Map por instancia", "Límite: 5"],
+					caption:
+						"Una misma IP envía 8 peticiones en una hora. El código dice máximo 5, y cada instancia guarda su conteo en un Map propio.",
+				},
+				{
+					id: "a2",
+					activeNode: 1,
+					activeArrows: [0],
+					nodeSubtitles: ["8 POST / hora", "Reparte", "A: 4 · B: 4", "Límite: 5"],
+					caption:
+						"Vercel escala y reparte las peticiones entre dos instancias. Cada una cuenta 4 y ninguna tiene idea de lo que recibió la otra.",
+				},
+				{
+					id: "a3",
+					activeNode: 3,
+					activeArrows: [0, 1, 2],
+					nodeSubtitles: ["8 POST / hora", "Reparte", "Nadie llega a 5", "8 correos (!)"],
+					caption:
+						"Las 8 pasan. El límite existe en el código, pero el estado está partido en pedazos y nunca se alcanza.",
+				},
+			],
+		},
+		modeB: {
+			label: "Contador en Postgres",
+			steps: [
+				{
+					id: "b1",
+					activeNode: 1,
+					activeArrows: [0],
+					nodeSubtitles: ["8 POST / hora", "A y B", "consume_rate_limit", "Límite: 5"],
+					caption:
+						"El mismo tráfico llega a las mismas dos instancias, pero ahora cada una llama a la función consume_rate_limit antes de hacer nada.",
+				},
+				{
+					id: "b2",
+					activeNode: 2,
+					activeArrows: [0, 1],
+					nodeSubtitles: ["8 POST / hora", "A y B", "Una fila: hits 8", "Límite: 5"],
+					caption:
+						"Las dos instancias suman sobre la misma fila con un upsert atómico. Da igual quién atienda: el conteo es uno solo.",
+				},
+				{
+					id: "b3",
+					activeNode: 3,
+					activeArrows: [0, 1, 2],
+					dimmedNodes: [1],
+					nodeSubtitles: ["8 POST / hora", "A y B", "hits > 5: false", "5 correos"],
+					caption:
+						"Las primeras 5 reciben true y siguen. Las otras 3 reciben false y el formulario responde sin enviar nada.",
+				},
+			],
+		},
+	},
+	en: {
+		heading: "Why an in-memory rate limit lets through more than the code says",
+		subtitle:
+			"Each serverless instance has its own Map. When traffic is split across several, none of them sees the total.",
+		nodes: ["Requests", "Instances", "Counter", "Form"],
+		idleSubtitles: ["8 POST / hour", "A and B", "Limit: 5", "Sends email"],
+		idleCaption:
+			"Pick a case to see what happens when the same IP sends 8 requests against a limit of 5 per hour.",
+		modeA: {
+			label: "In-memory Map",
+			steps: [
+				{
+					id: "a1",
+					activeNode: 0,
+					activeArrows: [],
+					nodeSubtitles: ["8 POST / hour", "A and B", "Map per instance", "Limit: 5"],
+					caption:
+						"One IP sends 8 requests in an hour. The code says 5 at most, and each instance keeps its count in its own Map.",
+				},
+				{
+					id: "a2",
+					activeNode: 1,
+					activeArrows: [0],
+					nodeSubtitles: ["8 POST / hour", "Split", "A: 4 · B: 4", "Limit: 5"],
+					caption:
+						"Vercel scales out and splits the requests across two instances. Each one counts 4 and has no idea what the other received.",
+				},
+				{
+					id: "a3",
+					activeNode: 3,
+					activeArrows: [0, 1, 2],
+					nodeSubtitles: ["8 POST / hour", "Split", "Nobody hits 5", "8 emails (!)"],
+					caption:
+						"All 8 go through. The limit exists in the code, but the state is split into pieces and never reaches it.",
+				},
+			],
+		},
+		modeB: {
+			label: "Postgres counter",
+			steps: [
+				{
+					id: "b1",
+					activeNode: 1,
+					activeArrows: [0],
+					nodeSubtitles: ["8 POST / hour", "A and B", "consume_rate_limit", "Limit: 5"],
+					caption:
+						"The same traffic hits the same two instances, but now each one calls the consume_rate_limit function before doing anything else.",
+				},
+				{
+					id: "b2",
+					activeNode: 2,
+					activeArrows: [0, 1],
+					nodeSubtitles: ["8 POST / hour", "A and B", "One row: hits 8", "Limit: 5"],
+					caption:
+						"Both instances add to the same row with an atomic upsert. It does not matter who serves the request: there is only one count.",
+				},
+				{
+					id: "b3",
+					activeNode: 3,
+					activeArrows: [0, 1, 2],
+					dimmedNodes: [1],
+					nodeSubtitles: ["8 POST / hour", "A and B", "hits > 5: false", "5 emails"],
+					caption:
+						"The first 5 get true and continue. The other 3 get false and the form answers without sending anything.",
+				},
+			],
+		},
+	},
+};
+
+export function RateLimitFlow({ locale }: { locale: Locale }) {
+	return <FlowDiagram locale={locale} spec={RATE_LIMIT_SPEC[locale]} />;
+}

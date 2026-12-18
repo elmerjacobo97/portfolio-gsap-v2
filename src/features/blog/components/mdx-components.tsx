@@ -12,6 +12,7 @@ import { CodeBlock } from "./code-block";
 import {
 	AgentRulesFlow,
 	PostgresIndexFlow,
+	RateLimitFlow,
 	ServerActionFlow,
 	StripeWebhookFlow,
 	SupabaseRlsFlow,
@@ -126,5 +127,6 @@ export function createMdxComponents(
 		SupabaseRlsFlow: () => <SupabaseRlsFlow locale={locale} />,
 		AgentRulesFlow: () => <AgentRulesFlow locale={locale} />,
 		PostgresIndexFlow: () => <PostgresIndexFlow locale={locale} />,
+		RateLimitFlow: () => <RateLimitFlow locale={locale} />,
 	};
 }
