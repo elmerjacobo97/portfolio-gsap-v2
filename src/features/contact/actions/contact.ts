@@ -100,7 +100,7 @@ export async function submitContact(
 
   const { name, email, company, scope, message } = parsed.data
 
-  const { html, text } = buildContactEmail({
+  const { html, text } = await buildContactEmail({
     locale,
     name,
     email,

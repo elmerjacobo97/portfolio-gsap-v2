@@ -3,7 +3,7 @@ import 'server-only'
 import { Resend } from 'resend'
 
 import {
-  buildConfirmationEmailHtml,
+  buildConfirmationEmail,
   type ConfirmationEmailCopy,
 } from './confirmation-email-template'
 import type { Locale } from '@/shared/i18n/config'
@@ -31,17 +31,19 @@ export async function sendConfirmationEmail({
     site.url,
   ).toString()
 
+  const { html, text } = await buildConfirmationEmail({
+    locale,
+    brandName: site.shortName,
+    copy,
+    confirmUrl,
+  })
+
   const { error } = await new Resend(apiKey).emails.send({
     from,
     to,
     subject: copy.confirmSubject,
-    html: buildConfirmationEmailHtml({
-      locale,
-      brandName: site.shortName,
-      copy,
-      confirmUrl,
-    }),
-    text: `${copy.confirmHeading}\n\n${copy.confirmBody}\n${confirmUrl}\n\n${copy.ignoreNote}`,
+    html,
+    text,
   })
   if (error) throw new Error(`Resend: ${error.message}`)
 }

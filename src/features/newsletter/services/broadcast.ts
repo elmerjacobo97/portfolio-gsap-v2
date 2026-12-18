@@ -83,20 +83,21 @@ async function sendToLocale({
 
   const copy = (await getDictionary(locale)).newsletter.email
   const url = new URL(`/${locale}/blog/${post.slug}`, site.url).toString()
+  const coverUrl = new URL(`/${locale}/blog/${post.slug}/opengraph-image`, site.url).toString()
   let sent = 0
   let failedBatches = 0
 
   for (const [index, batch] of chunk(subscribers, NEWSLETTER_BROADCAST.batchSize).entries()) {
-    const emails = batch.map((subscriber) => {
+    const emails = await Promise.all(batch.map(async (subscriber) => {
       const unsubscribeUrl = new URL(
         `/${locale}/newsletter/unsubscribe?token=${subscriber.unsubscribe_token}`,
         site.url,
       ).toString()
-      const { html, text } = buildPostEmail({
+      const { html, text } = await buildPostEmail({
         locale,
         brandName: site.shortName,
         copy,
-        post: { title: post.title, description: post.description, url },
+        post: { title: post.title, description: post.description, url, coverUrl },
         unsubscribeUrl,
       })
       return {
@@ -107,7 +108,7 @@ async function sendToLocale({
         text,
         headers: { 'List-Unsubscribe': `<${unsubscribeUrl}>` },
       }
-    })
+    }))
 
     // The key makes a retry of the same batch a no-op if the first call landed.
     const { error } = await resend.batch.send(emails, {
