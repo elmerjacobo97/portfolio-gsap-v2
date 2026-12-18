@@ -59,6 +59,8 @@ CREATE INDEX users_email_lower_idx ON users (lower(email));
 
 When you can, change the query so it compares the bare column. For dates, a range (`created_at >= '2026-01-01' AND created_at < '2026-01-02'`) uses the regular index without creating another one.
 
+<PostgresIndexFlow />
+
 ## 2. You use `LIKE '%text%'`
 
 A btree index is a sorted tree. It finds values by their beginning, not their middle. The [documentation](https://www.postgresql.org/docs/current/indexes-types.html) puts it this way: the optimizer can use btree with `LIKE` if the pattern is a constant anchored at the start (`'foo%'`), but not with `'%bar'`.

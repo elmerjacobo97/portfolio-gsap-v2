@@ -123,7 +123,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 	]);
 	const headings = extractHeadings(post.content);
 	const hasToc = headings.length >= 2;
-	const mdxComponents = createMdxComponents({
+	const mdxComponents = createMdxComponents(locale, {
 		copyCode: dict.blog.copyCode,
 		copiedCode: dict.blog.copiedCode,
 		copyHeadingLink: dict.blog.copyHeadingLink,

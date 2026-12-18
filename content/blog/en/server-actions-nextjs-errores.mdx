@@ -90,6 +90,8 @@ export async function deletePost(formData: FormData) {
 
 Shape validation and ownership checks are two separate steps. The schema answers "does the body have the expected shape?". The query answers "can this user touch this record?". You need both answers before writing to the database.
 
+<ServerActionFlow />
+
 ## 3. Putting "use server" in proxy.ts
 
 In Next.js 16, `middleware.ts` was renamed to [`proxy.ts`](https://nextjs.org/docs/app/api-reference/file-conventions/proxy). The file runs before the route renders and can redirect, rewrite, or modify headers. It already runs on the server.

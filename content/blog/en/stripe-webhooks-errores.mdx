@@ -105,6 +105,8 @@ Events stuck in `received` are the ones that failed. A cron job that reprocesses
   someone resends an event by hand.
 </Callout>
 
+<StripeWebhookFlow />
+
 ## 4. You never tested the retry
 
 Everything above works on the happy path. The bugs live in the second attempt, and almost nobody tests it before production.

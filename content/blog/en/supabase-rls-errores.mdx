@@ -152,6 +152,8 @@ If you truly need `security definer` — to read a roles table the user cannot q
 revoke execute on function public.monthly_total(date) from anon;
 ```
 
+<SupabaseRlsFlow />
+
 ## The test before calling the table closed
 
 The Supabase SQL editor is useless for testing this. There you run as `postgres`, the table owner, and the owner bypasses RLS unless you use `force row level security`. Everything looks fine and you tested nothing.

@@ -59,6 +59,8 @@ CREATE INDEX users_email_lower_idx ON users (lower(email));
 
 Si puedes, es mejor cambiar la consulta para que compare la columna sin transformarla. Para fechas, un rango (`created_at >= '2026-01-01' AND created_at < '2026-01-02'`) usa el índice normal sin crear otro.
 
+<PostgresIndexFlow />
+
 ## 2. Usas `LIKE '%texto%'`
 
 Un índice btree es un árbol ordenado. Sirve para buscar por el principio del valor, no por el medio. La [documentación](https://www.postgresql.org/docs/current/indexes-types.html) lo dice así: el optimizador puede usar btree con `LIKE` si el patrón es constante y está anclado al inicio (`'foo%'`), pero no con `'%bar'`.

@@ -63,6 +63,16 @@ Read 2 existing posts before writing (`deploy-google-cloud-claude-code-agent.mdx
 - Inline links to docs or repos. `<Callout type="info" title="...">` only when it adds something.
 - End with what is useful: what to do now or where to see the project. No summary, no sign-off line, and **no contact CTA or `#contact` link** (e.g. "Escríbeme", "Cuéntame el caso", "Write to me") — the blog article layout already renders the "¿Hablamos de tu proyecto?" / "Let's talk about your project?" CTA card below every post.
 
+## Interactive flow diagrams (optional)
+
+Add an interactive SVG flowchart when the post explains a lifecycle, request/security flow, or loop where seeing the path makes the point faster than prose (e.g. React render/effect cycles, RLS checks, webhook retries, Server vs Client boundaries). Skip it when a diagram would just repeat a simple list or opinion.
+
+- **Reference implementation:** reuse `<FlowDiagram />` from `src/features/blog/components/flow-diagram.tsx` and add the new diagram spec in `src/features/blog/components/blog-flow-diagrams.tsx`.
+- **Stack:** zero new dependencies — `"use client"`, React state, `m` from `framer-motion` (`LazyMotion strict`) with `INTERACTION_TRANSITION`, `lucide-react`, and inline `<svg>`.
+- **Visual rules:** use only the site's semantic tokens (`bg-surface-inset`, `bg-surface`, `bg-surface-raised`, `border-rule`, `border-rule-strong`, `text-text`, `text-text-secondary`, `text-text-dim`, `text-accent`, `bg-accent-fill`, `text-on-accent`) and concentric radii (`rounded-2xl` outer, `rounded-xl` panels, `rounded-lg` buttons). No decorative eyebrow ("Diagrama interactivo"), no checkmarks (`✓`) or emojis inside nodes, and always put `select-none` on `<svg>` so text selection does not paint bone-on-bone over SVG `<text>` fills.
+- **Interaction & pacing:** auto-play at ~`2600ms` per step so each caption is readable, mode play buttons + Reset (no Pause button), and a caption panel below with `Paso X / Y` and `Anterior / Siguiente` controls.
+- **Wiring & copy:** accept `{ locale }: { locale: Locale }` with humanized ES + EN copy, register it in `createMdxComponents` (`src/features/blog/components/mdx-components.tsx`), and embed `<ComponentName />` in both `es` and `en` MDX files.
+
 ## Steps
 
 0. Gate: write the article only if at least two are true: someone would search it in 6 months, it needs more than 6 slides to explain well, it works as proof for clients. Otherwise say so and stop. Rows with goal "Clientes" use the contact CTA, not a blog link.

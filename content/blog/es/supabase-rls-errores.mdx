@@ -152,6 +152,8 @@ Si de verdad necesitas `security definer` — por ejemplo, para leer una tabla d
 revoke execute on function public.monthly_total(date) from anon;
 ```
 
+<SupabaseRlsFlow />
+
 ## La prueba antes de dar la tabla por cerrada
 
 El SQL editor de Supabase no sirve para probar esto. Ahí corres como `postgres`, el dueño de las tablas, y el dueño se salta RLS salvo que uses `force row level security`. Todo se ve bien y no probaste nada.

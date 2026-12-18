@@ -90,6 +90,8 @@ export async function deletePost(formData: FormData) {
 
 La validación de forma y la de propiedad son dos pasos separados. El schema responde "¿el body tiene la forma esperada?". La consulta responde "¿este usuario puede tocar este registro?". Necesitas las dos respuestas antes de escribir en la base de datos.
 
+<ServerActionFlow />
+
 ## 3. Poner "use server" en proxy.ts
 
 En Next.js 16, `middleware.ts` pasó a llamarse [`proxy.ts`](https://nextjs.org/docs/app/api-reference/file-conventions/proxy). El archivo corre antes de renderizar la ruta y sirve para redirigir, reescribir o modificar headers. Ya se ejecuta en el servidor.

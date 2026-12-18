@@ -5,9 +5,18 @@ import type {
 	ImgHTMLAttributes,
 } from "react";
 
+import type { Locale } from "@/shared/i18n/config";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 import { Callout } from "./callout";
 import { CodeBlock } from "./code-block";
+import {
+	AgentRulesFlow,
+	PostgresIndexFlow,
+	ServerActionFlow,
+	StripeWebhookFlow,
+	SupabaseRlsFlow,
+} from "./blog-flow-diagrams";
+import { UseEffectVisualizer } from "./use-effect-visualizer";
 
 /**
  * Only the elements that need behavior or structure deviate from raw HTML;
@@ -89,11 +98,14 @@ function createHeading(tag: "h2" | "h3", anchorLabel: string) {
 	};
 }
 
-export function createMdxComponents(labels: {
-	copyCode: string;
-	copiedCode: string;
-	copyHeadingLink: string;
-}) {
+export function createMdxComponents(
+	locale: Locale,
+	labels: {
+		copyCode: string;
+		copiedCode: string;
+		copyHeadingLink: string;
+	},
+) {
 	return {
 		a: MdxLink,
 		img: MdxImage,
@@ -108,5 +120,11 @@ export function createMdxComponents(labels: {
 			/>
 		),
 		Callout,
+		UseEffectVisualizer: () => <UseEffectVisualizer locale={locale} />,
+		StripeWebhookFlow: () => <StripeWebhookFlow locale={locale} />,
+		ServerActionFlow: () => <ServerActionFlow locale={locale} />,
+		SupabaseRlsFlow: () => <SupabaseRlsFlow locale={locale} />,
+		AgentRulesFlow: () => <AgentRulesFlow locale={locale} />,
+		PostgresIndexFlow: () => <PostgresIndexFlow locale={locale} />,
 	};
 }

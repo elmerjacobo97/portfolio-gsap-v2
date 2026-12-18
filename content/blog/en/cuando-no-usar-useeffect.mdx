@@ -44,6 +44,8 @@ function Cart({ items }: { items: Item[] }) {
 
 If the calculation is really expensive, measure it first and then wrap it in `useMemo`.
 
+<UseEffectVisualizer />
+
 ## Resetting state
 
 When a prop changes and you want the component to start fresh, change its `key`. React discards the component and creates a new one with clean state. You do not need an Effect to clear it by hand.

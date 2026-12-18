@@ -44,6 +44,8 @@ function Cart({ items }: { items: Item[] }) {
 
 Si el cálculo es costoso de verdad, mídelo primero y entonces envuélvelo en `useMemo`.
 
+<UseEffectVisualizer />
+
 ## Reiniciar estado
 
 Cuando cambia una prop y quieres que el componente empiece de cero, cambia su `key`. React descarta el componente y crea uno nuevo con el estado limpio. No hace falta un Effect que lo limpie a mano.
