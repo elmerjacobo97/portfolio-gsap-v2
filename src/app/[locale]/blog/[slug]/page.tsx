@@ -383,7 +383,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 						<NewsletterSignup dict={dict.newsletter} locale={locale} />
 					</div>
 
-					<aside className="border-rule bg-surface-inset mt-12 rounded-2xl border p-6 sm:p-8 lg:p-10">
+					<aside className="border-rule bg-surface-raised mt-12 rounded-2xl border p-6 sm:p-8 lg:p-10">
 						<h2 className="text-h2 u-wide">{dict.blog.ctaTitle}</h2>
 						<p className="text-body text-text-secondary mt-4 max-w-[58ch]">
 							{dict.blog.ctaBody}
