@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Download, FileText } from "lucide-react";
@@ -86,6 +87,7 @@ export default async function ResourceDetail({ params }: { params: Params }) {
 				<div className="col-span-12 lg:col-span-10 lg:col-start-2">
 					<TransitionLink
 						href={`/${locale}/resources`}
+						preferBack
 						className="u-label text-text-dim hover:text-accent inline-flex items-center gap-2 transition-colors duration-200"
 					>
 						<ArrowLeft aria-hidden size={14} strokeWidth={1.75} />
@@ -117,7 +119,13 @@ export default async function ResourceDetail({ params }: { params: Params }) {
 							) : null}
 						</div>
 
-						<h1 className="text-h1 u-wide mt-5">{title}</h1>
+						<ViewTransition
+							name={`resource-title-${resource.slug}`}
+							share="morph"
+							default="none"
+						>
+							<h1 className="text-h1 u-wide mt-5 w-fit">{title}</h1>
+						</ViewTransition>
 						<p className="text-lead text-text-secondary mt-4 max-w-[58ch]">
 							{description}
 						</p>

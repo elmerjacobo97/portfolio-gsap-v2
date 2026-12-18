@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -182,6 +183,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 				>
 					<TransitionLink
 						href={`/${locale}/blog`}
+						preferBack
 						className="u-label text-text-dim hover:text-accent inline-flex items-center gap-2 transition-colors duration-200"
 					>
 						<ArrowLeft aria-hidden size={14} strokeWidth={1.75} />
@@ -220,7 +222,13 @@ export default async function BlogArticle({ params }: { params: Params }) {
 							</ul>
 						) : null}
 
-						<h1 className="text-h1 u-wide mt-6">{post.title}</h1>
+						<ViewTransition
+							name={`post-title-${slug}`}
+							share="morph"
+							default="none"
+						>
+							<h1 className="text-h1 u-wide mt-6 w-fit">{post.title}</h1>
+						</ViewTransition>
 						<p className="text-lead text-text-secondary mt-6 max-w-[58ch]">
 							{post.description}
 						</p>

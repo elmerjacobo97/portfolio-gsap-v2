@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { BookOpen, Download, Eye, FileText } from "lucide-react";
 
 import { resourceCategory, type Resource } from "../data/resources";
@@ -78,12 +79,18 @@ export function ResourceCard({
 				</div>
 
 				<h3 className="text-h2 u-wide mt-4">
-					<TransitionLink
-						href={guideHref}
-						className="decoration-accent underline-offset-4 transition-colors duration-200 hover:text-accent hover:underline focus-visible:underline"
+					<ViewTransition
+						name={`resource-title-${resource.slug}`}
+						share="morph"
+						default="none"
 					>
-						{t(resource.title, locale)}
-					</TransitionLink>
+						<TransitionLink
+							href={guideHref}
+							className="decoration-accent inline-block w-fit underline-offset-4 transition-colors duration-200 hover:text-accent hover:underline focus-visible:underline"
+						>
+							{t(resource.title, locale)}
+						</TransitionLink>
+					</ViewTransition>
 				</h3>
 				<p className="text-body text-text-secondary mt-3 max-w-[58ch]">
 					{t(resource.description, locale)}

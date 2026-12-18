@@ -2,7 +2,7 @@
 
 ## Toolchain
 
-- This is one Next.js `16.2.12` App Router app. Use `pnpm`; `pnpm-lock.yaml` and `pnpm-workspace.yaml` are authoritative. `README.md` documents setup and the project structure.
+- This is one Next.js `16.5.1` App Router app. Use `pnpm`; `pnpm-lock.yaml` and `pnpm-workspace.yaml` are authoritative. `README.md` documents setup and the project structure.
 - Before changing Next.js APIs, read the matching guide under `node_modules/next/dist/docs/`; this project uses Next 16 conventions.
 - Run `pnpm dev` for local development at `http://localhost:3000`. Run `pnpm lint` and `pnpm exec tsc --noEmit` for focused checks; full verification is `pnpm lint && pnpm exec tsc --noEmit && pnpm build`.
 - There is no test script or automated test suite. Do not assume Jest, Vitest, or Playwright commands exist.
@@ -45,3 +45,21 @@
 Git workflow: direct
 Git host: github
 Base branch: main
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

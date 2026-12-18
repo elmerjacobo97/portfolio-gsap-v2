@@ -1,3 +1,5 @@
+import { ViewTransition } from "react";
+
 import type { BlogPostMeta } from "../services/posts";
 import { formatPostDate } from "../services/posts";
 import type { Locale } from "@/shared/i18n/config";
@@ -52,12 +54,18 @@ export function PostCard({
 
 			<div className="relative mt-5 flex flex-1 flex-col">
 				<h3 className="text-h2 u-wide">
-					<TransitionLink
-						href={href}
-						className="decoration-accent underline-offset-4 transition-colors duration-300 group-hover:text-accent hover:underline focus-visible:underline"
+					<ViewTransition
+						name={`post-title-${post.slug}`}
+						share="morph"
+						default="none"
 					>
-						{post.title}
-					</TransitionLink>
+						<TransitionLink
+							href={href}
+							className="decoration-accent inline-block w-fit underline-offset-4 transition-colors duration-300 group-hover:text-accent hover:underline focus-visible:underline"
+						>
+							{post.title}
+						</TransitionLink>
+					</ViewTransition>
 				</h3>
 				<div className="mt-3 flex flex-1 items-end justify-between gap-6">
 					<p className="text-body text-text-secondary line-clamp-3 max-w-[54ch] self-start">

@@ -483,10 +483,31 @@ html.light .post-body pre.shiki span {
 }
 
 /*
+ * Shared-element View Transitions (`<ViewTransition share="morph" />`).
+ * Uses the site's restrained easing curve with no blur or horizontal travel.
+ */
+::view-transition-group(.morph) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-motion);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: var(--ease-motion);
+}
+
+/*
  * Belt to MotionConfig reducedMotion="user": neutralizes CSS transitions and
  * marquee keyframes when the user prefers reduced motion.
  */
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {
