@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Antes de salir a producción: checklist · elmerjacobo.dev</title><link rel="stylesheet" href="cheatsheet.css"></head>
+<body class="roomy">
+<div class="page">
+  <header class="hero">
+    <div class="top"><span>[ Checklist · Lanzamiento · Español ]</span><span>elmerjacobo.dev</span></div>
+    <h1>Antes de salir a producción</h1>
+    <p>Qué comprobar antes de abrir tu sitio, API o aplicación al público, sin importar el stack que uses.</p>
+  </header>
+  <div class="cols">
+    <div class="col">
+      <section><h2><i>01</i>Dominio, DNS y HTTPS</h2>
+        <div class="row wide"><span class="key text">Certificado SSL activo</span><span>HTTPS funcionando sin avisos y redirección automática desde <code>http://</code></span></div>
+        <div class="row wide"><span class="key text">URL canónica única</span><span>Elige con o sin <code>www</code> y redirige la otra variante con <code>301</code> o <code>308</code></span></div>
+        <div class="row wide"><span class="key text">Correo autenticado</span><span>Registros <code>SPF</code>, <code>DKIM</code> y <code>DMARC</code> configurados si tu app envía correos transaccionales</span></div>
+      </section>
+      <section><h2><i>02</i>Entorno y secretos</h2>
+        <div class="row wide"><span class="key text">Llaves de producción</span><span>Ninguna clave de pruebas, sandbox ni URL de <code>localhost</code> en las variables del servidor</span></div>
+        <div class="row wide"><span class="key text">Modo debug apagado</span><span>Sin trazas completas, barras de depuración ni logs verbosos expuestos al usuario</span></div>
+        <div class="row wide"><span class="key text">Entornos separados</span><span>Staging y producción usan bases de datos, buckets y credenciales distintas</span></div>
+      </section>
+      <section><h2><i>03</i>Base de datos y backups</h2>
+        <div class="row wide"><span class="key text">Backups automáticos</span><span>Copias diarias activas con retención definida y restauración probada al menos una vez</span></div>
+        <div class="row wide"><span class="key text">Permisos mínimos</span><span>La aplicación conecta con un usuario limitado a sus tablas, no con el superusuario</span></div>
+        <div class="row wide"><span class="key text">Conexiones y migraciones</span><span>Pool de conexiones configurado y migraciones aplicadas antes o al arrancar sin bloqueos</span></div>
+      </section>
+    </div>
+    <div class="col">
+      <section><h2><i>04</i>Seguridad básica</h2>
+        <div class="row wide"><span class="key text">CORS restringido</span><span>Permite solo los orígenes reales de tu frontend; evita <code>*</code> en endpoints con sesión</span></div>
+        <div class="row wide"><span class="key text">Rate limit activo</span><span>Tope de peticiones en login, recuperación de clave, formularios y endpoints públicos</span></div>
+        <div class="row wide"><span class="key text">Cuentas de prueba borradas</span><span>Elimina usuarios ficticios, contraseñas temporales y datos semilla antes de abrir acceso</span></div>
+      </section>
+      <section><h2><i>05</i>Pagos e integraciones</h2>
+        <div class="row wide"><span class="key text">Pasarela en modo live</span><span>Llaves reales, webhook apuntando al dominio de producción y secreto del webhook actualizado</span></div>
+        <div class="row wide"><span class="key text">Prueba de punta a punta</span><span>Haz un cobro real de monto mínimo, comprueba el acceso del usuario y luego reembolsa</span></div>
+        <div class="row wide"><span class="key text">Correos en bandeja real</span><span>Envía un correo de registro o recibo a Gmail y Outlook; confirma que no cae en spam</span></div>
+        <div class="row wide"><span class="key text">Límites de gasto y cuotas</span><span>Define alertas de consumo en APIs externas, almacenamiento y proveedores de IA</span></div>
+      </section>
+      <section><h2><i>06</i>Observabilidad y alertas</h2>
+        <div class="row wide"><span class="key text">Rastreo de errores</span><span>Captura excepciones de backend y frontend con notificación inmediata a tu canal de equipo</span></div>
+        <div class="row wide"><span class="key text">Logs limpios y útiles</span><span>Registra IDs de petición y errores sin imprimir contraseñas, tokens ni tarjetas</span></div>
+        <div class="row wide"><span class="key text">Monitor de disponibilidad</span><span>Revisión automática cada minuto contra un endpoint <code>/health</code> que valide la base de datos</span></div>
+      </section>
+      <div class="tip">
+        <small>Señal de alerta</small>
+        <b>Un backup sin probar no es un backup</b>
+        <p>Restaurar una copia en un entorno aparte toma diez minutos. Descubrir que falla el día de un incidente cuesta mucho más.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Antes de salir a producción · Checklist</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 1 / 2</span></footer>
+</div>
+
+<div class="page">
+  <div class="strip"><span>[ Antes de salir a producción ]</span><span>elmerjacobo.dev</span></div>
+  <div class="cols">
+    <div class="col">
+      <section><h2><i>07</i>Rendimiento y experiencia</h2>
+        <div class="row wide"><span class="key text">Prueba en celular real</span><span>Abre la app en un teléfono con datos móviles; revisa carga inicial, formularios y scroll</span></div>
+        <div class="row wide"><span class="key text">Imágenes y caché</span><span>Imágenes comprimidas, compresión HTTP activa y cabeceras de caché en archivos estáticos</span></div>
+        <div class="row wide"><span class="key text">Páginas de error propias</span><span>Pantallas <code>404</code> y <code>500</code> limpias con salida clara hacia el inicio, sin errores crudos del servidor</span></div>
+        <div class="row wide"><span class="key text">Enlaces y flujos críticos</span><span>Recorre registro, inicio de sesión, formulario de contacto y cierre de sesión sin errores en consola</span></div>
+      </section>
+      <section><h2><i>08</i>SEO y metadatos</h2>
+        <div class="row wide"><span class="key text">Títulos y Open Graph</span><span>Comparte la URL en WhatsApp o LinkedIn para verificar título, descripción e imagen previa</span></div>
+        <div class="row wide"><span class="key text">robots.txt y sitemap</span><span>Producción permite indexar y expone <code>sitemap.xml</code>; staging bloquea buscadores con <code>noindex</code></span></div>
+        <div class="row wide"><span class="key text">Favicon y enlaces rotos</span><span>Icono visible en pestañas y móviles; sin rutas apuntando a staging ni imágenes faltantes</span></div>
+      </section>
+      <section><h2><i>09</i>Legal y soporte</h2>
+        <div class="row wide"><span class="key text">Privacidad y términos</span><span>Enlazados en el pie de página o registro si capturas datos personales o procesas pagos</span></div>
+        <div class="row wide"><span class="key text">Canal de soporte probado</span><span>El formulario o correo de contacto entrega mensajes reales a alguien que responde</span></div>
+        <div class="row wide"><span class="key text">Accesos documentados</span><span>Dominio, hosting y base de datos registrados a nombre del dueño del proyecto con <code>2FA</code></span></div>
+      </section>
+    </div>
+    <div class="col">
+      <section><h2><i>10</i>Comprobaciones desde terminal</h2>
+        <div class="row wide"><span class="key">curl -I https://tudominio.com</span><span>Confirma <code>200</code> o redirección limpia, HTTPS y cabeceras de seguridad</span></div>
+        <div class="row wide"><span class="key">curl -s https://tudominio.com/robots.txt</span><span>Verifica que producción no esté bloqueando buscadores por error</span></div>
+        <div class="row wide"><span class="key">curl -s https://tudominio.com/health</span><span>Comprueba que el servicio responde y la conexión a datos está viva</span></div>
+        <div class="row wide"><span class="key">git tag -a v1.0.0 -m "launch"</span><span>Marca la versión exacta que salió para poder volver atrás sin adivinar</span></div>
+      </section>
+      <section><h2><i>11</i>Plan de vuelta atrás (rollback)</h2>
+        <div class="row wide"><span class="key text">Versión anterior lista</span><span>Asegúrate de poder revertir el despliegue en menos de cinco minutos si algo falla</span></div>
+        <div class="row wide"><span class="key text">Ventana de vigilancia</span><span>Revisa logs, errores y colas durante la primera hora tras publicar y al día siguiente</span></div>
+      </section>
+      <section><h2><i>12</i>Flujo el día del lanzamiento</h2>
+        <div class="step"><i>1</i><div><b>Confirma entorno y modo live</b><div class="keys"><span class="key">variables</span><span class="key">SSL</span><span class="key">pagos</span><span class="key">correos</span></div></div></div>
+        <div class="step"><i>2</i><div><b>Respalda antes de migrar</b><div class="keys"><span class="key">backup</span><span class="key">migración</span><span class="key">git tag</span></div></div></div>
+        <div class="step"><i>3</i><div><b>Despliega y prueba como usuario</b><div class="keys"><span class="key">registro</span><span class="key">pago</span><span class="key">celular</span></div></div></div>
+        <div class="step"><i>4</i><div><b>Vigila alertas y logs</b><div class="keys"><span class="key">/health</span><span class="key">errores</span><span class="key">uptime</span></div></div></div>
+      </section>
+      <div class="tip">
+        <small>Regla de oro</small>
+        <b>Lanza cuando puedas responder</b>
+        <p>Evita publicar un viernes por la tarde o justo antes de desconectarte. Las primeras horas son las que sacan a la luz casi todos los fallos.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Antes de salir a producción · Checklist</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 2 / 2</span></footer>
+</div>
+</body></html>

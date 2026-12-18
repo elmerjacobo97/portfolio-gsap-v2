@@ -1,8 +1,12 @@
-import type { Localized } from "@/shared/i18n/t";
+import type { Locale } from "@/shared/i18n/config";
+import { t, type Localized } from "@/shared/i18n/t";
+
+export type ResourceKind = "checklist" | "cheatsheet";
 
 export type Resource = {
 	slug: string;
-	category: string;
+	kind: ResourceKind;
+	category: string | Localized;
 	title: Localized;
 	description: Localized;
 	tags: readonly string[];
@@ -12,9 +16,50 @@ export type Resource = {
 	pages: number;
 };
 
+export function resourceCategory(resource: Resource, locale: Locale): string {
+	return typeof resource.category === "string"
+		? resource.category
+		: t(resource.category, locale);
+}
+
 export const resources: readonly Resource[] = [
 	{
+		slug: "ai-code-review-checklist",
+		kind: "checklist",
+		category: { es: "Seguridad e IA", en: "Security & AI" },
+		title: {
+			es: "Auditar código hecho con IA: checklist",
+			en: "Auditing AI-generated code: checklist",
+		},
+		description: {
+			es: "Checklist agnóstica de stack para revisar código generado por IA antes de producción: secretos, permisos e IDOR, base de datos, webhooks, tests y un prompt de auditoría.",
+			en: "Stack-agnostic pre-production checklist for reviewing AI-generated code: secrets, auth and IDOR, database queries, webhooks, tests, and a ready-to-use audit prompt.",
+		},
+		tags: ["Security", "Code review", "AI Agents", "Checklist"],
+		file: "/resources/ai-code-review-checklist.pdf",
+		sizeKb: 260,
+		pages: 2,
+	},
+	{
+		slug: "production-launch-checklist",
+		kind: "checklist",
+		category: { es: "Producción", en: "Production" },
+		title: {
+			es: "Antes de salir a producción: checklist",
+			en: "Before going to production: checklist",
+		},
+		description: {
+			es: "Qué comprobar antes de abrir un sitio, API o app al público: DNS y HTTPS, secretos, backups probados, seguridad, pagos en modo live, alertas, SEO y plan de rollback.",
+			en: "What to verify before opening a website, API, or app to users: DNS and HTTPS, secrets, tested backups, security, live payments, alerts, SEO, and rollback plan.",
+		},
+		tags: ["Production", "Backups", "Security", "Checklist"],
+		file: "/resources/production-launch-checklist.pdf",
+		sizeKb: 222,
+		pages: 2,
+	},
+	{
 		slug: "claude-code-cheatsheet",
+		kind: "cheatsheet",
 		category: "Claude Code",
 		title: {
 			es: "Claude Code: guía de comandos",
@@ -31,6 +76,7 @@ export const resources: readonly Resource[] = [
 	},
 	{
 		slug: "opencode-cheatsheet",
+		kind: "cheatsheet",
 		category: "OpenCode",
 		title: {
 			es: "OpenCode: guía de comandos",
@@ -47,6 +93,7 @@ export const resources: readonly Resource[] = [
 	},
 	{
 		slug: "laravel-13-cheatsheet",
+		kind: "cheatsheet",
 		category: "Laravel",
 		title: {
 			es: "Laravel 13: guía rápida",
@@ -63,6 +110,7 @@ export const resources: readonly Resource[] = [
 	},
 	{
 		slug: "react-19-cheatsheet",
+		kind: "cheatsheet",
 		category: "React",
 		title: {
 			es: "React 19.3: guía rápida",
@@ -79,6 +127,7 @@ export const resources: readonly Resource[] = [
 	},
 	{
 		slug: "nextjs-16-cheatsheet",
+		kind: "cheatsheet",
 		category: "Next.js",
 		title: {
 			es: "Next.js 16.5: guía rápida",
@@ -95,6 +144,7 @@ export const resources: readonly Resource[] = [
 	},
 	{
 		slug: "tailwind-4-cheatsheet",
+		kind: "cheatsheet",
 		category: "Tailwind CSS",
 		title: {
 			es: "Tailwind CSS 4.3: guía rápida",
@@ -111,6 +161,7 @@ export const resources: readonly Resource[] = [
 	},
 	{
 		slug: "typescript-7-cheatsheet",
+		kind: "cheatsheet",
 		category: "TypeScript",
 		title: {
 			es: "TypeScript 7.0: guía rápida",
@@ -127,6 +178,7 @@ export const resources: readonly Resource[] = [
 	},
 	{
 		slug: "cmac-cheatsheet",
+		kind: "cheatsheet",
 		category: "cmac",
 		title: {
 			es: "cmac: libera espacio en tu Mac",
@@ -143,6 +195,7 @@ export const resources: readonly Resource[] = [
 	},
 	{
 		slug: "git-cheatsheet",
+		kind: "cheatsheet",
 		category: "Git",
 		title: {
 			es: "Git: cómo arreglar errores",
@@ -159,6 +212,7 @@ export const resources: readonly Resource[] = [
 	},
 	{
 		slug: "docker-cheatsheet",
+		kind: "cheatsheet",
 		category: "Docker",
 		title: {
 			es: "Docker: guía de comandos",
@@ -175,6 +229,7 @@ export const resources: readonly Resource[] = [
 	},
 	{
 		slug: "flutter-3-cheatsheet",
+		kind: "cheatsheet",
 		category: "Flutter",
 		title: {
 			es: "Flutter 3.50: guía rápida",

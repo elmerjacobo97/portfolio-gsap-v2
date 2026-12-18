@@ -186,12 +186,17 @@ const en = {
     copyHint: "Click any command to copy it",
     copiedLabel: "Copied",
     languageBadge: "In Spanish",
-    languageNotice: "Guide prose is in Spanish; commands and code snippets are universal.",
+    languageNotice: "This resource is written in Spanish; commands and code snippets are universal.",
     ogAlt: "PDF guides and cheatsheets by Elmer Jacobo: Claude Code, React, Next.js, Laravel, and more",
     searchLabel: "Search resources",
     searchPlaceholder: "Title, technology, or tag...",
     clearSearch: "Clear search",
     noResults: "No resources match that search.",
+    allKindsLabel: "All",
+    kindLabels: {
+      checklist: "Checklists",
+      cheatsheet: "Cheatsheets",
+    },
   },
 
   testimonials: {

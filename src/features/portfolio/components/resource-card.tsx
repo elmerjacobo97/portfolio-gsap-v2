@@ -1,6 +1,6 @@
 import { BookOpen, Download, Eye, FileText } from "lucide-react";
 
-import type { Resource } from "../data/resources";
+import { resourceCategory, type Resource } from "../data/resources";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import type { Locale } from "@/shared/i18n/config";
 import { t } from "@/shared/i18n/t";
@@ -14,10 +14,8 @@ const ICON_PROPS = {
 	strokeWidth: 1.75,
 } as const;
 
-// Shared by every action. Full-width stacked list from `md`; 2-column grid on mobile.
-const actionClasses =
-	"u-meta inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-3 whitespace-nowrap transition-[scale,transform,background-color,color,border-color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99] md:w-full md:justify-start md:px-4";
-const labelClasses = "";
+const baseActionClasses =
+	"u-meta inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-3 whitespace-nowrap transition-[scale,transform,background-color,color,border-color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99]";
 
 export function ResourceCard({
 	resource,
@@ -25,19 +23,28 @@ export function ResourceCard({
 	index,
 	dict,
 	onPreview,
+	layout = "list",
 }: {
 	resource: Resource;
 	locale: Locale;
 	index: number;
 	dict: Dictionary["resources"];
 	onPreview: (resource: Resource) => void;
+	layout?: "list" | "grid";
 }) {
+	const isGrid = layout === "grid";
+	const actionClasses = isGrid
+		? baseActionClasses
+		: `${baseActionClasses} md:w-full md:justify-start md:px-4`;
+
+	const category = resourceCategory(resource, locale);
 	const guideHref = `/${locale}/resources/${resource.slug}`;
 	const downloadHref = `/downloads/${resource.file.split("/").pop()}`;
 	const searchText = [
 		t(resource.title, locale),
 		t(resource.description, locale),
-		resource.category,
+		category,
+		resource.kind,
 		resource.slug,
 		...resource.tags,
 	]
@@ -46,10 +53,15 @@ export function ResourceCard({
 
 	return (
 		<article
-			className="resource-item surface-sheen surface-sheen-hover border-rule bg-surface-inset hover:border-rule-strong relative grid gap-6 overflow-hidden rounded-2xl border p-6 transition-colors duration-250 sm:p-8 md:grid-cols-[minmax(0,1fr)_15rem] md:gap-0 lg:grid-cols-[minmax(0,1fr)_17rem]"
+			className={
+				isGrid
+					? "resource-item surface-sheen surface-sheen-hover border-rule bg-surface-inset hover:border-rule-strong relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-2xl border p-6 transition-colors duration-250 [&[hidden]]:hidden"
+					: "resource-item surface-sheen surface-sheen-hover border-rule bg-surface-inset hover:border-rule-strong relative grid gap-6 overflow-hidden rounded-2xl border p-6 transition-colors duration-250 sm:p-8 md:grid-cols-[minmax(0,1fr)_15rem] md:gap-0 lg:grid-cols-[minmax(0,1fr)_17rem] [&[hidden]]:hidden"
+			}
 			data-resource-search={searchText}
+			data-resource-kind={resource.kind}
 		>
-			<div className="min-w-0 md:pr-8 lg:pr-10">
+			<div className={isGrid ? "min-w-0" : "min-w-0 md:pr-8 lg:pr-10"}>
 				<div className="u-label flex flex-wrap items-center gap-x-3 gap-y-2">
 					<span data-resource-number className="u-meta text-accent tabular-nums">
 						{String(index + 1).padStart(2, "0")}
@@ -57,7 +69,7 @@ export function ResourceCard({
 					<span aria-hidden className="text-outline">
 						/
 					</span>
-					<span className="text-accent">{resource.category}</span>
+					<span className="text-accent">{category}</span>
 					{dict.languageBadge ? (
 						<span className="border-rule-strong bg-surface text-text-dim rounded-md border px-2 py-0.5">
 							{dict.languageBadge}
@@ -88,17 +100,29 @@ export function ResourceCard({
 				</ul>
 			</div>
 
-			<div className="border-rule flex flex-col gap-4 border-t pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8 lg:pl-10">
+			<div
+				className={
+					isGrid
+						? "border-rule flex flex-col gap-4 border-t pt-5"
+						: "border-rule flex flex-col gap-4 border-t pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8 lg:pl-10"
+				}
+			>
 				<p className="u-label text-text-dim flex items-center gap-2">
 					<FileText {...ICON_PROPS} size={14} />
 					{dict.formatLabel} · {resource.sizeKb} KB · {resource.pages}{" "}
 					{dict.pagesUnit}
 				</p>
 
-				<div className="grid grid-cols-2 gap-2 md:flex md:flex-col md:gap-2.5">
+				<div
+					className={
+						isGrid
+							? "grid grid-cols-2 gap-2"
+							: "grid grid-cols-2 gap-2 md:flex md:flex-col md:gap-2.5"
+					}
+				>
 					<TransitionLink
 						href={guideHref}
-						className={`${actionClasses} bg-accent-fill !text-on-accent hover:bg-accent-fill/90 col-span-2 md:col-auto`}
+						className={`${actionClasses} bg-accent-fill !text-on-accent hover:bg-accent-fill/90 ${isGrid ? "col-span-2" : "col-span-2 md:col-auto"}`}
 					>
 						<BookOpen {...ICON_PROPS} />
 						<span>{dict.readGuideLabel}</span>
@@ -107,10 +131,10 @@ export function ResourceCard({
 					<button
 						type="button"
 						onClick={() => onPreview(resource)}
-						className={`${actionClasses} border-rule-strong text-text hover:border-accent hover:text-accent cursor-pointer border max-md:hidden`}
+						className={`${actionClasses} border-rule-strong text-text hover:border-accent hover:text-accent cursor-pointer border max-md:hidden ${isGrid ? "col-span-2" : ""}`}
 					>
 						<Eye {...ICON_PROPS} />
-						<span className={labelClasses}>{dict.previewLabel}</span>
+						<span>{dict.previewLabel}</span>
 					</button>
 					<ArrowLink
 						href={resource.file}
@@ -119,9 +143,11 @@ export function ResourceCard({
 						analyticsSource={resource.slug}
 						className={`${actionClasses} border-rule-strong text-text hover:border-accent hover:text-accent border`}
 					>
-						<span className={labelClasses}>
+						<span>
 							{dict.openLabel}
-							<span className="max-md:hidden"> {dict.formatLabel}</span>
+							{!isGrid ? (
+								<span className="max-md:hidden"> {dict.formatLabel}</span>
+							) : null}
 						</span>
 					</ArrowLink>
 					<a
@@ -132,9 +158,11 @@ export function ResourceCard({
 						className={`${actionClasses} border-rule-strong text-text hover:border-accent hover:text-accent border`}
 					>
 						<Download {...ICON_PROPS} />
-						<span className={labelClasses}>
+						<span>
 							{dict.downloadLabel}
-							<span className="max-md:hidden"> {dict.formatLabel}</span>
+							{!isGrid ? (
+								<span className="max-md:hidden"> {dict.formatLabel}</span>
+							) : null}
 						</span>
 					</a>
 				</div>

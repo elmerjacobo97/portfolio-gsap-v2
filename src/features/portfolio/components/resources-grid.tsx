@@ -26,10 +26,12 @@ export function ResourcesGrid({
 	resources,
 	locale,
 	dict,
+	layout = "list",
 }: {
 	resources: readonly Resource[];
 	locale: Locale;
 	dict: Dictionary["resources"];
+	layout?: "list" | "grid";
 }) {
 	const dialogRef = useRef<HTMLDialogElement>(null);
 	const [active, setActive] = useState<Resource | null>(null);
@@ -38,7 +40,14 @@ export function ResourcesGrid({
 
 	return (
 		<>
-			<Reveal tall className="resource-list space-y-5">
+			<Reveal
+				tall
+				className={
+					layout === "grid"
+						? "resource-list grid grid-cols-1 gap-5 md:grid-cols-2"
+						: "resource-list space-y-5"
+				}
+			>
 				{resources.map((resource, index) => (
 					<ResourceCard
 						key={resource.slug}
@@ -47,6 +56,7 @@ export function ResourcesGrid({
 						index={index}
 						dict={dict}
 						onPreview={setActive}
+						layout={layout}
 					/>
 				))}
 			</Reveal>

@@ -7,7 +7,7 @@ import { getDictionary } from "@/shared/i18n/get-dictionary";
 import { t } from "@/shared/i18n/t";
 import { buildAlternates } from "@/shared/lib/seo";
 import { site } from "@/shared/lib/site";
-import { resources } from "@/features/portfolio/data/resources";
+import { resourceCategory, resources } from "@/features/portfolio/data/resources";
 import { getCheatsheetHtml } from "@/features/portfolio/services/cheatsheets";
 import { InteractiveCheatsheet } from "@/features/portfolio/components/interactive-cheatsheet";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
@@ -94,7 +94,9 @@ export default async function ResourceDetail({ params }: { params: Params }) {
 
 					<header className="border-rule mt-10 border-b pb-8">
 						<div className="u-label text-text-dim flex flex-wrap items-center gap-x-3 gap-y-2">
-							<span className="text-accent">{resource.category}</span>
+							<span className="text-accent">
+								{resourceCategory(resource, locale)}
+							</span>
 							<span aria-hidden className="text-outline">
 								/
 							</span>

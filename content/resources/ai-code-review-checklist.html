@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Auditar código hecho con IA: checklist · elmerjacobo.dev</title><link rel="stylesheet" href="cheatsheet.css"></head>
+<body class="roomy">
+<div class="page">
+  <header class="hero">
+    <div class="top"><span>[ Checklist · Producción · Español ]</span><span>elmerjacobo.dev</span></div>
+    <h1>Auditar código hecho con IA</h1>
+    <p>Qué revisar antes de subir a producción código generado por un agente, en cualquier lenguaje o framework.</p>
+  </header>
+  <div class="cols">
+    <div class="col">
+      <section><h2><i>01</i>Secretos y configuración</h2>
+        <div class="row wide"><span class="key text">Credenciales en el código</span><span>Ninguna API key, contraseña ni token escrito fijo; todo sale de variables de entorno</span></div>
+        <div class="row wide"><span class="key text">Frontera cliente / servidor</span><span>Confirma que ninguna clave privada ni cliente privilegiado termine en el bundle del navegador o la app</span></div>
+        <div class="row wide"><span class="key text">Archivos .env y secretos</span><span>Fuera de git, en <code>.gitignore</code> y excluidos de lectura automática por tu agente</span></div>
+        <div class="row wide"><span class="key text">Logs y mensajes de error</span><span>No devuelvas stack traces, consultas SQL ni mensajes internos de la base al cliente</span></div>
+      </section>
+      <section><h2><i>02</i>Autenticación y permisos reales</h2>
+        <div class="row wide"><span class="key text">Sesión en el servidor</span><span>Cada endpoint o mutación verifica la sesión por su cuenta; ocultar botones en la UI no es seguridad</span></div>
+        <div class="row wide"><span class="key text">Forma y dueño (anti-IDOR)</span><span>Valida el schema del input y comprueba que el recurso pertenece al usuario autenticado</span></div>
+        <div class="row wide"><span class="key text">Respuestas mínimas</span><span>Devuelve solo los campos que la pantalla usa; nunca el registro completo con hashes o metadatos internos</span></div>
+        <div class="row wide"><span class="key text">Prueba sin la interfaz</span><span>Repite la petición con <code>curl</code> cambiando el ID por uno ajeno; debe responder <code>401</code> o <code>403</code></span></div>
+      </section>
+      <section><h2><i>03</i>Base de datos y consultas</h2>
+        <div class="row wide"><span class="key text">Consultas parametrizadas</span><span>Cero concatenación de strings en SQL o filtros; usa parámetros preparados o tu ORM</span></div>
+        <div class="row wide"><span class="key text">N+1 y escaneos completos</span><span>Revisa que no haya queries dentro de un bucle y mide consultas críticas con el plan de ejecución</span></div>
+        <div class="row wide"><span class="key text">Transacciones</span><span>Si una operación escribe en varias tablas o descuenta saldo, envuélvela en una transacción</span></div>
+        <div class="row wide"><span class="key text">Migraciones reversibles</span><span>Comprueba que el cambio de esquema no bloquee tablas grandes ni rompa versiones en curso</span></div>
+      </section>
+    </div>
+    <div class="col">
+      <section><h2><i>04</i>Integraciones, pagos y webhooks</h2>
+        <div class="row wide"><span class="key text">Firma sobre body crudo</span><span>Verifica la firma criptográfica del webhook con los bytes originales, antes de parsear el JSON</span></div>
+        <div class="row wide"><span class="key text">Responder rápido</span><span>Registra el evento, devuelve <code>200</code> y ejecuta el trabajo pesado de forma asíncrona o en cola</span></div>
+        <div class="row wide"><span class="key text">Idempotencia</span><span>Guarda el ID del evento con restricción única para que un reintento no duplique cobros ni accesos</span></div>
+        <div class="row wide"><span class="key text">Timeouts y reintentos</span><span>Toda llamada HTTP a un servicio externo debe tener timeout explícito y manejo de fallo</span></div>
+      </section>
+      <section><h2><i>05</i>Fallos típicos de código con IA</h2>
+        <div class="row wide"><span class="key text">APIs o flags inventados</span><span>Verifica en documentación oficial los métodos, opciones y versiones que el modelo asumió</span></div>
+        <div class="row wide"><span class="key text">catch vacío o genérico</span><span>Bloques <code>try/catch</code> que devuelven <code>null</code> u ocultan errores reales en producción</span></div>
+        <div class="row wide"><span class="key text">Atajos de tipos y linter</span><span>Casts forzados, tipos <code>any</code> o comentarios que desactivan reglas en vez de corregir el fallo</span></div>
+        <div class="row wide"><span class="key text">Dependencias innecesarias</span><span>Comprueba que el agente no instaló una librería pesada para algo que el lenguaje ya trae</span></div>
+        <div class="row wide"><span class="key text">Sobreingeniería</span><span>Elimina wrappers, fábricas o abstracciones creadas para una sola llamada que nadie pidió</span></div>
+      </section>
+      <div class="tip">
+        <small>Señal de alerta</small>
+        <b>Si no puedes explicar una función, no la subas</b>
+        <p>El agente escribe rápido, pero el responsable en producción eres tú. Lee cada diff como si lo hubiera enviado un tercero.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Auditar código hecho con IA · Checklist</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 1 / 2</span></footer>
+</div>
+
+<div class="page">
+  <div class="strip"><span>[ Auditar código hecho con IA ]</span><span>elmerjacobo.dev</span></div>
+  <div class="cols">
+    <div class="col">
+      <section><h2><i>06</i>Límites, bordes y rendimiento</h2>
+        <div class="row wide"><span class="key text">Rate limit en endpoints caros</span><span>Formularios públicos, envío de correos, llamadas a modelos de IA y operaciones en lote</span></div>
+        <div class="row wide"><span class="key text">Tamaño de payloads y archivos</span><span>Pon tope explícito al peso de requests, uploads y páginas de resultados</span></div>
+        <div class="row wide"><span class="key text">Fuera del camino feliz</span><span>Revisa estados de carga, error de red, lista vacía y doble clic en botones de pago o envío</span></div>
+        <div class="row wide"><span class="key text">Condiciones de carrera</span><span>Comprueba qué pasa si llegan dos peticiones seguidas del mismo usuario o una respuesta lenta pisa otra</span></div>
+      </section>
+      <section><h2><i>07</i>Tests y verificación real</h2>
+        <div class="row wide"><span class="key text">Tests que solo prueban mocks</span><span>Una suite en verde no garantiza nada si mockeó la validación, el permiso o la consulta real</span></div>
+        <div class="row wide"><span class="key text">Aserciones debilitadas</span><span>Revisa que el agente no haya relajado o borrado un test existente para hacerlo pasar</span></div>
+        <div class="row wide"><span class="key text">Casos límite cubiertos</span><span>Prueba al menos un caso hostil: sin sesión, recurso ajeno, input vacío y evento duplicado</span></div>
+      </section>
+      <section><h2><i>08</i>Revisión rápida en tu terminal</h2>
+        <div class="row wide"><span class="key">git diff --stat main...HEAD</span><span>Verifica qué archivos entraron y si se coló código o paquetes fuera de alcance</span></div>
+        <div class="row wide"><span class="key">git diff main...HEAD</span><span>Lee los cambios reales antes de confiar en el resumen que escribió el agente</span></div>
+        <div class="row wide"><span class="key">rg -n "TODO|FIXME|@ts-ignore|any"</span><span>Detecta atajos, deuda temporal o silencios del compilador</span></div>
+        <div class="row wide"><span class="key">rg -n "SECRET|KEY|TOKEN|PASSWORD"</span><span>Confirma que no quedó ningún secreto escrito en el diff</span></div>
+      </section>
+    </div>
+    <div class="col">
+      <section><h2><i>09</i>Prompt de auditoría para cualquier agente</h2>
+        <p class="fine">Pega esto en tu agente de código antes de abrir un PR o hacer merge:</p>
+        <pre>Revisa <i>git diff main...HEAD</i> buscando solo
+problemas reales antes de producción:
+1. Secretos expuestos o datos sensibles
+   en respuestas y logs.
+2. Endpoints sin autenticación o sin
+   validar dueño del recurso (IDOR).
+3. Consultas N+1, SQL sin parametrizar
+   o falta de transacciones.
+4. Webhooks sin firma raw, idempotencia
+   o timeouts en llamadas externas.
+5. catch vacíos, APIs inventadas, atajos
+   de tipos o tests que solo prueban mocks.
+
+Reporta únicamente hallazgos confirmados
+con <i>archivo:línea</i>, riesgo y corrección.</pre>
+      </section>
+      <section><h2><i>10</i>Flujo antes de merge</h2>
+        <div class="step"><i>1</i><div><b>Inspecciona el alcance del diff</b><div class="keys"><span class="key">git diff --stat</span><span class="key">git diff</span></div></div></div>
+        <div class="step"><i>2</i><div><b>Corre las verificaciones del proyecto</b><div class="keys"><span class="key">lint</span><span class="key">tipos</span><span class="key">tests</span><span class="key">build</span></div></div></div>
+        <div class="step"><i>3</i><div><b>Pasa el prompt de auditoría</b><div class="keys"><span class="key">secretos</span><span class="key">auth</span><span class="key">datos</span><span class="key">bordes</span></div></div></div>
+        <div class="step"><i>4</i><div><b>Prueba un caso hostil en local</b><div class="keys"><span class="key">sin sesión</span><span class="key">ID ajeno</span><span class="key">reintento</span></div></div></div>
+      </section>
+      <div class="tip">
+        <small>Regla de oro</small>
+        <b>Preferencias al prompt, límites a las herramientas</b>
+        <p>Si una regla no admite excepciones, hazla cumplir con linter, CI, permisos o hooks del entorno, no solo con una nota en el prompt.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Auditar código hecho con IA · Checklist</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 2 / 2</span></footer>
+</div>
+</body></html>

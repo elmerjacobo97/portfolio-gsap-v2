@@ -80,11 +80,14 @@ export default async function ResourcesIndex({
 						placeholder={dict.resources.searchPlaceholder}
 						clearLabel={dict.resources.clearSearch}
 						noResults={dict.resources.noResults}
+						allKindsLabel={dict.resources.allKindsLabel}
+						kindLabels={dict.resources.kindLabels}
 					>
 						<ResourcesGrid
 							resources={resources}
 							locale={locale}
 							dict={dict.resources}
+							layout="grid"
 						/>
 					</ResourceSearch>
 				</div>

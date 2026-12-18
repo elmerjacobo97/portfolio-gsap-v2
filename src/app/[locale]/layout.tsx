@@ -11,7 +11,7 @@ import { t } from "@/shared/i18n/t";
 import { site } from "@/shared/lib/site";
 import { getPosts } from "@/features/blog/services/posts";
 import { projects } from "@/features/portfolio/data/projects";
-import { resources } from "@/features/portfolio/data/resources";
+import { resourceCategory, resources } from "@/features/portfolio/data/resources";
 import {
 	CommandPalette,
 	type CommandPaletteItem,
@@ -134,7 +134,7 @@ export default async function RootLayout({
 			id: `res-${resource.slug}`,
 			group: "resources" as const,
 			title: t(resource.title, locale),
-			subtitle: resource.category,
+			subtitle: resourceCategory(resource, locale),
 			keywords: [...resource.tags, resource.slug].join(" "),
 			href: `/${locale}/resources/${resource.slug}`,
 		})),

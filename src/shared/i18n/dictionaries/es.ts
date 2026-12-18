@@ -190,6 +190,11 @@ const es = {
     searchPlaceholder: "Título, tecnología o etiqueta...",
     clearSearch: "Limpiar búsqueda",
     noResults: "No encontré recursos con esa búsqueda.",
+    allKindsLabel: "Todos",
+    kindLabels: {
+      checklist: "Checklists",
+      cheatsheet: "Cheatsheets",
+    },
   },
 
   testimonials: {
