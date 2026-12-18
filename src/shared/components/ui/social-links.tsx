@@ -21,7 +21,7 @@ export function SocialLinks({
   source,
   className,
 }: {
-  source: 'footer'
+  source: 'footer' | 'blog-article'
   className?: string
 }) {
   return (

@@ -19,6 +19,13 @@ export const site = {
 		es: process.env.NEXT_PUBLIC_CAL_LINK ?? "elmer-jacobo-ck9x20/30min",
 		en: process.env.NEXT_PUBLIC_CAL_LINK_EN ?? "elmer-jacobo-ck9x20/30min-en",
 	},
+	/** Blog comments live in GitHub Discussions; ids come from https://giscus.app. */
+	giscus: {
+		repo: "elmerjacobo97/portfolio-gsap-v2",
+		repoId: process.env.NEXT_PUBLIC_GISCUS_REPO_ID ?? "",
+		category: process.env.NEXT_PUBLIC_GISCUS_CATEGORY ?? "Announcements",
+		categoryId: process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID ?? "",
+	},
 	social: [
 		{ label: "LinkedIn", href: "https://linkedin.com/in/elmerjacobo97" },
 		{ label: "GitHub", href: "https://github.com/elmerjacobo97" },

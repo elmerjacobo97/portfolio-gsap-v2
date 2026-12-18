@@ -43,6 +43,9 @@ export function BlogSearch({
 	allLabel,
 	rssHref,
 	rssLabel,
+	totalCount,
+	pageSize,
+	loadMoreLabel,
 }: {
 	children: React.ReactNode;
 	label: string;
@@ -53,10 +56,14 @@ export function BlogSearch({
 	allLabel: string;
 	rssHref: string;
 	rssLabel: string;
+	totalCount: number;
+	pageSize: number;
+	loadMoreLabel: string;
 }) {
 	const rootRef = useRef<HTMLDivElement>(null);
 	const [query, setQuery] = useState("");
 	const [category, setCategory] = useState("");
+	const [limit, setLimit] = useState(pageSize);
 
 	useEffect(() => {
 		const applyFromUrl = () => {
@@ -88,6 +95,11 @@ export function BlogSearch({
 		const cards = Array.from(
 			root.querySelectorAll<HTMLElement>("[data-post-search]"),
 		);
+		// Pagination only applies to the unfiltered list: a search or category
+		// should always show every match.
+		const isFiltering = Boolean(normalizedQuery || category);
+		const cap = isFiltering ? Number.POSITIVE_INFINITY : limit;
+		let matched = 0;
 		let visible = 0;
 
 		for (const card of cards) {
@@ -97,9 +109,11 @@ export function BlogSearch({
 					normalizeText(card.dataset.postSearch ?? "").includes(
 						normalizedQuery,
 					));
-			card.hidden = !matches;
-			card.setAttribute("aria-hidden", String(!matches));
-			if (!matches) continue;
+			if (matches) matched += 1;
+			const shown = matches && matched <= cap;
+			card.hidden = !shown;
+			card.setAttribute("aria-hidden", String(!shown));
+			if (!shown) continue;
 
 			// Re-pack the editorial grid so hidden posts leave no gaps.
 			card.classList.remove(...PLACEMENTS);
@@ -113,8 +127,11 @@ export function BlogSearch({
 		const noResultsMessage = root.querySelector<HTMLElement>(
 			"[data-no-results]",
 		);
-		if (noResultsMessage) noResultsMessage.hidden = visible > 0;
-	}, [query, category]);
+		if (noResultsMessage) noResultsMessage.hidden = matched > 0;
+
+		const loadMore = root.querySelector<HTMLElement>("[data-load-more]");
+		if (loadMore) loadMore.hidden = matched <= cap;
+	}, [query, category, limit]);
 
 	return (
 		<div ref={rootRef}>
@@ -184,6 +201,20 @@ export function BlogSearch({
 			</div>
 
 			{children}
+
+			<div
+				data-load-more
+				hidden={totalCount <= pageSize}
+				className="grid-page mt-12 md:mt-16"
+			>
+				<button
+					type="button"
+					onClick={() => setLimit((current) => current + pageSize)}
+					className="u-meta border-rule-strong text-text hover:border-accent hover:text-accent col-span-12 inline-flex min-h-11 items-center justify-center justify-self-start rounded-lg border px-4 py-3 transition-colors duration-200 lg:col-span-10 lg:col-start-2"
+				>
+					{loadMoreLabel}
+				</button>
+			</div>
 
 			<p
 				data-no-results

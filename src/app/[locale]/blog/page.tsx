@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { getDictionary } from "@/shared/i18n/get-dictionary";
 import { hasLocale, localeTag } from "@/shared/i18n/config";
+import { POSTS_PER_PAGE } from "@/features/blog/data/engagement";
 import { getPosts } from "@/features/blog/services/posts";
 import { buildAlternates } from "@/shared/lib/seo";
 import { site } from "@/shared/lib/site";
@@ -98,6 +99,9 @@ export default async function BlogIndex({
 					allLabel={dict.blog.allCategories}
 					rssHref={`/${locale}/rss.xml`}
 					rssLabel={dict.blog.rssLabel}
+					totalCount={posts.length}
+					pageSize={POSTS_PER_PAGE}
+					loadMoreLabel={dict.blog.loadMore}
 				>
 					<PostList>
 						{posts.map((post, i) => (
@@ -108,6 +112,7 @@ export default async function BlogIndex({
 								index={i}
 								readLabel={dict.blog.readPost}
 								readingUnit={dict.blog.readingUnit}
+								hidden={i >= POSTS_PER_PAGE}
 							/>
 						))}
 					</PostList>

@@ -6,6 +6,8 @@ export const ANALYTICS_EVENTS = [
   'tiktok_click',
   'project_view',
   'post_view',
+  'post_reaction',
+  'post_share',
   'contact_submit',
   'contact_cta_click',
   'resource_view',

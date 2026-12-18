@@ -25,6 +25,12 @@ import { buildAlternates } from "@/shared/lib/seo";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
 import { createMdxComponents } from "@/features/blog/components/mdx-components";
+import { AuthorBox } from "@/features/blog/components/author-box";
+import { PostComments } from "@/features/blog/components/post-comments";
+import { ShareButtons } from "@/features/blog/components/share-buttons";
+import { PostStatsProvider } from "@/features/blog/components/post-stats-provider";
+import { PostViews } from "@/features/blog/components/post-views";
+import { Reactions } from "@/features/blog/components/reactions";
 import {
 	DesktopTableOfContents,
 	MobileTableOfContents,
@@ -131,6 +137,11 @@ export default async function BlogArticle({ params }: { params: Params }) {
 	});
 
 	const isoDate = post.date.toISOString();
+	const updatedAt =
+		post.updated && post.updated.getTime() !== post.date.getTime()
+			? post.updated
+			: null;
+	const articleUrl = new URL(`/${locale}/blog/${slug}`, site.url).toString();
 	const tags = post.tags.filter(
 		(tag) => tag.toLowerCase() !== post.category?.toLowerCase(),
 	);
@@ -174,6 +185,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 					hasToc ? "grid-page pt-10 md:pt-14 lg:pt-0" : "grid-page"
 				}
 			>
+				<PostStatsProvider slug={slug}>
 				<div
 					className={
 						hasToc
@@ -200,12 +212,30 @@ export default async function BlogArticle({ params }: { params: Params }) {
 							<time dateTime={isoDate} className="u-meta text-accent">
 								{formatPostDate(post.date, locale)}
 							</time>
+							{updatedAt ? (
+								<>
+									<span aria-hidden className="u-meta text-outline">
+										/
+									</span>
+									<span className="u-meta text-text-dim">
+										{dict.blog.updatedOn}{" "}
+										<time dateTime={updatedAt.toISOString()}>
+											{formatPostDate(updatedAt, locale)}
+										</time>
+									</span>
+								</>
+							) : null}
 							<span aria-hidden className="u-meta text-outline">
 								/
 							</span>
 							<span className="u-meta text-text-dim">
 								{post.readingMinutes} {dict.blog.readingUnit}
 							</span>
+							<PostViews
+								oneLabel={dict.blog.viewsOne}
+								manyLabel={dict.blog.viewsMany}
+								numberLocale={localeTag[locale]}
+							/>
 						</div>
 
 						{post.category || tags.length > 0 ? (
@@ -277,6 +307,36 @@ export default async function BlogArticle({ params }: { params: Params }) {
 						/>
 					</div>
 
+					<Reactions
+						title={dict.blog.reactionsTitle}
+						labels={dict.blog.reactionLabels}
+					/>
+
+					<ShareButtons
+						slug={slug}
+						url={articleUrl}
+						title={post.title}
+						labels={{
+							heading: dict.blog.shareTitle,
+							native: dict.blog.shareNative,
+							shareOn: dict.blog.shareOn,
+							copyLink: dict.blog.copyLink,
+							linkCopied: dict.blog.linkCopied,
+						}}
+					/>
+
+					<AuthorBox
+						title={dict.blog.authorTitle}
+						bio={dict.blog.authorBio}
+					/>
+
+					<PostComments
+						slug={slug}
+						locale={locale}
+						title={dict.blog.commentsTitle}
+						note={dict.blog.commentsNote}
+					/>
+
 					{relatedPosts.length > 0 ? (
 						<section
 							aria-labelledby="related-posts-heading"
@@ -334,6 +394,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 						</ArrowLink>
 					</aside>
 				</div>
+				</PostStatsProvider>
 
 				{hasToc ? (
 					<DesktopTableOfContents

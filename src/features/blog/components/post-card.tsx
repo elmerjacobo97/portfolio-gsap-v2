@@ -15,12 +15,15 @@ export function PostCard({
 	index,
 	readLabel,
 	readingUnit,
+	hidden,
 }: {
 	post: BlogPostMeta;
 	locale: Locale;
 	index: number;
 	readLabel: string;
 	readingUnit: string;
+	/** Pagination: still in the HTML for crawlers, revealed by "show more". */
+	hidden?: boolean;
 }) {
 	const href = `/${locale}/blog/${post.slug}`;
 	const tags = post.tags
@@ -29,6 +32,7 @@ export function PostCard({
 
 	return (
 		<article
+			hidden={hidden}
 			className={cn(
 				"post-card surface-sheen surface-sheen-hover group border-rule bg-surface-inset hover:border-accent relative flex flex-col overflow-hidden rounded-2xl border p-6 transition-colors duration-250 md:p-8",
 				"col-span-12",
