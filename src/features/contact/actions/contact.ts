@@ -7,6 +7,7 @@ import { z } from 'zod'
 import type { ContactState, ContactValues } from './contact-state'
 import { defaultLocale, hasLocale, type Locale } from '@/shared/i18n/config'
 import { getDictionary } from '@/shared/i18n/get-dictionary'
+import { getClientIp } from '@/shared/lib/rate-limit'
 import { rateLimit } from '../utils/rate-limit'
 
 const MIN_ELAPSED_MS = 3_000
@@ -57,13 +58,7 @@ export async function submitContact(
   // 3. Per-IP rate limit. `headers()` is safe here: a Server Action is a
   //    separate POST endpoint, not a render path, so it cannot opt the
   //    statically generated page into dynamic rendering.
-  //    Platform-set headers first: `x-forwarded-for` can be client-supplied.
-  const requestHeaders = await headers()
-  const ip =
-    requestHeaders.get('x-vercel-forwarded-for') ??
-    requestHeaders.get('x-real-ip') ??
-    requestHeaders.get('x-forwarded-for')?.split(',')[0]?.trim() ??
-    'unknown'
+  const ip = getClientIp(await headers())
   if (!rateLimit(ip).ok) {
     return { ok: false, formError: messages.rateLimit, values }
   }
