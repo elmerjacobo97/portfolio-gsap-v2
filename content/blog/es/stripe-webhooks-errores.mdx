@@ -135,4 +135,4 @@ Para saber cuánto tiempo tienes en producción: en live mode Stripe reintenta h
 3. Procesa después de responder y marca el estado.
 4. Prueba con `stripe listen` y `stripe events resend`.
 
-En Tarjetly, un SaaS B2B con suscripciones, los webhooks de Stripe son idempotentes por esta misma razón. Puedes verlo en la sección de proyectos.
+Empieza por el punto 4: manda `stripe events resend` a tu endpoint. Si la tabla cambia en el segundo envío, ya encontraste el bug.

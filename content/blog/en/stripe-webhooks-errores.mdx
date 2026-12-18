@@ -135,4 +135,4 @@ How long you have in production: in live mode Stripe retries for up to three day
 3. Process after responding and mark the status.
 4. Test with `stripe listen` and `stripe events resend`.
 
-In Tarjetly, a B2B SaaS with subscriptions, the Stripe webhooks are idempotent for this same reason. You can see it in the projects section.
+Start with point 4: run `stripe events resend` against your endpoint. If the table changes on the second delivery, you just found the bug.
