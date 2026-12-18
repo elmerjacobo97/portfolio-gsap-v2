@@ -126,6 +126,78 @@ export function EmailButton({ href, children }: { href: string; children: ReactN
   )
 }
 
+const footerLinkStyle: CSSProperties = {
+  color: EMAIL_COLORS.textDim,
+  textDecoration: 'underline',
+}
+
+type EmailFooterLink = { label: string; href: string }
+
+/**
+ * Footer for emails sent to the public: who sends it, where to find the
+ * author, and why the recipient is getting it. Internal notices keep the plain
+ * string footer.
+ */
+export function EmailFooter({
+  signature,
+  links,
+  reason,
+  children,
+}: {
+  signature: string
+  links: readonly EmailFooterLink[]
+  reason: string
+  children?: ReactNode
+}) {
+  return (
+    <>
+      <Text style={{ ...labelStyle, color: EMAIL_COLORS.text, lineHeight: 1.8 }}>{signature}</Text>
+      <Text style={{ ...labelStyle, lineHeight: 1.8 }}>
+        {links.map((link, index) => (
+          <span key={link.href}>
+            {index > 0 ? ' · ' : null}
+            <Link href={link.href} style={footerLinkStyle}>
+              {link.label}
+            </Link>
+          </span>
+        ))}
+      </Text>
+      <Text
+        style={{
+          color: EMAIL_COLORS.textDim,
+          fontFamily: EMAIL_BODY_FONT_STACK,
+          fontSize: 12,
+          lineHeight: 1.6,
+          margin: '12px 0 0',
+        }}
+      >
+        {reason}
+        {children ? <br /> : null}
+        {children}
+      </Text>
+    </>
+  )
+}
+
+/** Site, blog and social links shown in the public footer. */
+export function getEmailFooterLinks({
+  locale,
+  siteLabel,
+  blogLabel,
+}: {
+  locale: Locale
+  siteLabel: string
+  blogLabel: string
+}): EmailFooterLink[] {
+  return [
+    { label: siteLabel, href: site.url },
+    { label: blogLabel, href: new URL(`/${locale}/blog`, site.url).toString() },
+    ...site.social
+      .filter((network) => network.label !== 'TikTok')
+      .map((network) => ({ label: network.label, href: network.href })),
+  ]
+}
+
 export function EmailLayout({
   locale,
   eyebrow,
@@ -175,7 +247,11 @@ export function EmailLayout({
             {children}
           </Section>
           <Section style={{ padding: '16px 4px 0' }}>
-            <Text style={{ ...labelStyle, lineHeight: 1.8 }}>{footer}</Text>
+            {typeof footer === 'string' ? (
+              <Text style={{ ...labelStyle, lineHeight: 1.8 }}>{footer}</Text>
+            ) : (
+              footer
+            )}
           </Section>
         </Container>
       </Body>

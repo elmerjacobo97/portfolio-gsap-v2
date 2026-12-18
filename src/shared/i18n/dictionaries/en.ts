@@ -359,7 +359,14 @@ const en = {
       confirmButton: "Confirm subscription",
       ignoreNote:
         "If this was not you, ignore this email and you will not be subscribed.",
-      footer: "Sent from elmerjacobo.dev",
+      footerRole: "Full-stack developer · Trujillo, Peru",
+      footerReasonPost:
+        "You are receiving this email because you subscribed to new articles from the elmerjacobo.dev blog.",
+      footerReasonConfirm:
+        "We sent this email to the address you entered in the elmerjacobo.dev subscription form.",
+      footerSiteLink: "Website",
+      footerBlogLink: "Blog",
+      linkFallback: "Button not working? Copy and paste this URL into your browser:",
       newPostLabel: "New article",
       readPostButton: "Read article",
       unsubscribeLink: "Stop receiving these emails",

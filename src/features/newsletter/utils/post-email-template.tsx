@@ -5,10 +5,12 @@ import type { Dictionary } from '@/shared/i18n/dictionary'
 import {
   EMAIL_COLORS,
   EmailButton,
+  EmailFooter,
   EmailHeading,
   EmailLabel,
   EmailLayout,
   EmailParagraph,
+  getEmailFooterLinks,
   renderEmail,
 } from '@/shared/components/email/email-layout'
 
@@ -33,13 +35,19 @@ export async function buildPostEmail({
       eyebrow={`${brandName} / Blog`}
       preheader={post.description}
       footer={
-        <>
-          {copy.footer}
-          <br />
+        <EmailFooter
+          signature={`${brandName} — ${copy.footerRole}`}
+          links={getEmailFooterLinks({
+            locale,
+            siteLabel: copy.footerSiteLink,
+            blogLabel: copy.footerBlogLink,
+          })}
+          reason={copy.footerReasonPost}
+        >
           <Link href={unsubscribeUrl} style={{ color: EMAIL_COLORS.textDim, textDecoration: 'underline' }}>
             {copy.unsubscribeLink}
           </Link>
-        </>
+        </EmailFooter>
       }
     >
       <Section style={{ margin: '0 0 24px' }}>

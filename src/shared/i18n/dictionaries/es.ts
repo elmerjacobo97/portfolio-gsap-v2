@@ -356,7 +356,14 @@ const es = {
       confirmButton: "Confirmar suscripción",
       ignoreNote:
         "Si no fuiste tú, ignora este correo y no se te suscribirá.",
-      footer: "Enviado desde elmerjacobo.dev",
+      footerRole: "Desarrollador full stack · Trujillo, Perú",
+      footerReasonPost:
+        "Recibes este correo porque te suscribiste a los nuevos artículos del blog de elmerjacobo.dev.",
+      footerReasonConfirm:
+        "Enviamos este correo a la dirección que escribiste en el formulario de suscripción de elmerjacobo.dev.",
+      footerSiteLink: "Sitio web",
+      footerBlogLink: "Blog",
+      linkFallback: "¿El botón no funciona? Copia y pega esta URL en tu navegador:",
       newPostLabel: "Nuevo artículo",
       readPostButton: "Leer artículo",
       unsubscribeLink: "Dejar de recibir estos correos",
