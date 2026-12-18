@@ -210,7 +210,7 @@ export function BlogSearch({
 				<button
 					type="button"
 					onClick={() => setLimit((current) => current + pageSize)}
-					className="u-meta border-rule-strong text-text hover:border-accent hover:text-accent col-span-12 inline-flex min-h-11 items-center justify-center justify-self-start rounded-lg border px-4 py-3 transition-colors duration-200 lg:col-span-10 lg:col-start-2"
+					className="u-meta border-rule-strong text-text hover:border-accent hover:text-accent col-span-12 inline-flex min-h-11 items-center justify-center justify-self-center rounded-lg border px-4 py-3 transition-colors duration-200"
 				>
 					{loadMoreLabel}
 				</button>

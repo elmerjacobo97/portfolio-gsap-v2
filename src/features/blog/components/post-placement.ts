@@ -1,6 +1,6 @@
 const WIDE = "lg:col-span-10 lg:col-start-2";
-const LEFT = "lg:col-span-6 lg:col-start-1";
-const RIGHT = "lg:col-span-6 lg:col-start-7";
+const LEFT = "lg:col-span-5 lg:col-start-2";
+const RIGHT = "lg:col-span-5 lg:col-start-7";
 
 const TINTS = ["bg-surface-inset", "bg-surface-raised"];
 

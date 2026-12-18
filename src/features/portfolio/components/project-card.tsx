@@ -10,10 +10,10 @@ import { MediaPlate } from "./media-plate";
 
 const PLACEMENT = [
 	"lg:col-span-10 lg:col-start-2",
-	"lg:col-span-6 lg:col-start-1",
-	"lg:col-span-6 lg:col-start-7",
-	"lg:col-span-6 lg:col-start-1",
-	"lg:col-span-6 lg:col-start-7",
+	"lg:col-span-5 lg:col-start-2",
+	"lg:col-span-5 lg:col-start-7",
+	"lg:col-span-5 lg:col-start-2",
+	"lg:col-span-5 lg:col-start-7",
 ] as const;
 
 export function ProjectCard({
