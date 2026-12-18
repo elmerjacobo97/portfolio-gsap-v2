@@ -82,11 +82,14 @@ Configure production environment variables in the Vercel dashboard before testin
 src/
 ├── app/                         Routes, layouts, metadata, and global styles
 │   └── [locale]/
-│       ├── _components/         Layout-private site JSON-LD
-│       ├── blog/                Blog index and article routes
-│       ├── [...rest]/           Styled fallback for unknown paths
-│       ├── layout.tsx           Localized root layout
-│       └── page.tsx             Home page composition
+│       ├── (site)/              Pages with the site chrome (nav, footer, palette)
+│       │   ├── _components/     Layout-private site JSON-LD
+│       │   ├── blog/            Blog index and article routes
+│       │   ├── [...rest]/       Styled fallback for unknown paths
+│       │   ├── layout.tsx       Site chrome layout
+│       │   └── page.tsx         Home page composition
+│       ├── newsletter/          Standalone confirm and unsubscribe pages
+│       └── layout.tsx           Localized root layout (document and providers)
 ├── features/
 │   ├── portfolio/               Home sections, project cards, and content records
 │   ├── contact/                 Contact UI, Server Action, state, and rate limiting
@@ -105,7 +108,7 @@ remain independent of features. Imports use `@/features/...` and `@/shared/...`;
 the `@/*` alias resolves to `src/*`. Application filenames use `kebab-case`, while
 Next.js special filenames retain their reserved names.
 
-The root layout is `src/app/[locale]/layout.tsx`. The blog reader resolves MDX
+The root layout is `src/app/[locale]/layout.tsx` (document, fonts, providers); the navigation, footer, and command palette live in `src/app/[locale]/(site)/layout.tsx`, so routes outside `(site)` render without them. The blog reader resolves MDX
 articles from root `content/blog/`, so content and public assets stay outside
 `src/`. Testimonials and their translations are retained, with the home-page
 import and render intentionally commented out.

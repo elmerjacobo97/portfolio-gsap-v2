@@ -1,19 +1,21 @@
-import { ArrowLeft } from "lucide-react";
 import { z } from "zod";
 
 import type { TokenActionState } from "../actions/newsletter-state";
 import { NoticePanel } from "./notice-panel";
 import { TokenActionForm, type TokenActionCopy } from "./token-action-form";
 import type { Locale } from "@/shared/i18n/config";
+import { BrandMark } from "@/shared/components/layout/brand-mark";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 
-/** Shared layout of the confirm and unsubscribe pages. */
+/**
+ * Shared layout of the confirm and unsubscribe pages. They render standalone,
+ * outside the `(site)` route group, so there is no navigation or footer.
+ */
 export function NewsletterTokenPage({
 	locale,
 	token,
 	title,
 	body,
-	backLabel,
 	copy,
 	action,
 }: {
@@ -21,7 +23,6 @@ export function NewsletterTokenPage({
 	token: string;
 	title: string;
 	body: string;
-	backLabel: string;
 	copy: TokenActionCopy;
 	action: (
 		state: TokenActionState,
@@ -31,23 +32,17 @@ export function NewsletterTokenPage({
 	const hasValidToken = z.uuid().safeParse(token).success;
 
 	return (
-		<main id="main" className="pt-32 pb-[var(--spacing-section)] md:pt-44">
+		<main id="main" className="flex min-h-dvh items-center py-16 md:py-24">
 			<div className="grid-page">
 				<div className="col-span-12 lg:col-span-6 lg:col-start-3">
 					<TransitionLink
-						href={`/${locale}/blog`}
-						className="group u-label text-text-dim hover:text-accent hover:bg-surface-inset -ml-3 inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-2.5 transition-colors duration-200"
+						href={`/${locale}`}
+						className="group inline-flex w-fit items-center py-1"
 					>
-						<ArrowLeft
-							aria-hidden
-							size={14}
-							strokeWidth={1.75}
-							className="transition-transform duration-200 group-hover:-translate-x-0.5"
-						/>
-						{backLabel}
+						<BrandMark />
 					</TransitionLink>
 
-					<h1 className="text-h1 u-wide mt-10">{title}</h1>
+					<h1 className="text-h1 u-wide mt-12">{title}</h1>
 					<p className="text-lead text-text-secondary mt-6 max-w-[58ch]">
 						{body}
 					</p>

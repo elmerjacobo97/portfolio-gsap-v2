@@ -41,7 +41,6 @@ export default async function ConfirmSubscriptionPage({
 			token={typeof token === "string" ? token : ""}
 			title={confirm.title}
 			body={confirm.body}
-			backLabel={dict.blog.backToBlog}
 			copy={{ ...confirm, error: errors.generic }}
 			action={confirmSubscription}
 		/>

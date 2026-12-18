@@ -38,7 +38,6 @@ export default async function UnsubscribePage({ params, searchParams }: Props) {
 			token={typeof token === "string" ? token : ""}
 			title={unsubscribe.title}
 			body={unsubscribe.body}
-			backLabel={dict.blog.backToBlog}
 			copy={{ ...unsubscribe, error: errors.generic }}
 			action={unsubscribeFromNewsletter}
 		/>
