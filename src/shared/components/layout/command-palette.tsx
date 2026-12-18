@@ -257,7 +257,7 @@ export function CommandPalette({
 			const nextLocale: Locale = locale === "es" ? "en" : "es";
 			const segments = pathname.split("/");
 			segments[1] = nextLocale;
-			router.push(segments.join("/") || `/${nextLocale}`, { scroll: false });
+			window.location.assign(segments.join("/") || `/${nextLocale}`);
 			return;
 		}
 

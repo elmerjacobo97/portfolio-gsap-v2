@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 
 import { locales, type Locale } from "@/shared/i18n/config";
-import { TransitionLink } from "@/shared/components/motion/transition-link";
 
 /**
  * Slugs are deliberately not translated, so switching locale is a pure swap of
@@ -24,10 +23,13 @@ export function LocaleSwitcher({
 	const href = segments.join("/") || `/${other}`;
 
 	return (
-		<TransitionLink
+		/*
+		 * Full document navigation on locale swap: `[locale]/layout.tsx` is the
+		 * root layout (`<html>`), so a client-side transition remounts `ThemeProvider`
+		 * and triggers React 19's warning on `next-themes`'s inline `<script>`.
+		 */
+		<a
 			href={href}
-			prefetch
-			scroll={false}
 			className="u-meta text-text-dim hover:text-accent hover:bg-surface-inset inline-flex items-center rounded-lg px-2.5 py-2 transition-colors duration-200"
 		>
 			{/*
@@ -36,12 +38,28 @@ export function LocaleSwitcher({
 			 * -control user would say (axe: label-content-name-mismatch). The
 			 * sr-only suffix appends the intent instead of replacing the label.
 			 */}
-			<span className={locale === "es" ? "text-text" : undefined}>ES</span>
+			<span
+				className={
+					locale === "es"
+						? "text-text decoration-accent underline decoration-2 underline-offset-4"
+						: "text-text-dim/70"
+				}
+			>
+				ES
+			</span>
 			<span aria-hidden className="text-outline mx-1">
 				/
 			</span>
-			<span className={locale === "en" ? "text-text" : undefined}>EN</span>
+			<span
+				className={
+					locale === "en"
+						? "text-text decoration-accent underline decoration-2 underline-offset-4"
+						: "text-text-dim/70"
+				}
+			>
+				EN
+			</span>
 			<span className="sr-only"> — {label}</span>
-		</TransitionLink>
+		</a>
 	);
 }

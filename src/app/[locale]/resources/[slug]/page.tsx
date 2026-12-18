@@ -88,9 +88,14 @@ export default async function ResourceDetail({ params }: { params: Params }) {
 					<TransitionLink
 						href={`/${locale}/resources`}
 						preferBack
-						className="u-label text-text-dim hover:text-accent inline-flex items-center gap-2 transition-colors duration-200"
+						className="group u-label text-text-dim hover:text-accent hover:bg-surface-inset -ml-3 inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-2.5 transition-colors duration-200"
 					>
-						<ArrowLeft aria-hidden size={14} strokeWidth={1.75} />
+						<ArrowLeft
+							aria-hidden
+							size={14}
+							strokeWidth={1.75}
+							className="transition-transform duration-200 group-hover:-translate-x-0.5"
+						/>
 						{dict.resources.backToResources}
 					</TransitionLink>
 
