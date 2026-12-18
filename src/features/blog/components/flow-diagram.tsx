@@ -42,7 +42,7 @@ export type FlowDiagramSpec = {
 	};
 };
 
-const STEP_DELAY_MS = 2600;
+const STEP_DELAY_MS = 1800;
 
 const UI_COPY: Record<
 	Locale,
