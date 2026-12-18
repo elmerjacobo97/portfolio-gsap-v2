@@ -32,6 +32,11 @@ A cheatsheet is only worth downloading if every line works when typed. Verify co
 
 When redesigning an existing PDF with no HTML source, extract its text (`pdftotext -layout`) and treat it as an unverified draft.
 
+## Cheatsheet vs checklist
+
+- **`kind: "cheatsheet"`** — one tool, language or framework. Focus on commands, shortcuts, flags and config keys verified with Context7 or the CLI. Reference: `opencode-cheatsheet.html`, `git-cheatsheet.html`.
+- **`kind: "checklist"`** — one critical moment (reviewing AI code, launching to production, publishing an API or mobile app). Keep it **stack-agnostic** unless the user asks for a specific stack; use `.row.wide` + `.key.text` rows, close with a practical verification workflow or prompt, and run the prose through `humanizer`. Reference: `ai-code-review-checklist.html`.
+
 ## Layout
 
 Aim for 2 pages, two columns each. Start from this skeleton; `opencode-cheatsheet.html` shows every component in use.
@@ -95,7 +100,7 @@ When it looks right, run the same command with `--publish`.
 
 ## Register it
 
-In `resources.ts`, add or update the entry: `slug`, `category`, `title` and `description` in `es` and `en`, 3-4 `tags`, `file: "/resources/<slug>.pdf"`, and the `sizeKb` and `pages` the script printed. The description only promises sections the PDF actually has.
+In `resources.ts`, add or update the entry: `slug`, `kind` (`"cheatsheet"` or `"checklist"`), `category`, `title` and `description` in `es` and `en`, 3-4 `tags`, `file: "/resources/<slug>.pdf"`, and the `sizeKb` and `pages` the script printed. The description only promises sections the PDF actually has.
 
 Run `pnpm lint && pnpm exec tsc --noEmit`. The user keeps their own dev server; do not start one.
 
