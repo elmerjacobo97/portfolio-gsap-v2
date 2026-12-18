@@ -26,6 +26,11 @@ const nextConfig: NextConfig = {
       },
     ]
   },
+  // The newsletter cron is a dynamic route that reads the MDX files at runtime;
+  // without this Vercel would not ship them with that function.
+  outputFileTracingIncludes: {
+    '/api/cron/newsletter': ['./content/blog/**/*'],
+  },
   experimental: {
     // The root layout is `[locale]`, so invalid locale paths can throw
     // `notFound()` before that segment's `not-found.tsx` is mounted.

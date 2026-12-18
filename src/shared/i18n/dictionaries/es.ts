@@ -357,6 +357,9 @@ const es = {
       ignoreNote:
         "Si no fuiste tú, ignora este correo y no se te suscribirá.",
       footer: "Enviado desde elmerjacobo.dev",
+      newPostLabel: "Nuevo artículo",
+      readPostButton: "Leer artículo",
+      unsubscribeLink: "Dejar de recibir estos correos",
     },
     confirm: {
       title: "Confirmar suscripción",

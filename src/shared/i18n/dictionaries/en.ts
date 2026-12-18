@@ -360,6 +360,9 @@ const en = {
       ignoreNote:
         "If this was not you, ignore this email and you will not be subscribed.",
       footer: "Sent from elmerjacobo.dev",
+      newPostLabel: "New article",
+      readPostButton: "Read article",
+      unsubscribeLink: "Stop receiving these emails",
     },
     confirm: {
       title: "Confirm subscription",

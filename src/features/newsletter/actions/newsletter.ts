@@ -15,10 +15,12 @@ import {
 } from '../data/newsletter'
 import {
   confirmByToken,
+  countConfirmedSubscribers,
   requestSubscription,
   unsubscribeByToken,
 } from '../services/subscribers'
 import { sendConfirmationEmail } from '../utils/confirmation-email'
+import { notifyOwnerOfSubscriber } from '../utils/new-subscriber-email'
 
 const ipRateLimit = createPersistentRateLimiter({
   scope: 'newsletter:ip',
@@ -109,7 +111,16 @@ export async function confirmSubscription(
   _prevState: TokenActionState,
   formData: FormData,
 ): Promise<TokenActionState> {
-  return runTokenAction(formData, confirmByToken)
+  return runTokenAction(formData, async (token) => {
+    const { status, newlyConfirmed } = await confirmByToken(token)
+    if (newlyConfirmed) {
+      await notifyOwnerOfSubscriber({
+        ...newlyConfirmed,
+        totalConfirmed: await countConfirmedSubscribers().catch(() => undefined),
+      })
+    }
+    return status
+  })
 }
 
 export async function unsubscribeFromNewsletter(

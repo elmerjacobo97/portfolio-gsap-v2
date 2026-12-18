@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      newsletter_sends: {
+        Row: {
+          recipients: number
+          sent_at: string
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          recipients?: number
+          sent_at?: string
+          slug: string
+        }
+        Update: {
+          recipients?: number
+          sent_at?: string
+          slug?: string
+        }
+        Relationships: []
+      }
       newsletter_subscribers: {
         Row: {
           confirm_token: string
