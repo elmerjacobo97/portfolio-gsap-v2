@@ -8,6 +8,7 @@ export const ANALYTICS_EVENTS = [
   'post_view',
   'post_reaction',
   'post_share',
+  'newsletter_subscribe',
   'contact_submit',
   'contact_cta_click',
   'resource_view',

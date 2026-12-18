@@ -8,6 +8,7 @@ import type { ContactState, ContactValues } from './contact-state'
 import { defaultLocale, hasLocale, type Locale } from '@/shared/i18n/config'
 import { getDictionary } from '@/shared/i18n/get-dictionary'
 import { getClientIp } from '@/shared/lib/rate-limit'
+import { verifyTurnstileToken } from '@/shared/lib/turnstile'
 import { rateLimit } from '../utils/rate-limit'
 
 const MIN_ELAPSED_MS = 3_000
@@ -59,7 +60,7 @@ export async function submitContact(
   //    separate POST endpoint, not a render path, so it cannot opt the
   //    statically generated page into dynamic rendering.
   const ip = getClientIp(await headers())
-  if (!rateLimit(ip).ok) {
+  if (!(await rateLimit(ip)).ok) {
     return { ok: false, formError: messages.rateLimit, values }
   }
 
@@ -88,6 +89,11 @@ export async function submitContact(
       }
     }
     return { ok: false, errors, values }
+  }
+
+  // 4. Turnstile, after validation so a typo does not burn the single-use token.
+  if (!(await verifyTurnstileToken(formData.get('cf-turnstile-response'), ip))) {
+    return { ok: false, formError: messages.captcha, values }
   }
 
   const apiKey = process.env.RESEND_API_KEY

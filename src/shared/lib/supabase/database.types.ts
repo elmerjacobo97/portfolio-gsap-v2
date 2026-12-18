@@ -83,6 +83,25 @@ export type Database = {
         }
         Relationships: []
       }
+      rate_limits: {
+        Row: {
+          hits: number
+          key: string
+          window_started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          hits?: number
+          key: string
+          window_started_at?: string
+        }
+        Update: {
+          hits?: number
+          key?: string
+          window_started_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -91,6 +110,10 @@ export type Database = {
       adjust_post_reaction: {
         Args: { p_delta: number; p_reaction: string; p_slug: string }
         Returns: number
+      }
+      consume_rate_limit: {
+        Args: { p_key: string; p_max_hits: number; p_window_seconds: number }
+        Returns: boolean
       }
       increment_post_view: { Args: { p_slug: string }; Returns: number }
     }

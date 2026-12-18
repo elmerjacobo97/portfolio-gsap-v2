@@ -15,6 +15,7 @@ export function Field({
 	error,
 	defaultValue,
 	className,
+	action,
 }: {
 	name: string;
 	label: string;
@@ -27,9 +28,12 @@ export function Field({
 	error?: string;
 	defaultValue?: string;
 	className?: string;
+	/** Inline control (e.g. a submit button) that stretches to the input's height. */
+	action?: React.ReactNode;
 }) {
 	const id = `field-${name}`;
 	const errorId = `${id}-error`;
+	const hasAction = Boolean(action);
 
 	const control = cn(
 		"peer text-base text-text placeholder:text-text-muted sm:text-body bg-surface w-full rounded-xl border px-4 py-3 outline-none transition-colors duration-200",
@@ -49,7 +53,12 @@ export function Field({
 				{required ? <span className="text-accent"> *</span> : null}
 			</label>
 
-			<div className="relative">
+			<div
+				className={cn(
+					"relative",
+					hasAction && "flex flex-col gap-3 sm:flex-row sm:items-stretch",
+				)}
+			>
 				{textarea ? (
 					<textarea
 						id={id}
@@ -88,9 +97,10 @@ export function Field({
 						defaultValue={defaultValue}
 						aria-invalid={error ? true : undefined}
 						aria-describedby={error ? errorId : undefined}
-						className={control}
+						className={cn(control, hasAction && "sm:min-w-0 sm:flex-1")}
 					/>
 				)}
+				{action}
 
 				{isSelect ? (
 					<ChevronDown

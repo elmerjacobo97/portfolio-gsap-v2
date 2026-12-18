@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { cn } from '@/shared/lib/cn'
 import type { AnalyticsEvent } from '@/shared/lib/analytics'
 import { TransitionLink } from '@/shared/components/motion/transition-link'
+import { buttonClasses } from '@/shared/components/ui/button'
 
 /**
  * Internal links go through the curtain wipe, external ones open in a new tab.
@@ -30,10 +31,7 @@ export function ArrowLink({
 }) {
   const classes = cn(
     'group/arrow-link inline-flex gap-2 transition-[scale,transform,background-color,color,border-color] duration-250 ease-(--ease-motion)',
-    tone === 'action' &&
-      'items-center justify-center rounded-lg bg-accent-fill !text-on-accent min-h-11 whitespace-nowrap px-4 py-3 hover:scale-[1.01] active:scale-[0.99] hover:bg-accent-fill/90 hover:!text-on-accent focus-visible:!outline-text',
-    tone === 'outline' &&
-      'items-center justify-center rounded-lg border border-rule-strong text-text min-h-11 whitespace-nowrap px-4 py-3 hover:scale-[1.01] active:scale-[0.99] hover:border-accent hover:text-accent',
+    tone !== 'default' && buttonClasses(tone),
     tone === 'default' && 'items-baseline text-text hover:text-accent',
     className,
   )

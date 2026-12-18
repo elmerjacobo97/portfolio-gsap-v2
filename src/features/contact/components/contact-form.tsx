@@ -11,7 +11,10 @@ import type { Dictionary } from "@/shared/i18n/dictionary";
 import { trackEvent } from "@/shared/lib/analytics";
 import { subscribeContactScope } from "@/shared/lib/contact-scope";
 import { MOTION_EASE } from "@/shared/lib/motion";
-import { Field } from "./field";
+import { site } from "@/shared/lib/site";
+import { Button } from "@/shared/components/ui/button";
+import { Field } from "@/shared/components/ui/field";
+import { TurnstileWidget } from "@/shared/components/ui/turnstile-widget";
 
 export function ContactForm({
 	dict,
@@ -171,11 +174,19 @@ export function ContactForm({
 					defaultValue={state.values?.message}
 				/>
 
+				{site.turnstileSiteKey ? (
+					<TurnstileWidget
+						siteKey={site.turnstileSiteKey}
+						locale={locale}
+						resetKey={state}
+					/>
+				) : null}
+
 				<div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-					<button
+					<Button
 						type="submit"
 						disabled={pending}
-						className="u-meta bg-accent-fill text-on-accent hover:bg-accent-fill/90 relative shrink-0 cursor-pointer overflow-hidden rounded-lg px-7 py-4 transition-[scale,transform,background-color,color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
+						className="relative shrink-0 overflow-hidden sm:px-7"
 					>
 						<span className="relative z-10">
 							{pending ? dict.sending : dict.submit}
@@ -197,7 +208,7 @@ export function ContactForm({
 							}
 							className="bg-accent-fill absolute inset-x-0 bottom-0 block h-0.5 origin-left"
 						/>
-					</button>
+					</Button>
 					<p className="text-meta text-text-dim max-w-[34ch]">
 						{dict.privacyNote}
 					</p>

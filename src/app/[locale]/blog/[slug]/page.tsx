@@ -24,6 +24,7 @@ import {
 import { buildAlternates } from "@/shared/lib/seo";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
+import { NewsletterSignup } from "@/features/newsletter/components/newsletter-signup";
 import { createMdxComponents } from "@/features/blog/components/mdx-components";
 import { AuthorBox } from "@/features/blog/components/author-box";
 import { PostComments } from "@/features/blog/components/post-comments";
@@ -377,6 +378,10 @@ export default async function BlogArticle({ params }: { params: Params }) {
 							</ul>
 						</section>
 					) : null}
+
+					<div className="mt-12">
+						<NewsletterSignup dict={dict.newsletter} locale={locale} />
+					</div>
 
 					<aside className="border-rule bg-surface-inset mt-12 rounded-2xl border p-6 sm:p-8 lg:p-10">
 						<h2 className="text-h2 u-wide">{dict.blog.ctaTitle}</h2>

@@ -258,6 +258,7 @@ const es = {
         tooFast: "Muy rápido. Intenta de nuevo.",
         expired: "La sesión del formulario expiró. Vuelve a enviar.",
         rateLimit: "Demasiados envíos. Intenta más tarde.",
+        captcha: "Verificación fallida. Recarga la página e inténtalo de nuevo.",
       },
     },
   },
@@ -326,6 +327,58 @@ const es = {
     ctaPrefill:
       "Hola Elmer,\n\nEncontré tu blog y me gustaría conversar sobre un proyecto que quiero construir o mejorar.\n\n",
     ogAlt: "Blog de Elmer Jacobo sobre webs, apps y sistemas para negocios",
+  },
+
+  newsletter: {
+    title: "Recibe los nuevos artículos",
+    body: "Un correo cuando publico algo nuevo sobre cómo construir y mantener productos digitales. Sin spam.",
+    emailLabel: "Correo electrónico",
+    emailPlaceholder: "tu@correo.com",
+    submit: "Suscribirme",
+    sending: "Enviando...",
+    privacyNote: "Puedes darte de baja cuando quieras desde cualquier correo.",
+    successTitle: "Revisa tu correo",
+    successBody:
+      "Te envié un enlace para confirmar la suscripción. Si no lo ves en unos minutos, mira en spam.",
+    errors: {
+      emailInvalid: "Escribe un correo válido.",
+      tooFast: "Eso fue muy rápido. Inténtalo de nuevo.",
+      expired: "El formulario expiró. Recarga la página e inténtalo de nuevo.",
+      rateLimit: "Demasiados intentos. Prueba de nuevo más tarde.",
+      captcha: "No pudimos verificar que eres una persona. Recarga la página e inténtalo de nuevo.",
+      generic: "No pude procesar tu solicitud. Inténtalo de nuevo en unos minutos.",
+    },
+    email: {
+      confirmSubject: "Confirma tu suscripción al blog",
+      confirmHeading: "Confirma tu suscripción",
+      confirmBody:
+        "Pediste recibir los nuevos artículos del blog. Confirma tu correo con el botón de abajo.",
+      confirmButton: "Confirmar suscripción",
+      ignoreNote:
+        "Si no fuiste tú, ignora este correo y no se te suscribirá.",
+      footer: "Enviado desde elmerjacobo.dev",
+    },
+    confirm: {
+      title: "Confirmar suscripción",
+      body: "Un último paso: confirma que quieres recibir los nuevos artículos.",
+      button: "Confirmar suscripción",
+      doneTitle: "Suscripción confirmada",
+      doneBody: "Listo. Te escribiré cuando publique algo nuevo.",
+      invalidTitle: "Enlace no válido",
+      invalidBody:
+        "Este enlace no existe o ya no es válido. Puedes suscribirte de nuevo desde el blog.",
+    },
+    unsubscribe: {
+      title: "Darte de baja",
+      body: "Confirma que no quieres recibir más correos del blog.",
+      button: "Darme de baja",
+      doneTitle: "Te diste de baja",
+      doneBody:
+        "No recibirás más correos. Puedes volver a suscribirte cuando quieras.",
+      invalidTitle: "Enlace no válido",
+      invalidBody:
+        "Este enlace no existe o ya no es válido. Si sigues recibiendo correos, escríbeme y lo resuelvo.",
+    },
   },
 
   notFound: {

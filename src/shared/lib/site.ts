@@ -26,6 +26,8 @@ export const site = {
 		category: process.env.NEXT_PUBLIC_GISCUS_CATEGORY ?? "Announcements",
 		categoryId: process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID ?? "",
 	},
+	/** Public Turnstile site key. Forms skip the widget while it is unset (local development). */
+	turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "",
 	social: [
 		{ label: "LinkedIn", href: "https://linkedin.com/in/elmerjacobo97" },
 		{ label: "GitHub", href: "https://github.com/elmerjacobo97" },

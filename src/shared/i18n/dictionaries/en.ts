@@ -261,6 +261,7 @@ const en = {
         tooFast: "Too fast. Please try again.",
         expired: "The form session expired. Please submit again.",
         rateLimit: "Too many submissions. Try again later.",
+        captcha: "Verification failed. Reload the page and try again.",
       },
     },
   },
@@ -329,6 +330,58 @@ const en = {
     ctaPrefill:
       "Hi Elmer,\n\nI found your blog and I'd like to talk about a project I want to build or improve.\n\n",
     ogAlt: "Elmer Jacobo's blog on websites, apps, and software for businesses",
+  },
+
+  newsletter: {
+    title: "Get new articles by email",
+    body: "One email when I publish something new about building and maintaining digital products. No spam.",
+    emailLabel: "Email",
+    emailPlaceholder: "you@email.com",
+    submit: "Subscribe",
+    sending: "Sending...",
+    privacyNote: "You can unsubscribe any time from any email.",
+    successTitle: "Check your inbox",
+    successBody:
+      "I sent you a link to confirm the subscription. If you do not see it in a few minutes, check spam.",
+    errors: {
+      emailInvalid: "Enter a valid email address.",
+      tooFast: "That was too fast. Please try again.",
+      expired: "The form expired. Reload the page and try again.",
+      rateLimit: "Too many attempts. Please try again later.",
+      captcha: "We couldn't verify you're a person. Reload the page and try again.",
+      generic: "I could not process your request. Please try again in a few minutes.",
+    },
+    email: {
+      confirmSubject: "Confirm your blog subscription",
+      confirmHeading: "Confirm your subscription",
+      confirmBody:
+        "You asked to receive new blog articles. Confirm your email with the button below.",
+      confirmButton: "Confirm subscription",
+      ignoreNote:
+        "If this was not you, ignore this email and you will not be subscribed.",
+      footer: "Sent from elmerjacobo.dev",
+    },
+    confirm: {
+      title: "Confirm subscription",
+      body: "One last step: confirm that you want to receive new articles.",
+      button: "Confirm subscription",
+      doneTitle: "Subscription confirmed",
+      doneBody: "Done. I will write to you when I publish something new.",
+      invalidTitle: "Invalid link",
+      invalidBody:
+        "This link does not exist or is no longer valid. You can subscribe again from the blog.",
+    },
+    unsubscribe: {
+      title: "Unsubscribe",
+      body: "Confirm that you no longer want to receive blog emails.",
+      button: "Unsubscribe",
+      doneTitle: "You are unsubscribed",
+      doneBody:
+        "You will not receive more emails. You can subscribe again whenever you like.",
+      invalidTitle: "Invalid link",
+      invalidBody:
+        "This link does not exist or is no longer valid. If you keep receiving emails, write to me and I will sort it out.",
+    },
   },
 
   notFound: {

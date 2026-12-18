@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 import { defaultLocale, hasLocale, type Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
+import { buttonClasses } from "@/shared/components/ui/button";
 
 type NotFoundContentProps = {
 	copy: Dictionary["notFound"];
@@ -28,7 +29,7 @@ export function NotFoundContent({ copy, href }: NotFoundContentProps) {
 				<p className="text-lead text-text-secondary mt-6">{copy.body}</p>
 				<Link
 					href={href}
-					className="u-meta bg-accent-fill text-on-accent hover:bg-accent-fill/90 mt-10 inline-flex min-h-11 items-center justify-center rounded-lg px-5 py-3 transition-[scale,transform,background-color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99]"
+					className={buttonClasses("action", "u-meta mt-10")}
 				>
 					{copy.cta}
 				</Link>

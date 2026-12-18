@@ -11,6 +11,7 @@ import { BlogSearch } from "@/features/blog/components/blog-search";
 import { PostCard } from "@/features/blog/components/post-card";
 import { PostList } from "@/features/blog/components/post-list";
 import { SectionHeader } from "@/shared/components/ui/section-header";
+import { NewsletterSignup } from "@/features/newsletter/components/newsletter-signup";
 
 export async function generateMetadata({
 	params,
@@ -118,6 +119,14 @@ export default async function BlogIndex({
 					</PostList>
 				</BlogSearch>
 			)}
+
+			{posts.length > 0 ? (
+				<div className="grid-page mt-16 md:mt-20">
+					<div className="col-span-12 lg:col-span-10 lg:col-start-2">
+						<NewsletterSignup dict={dict.newsletter} locale={locale} />
+					</div>
+				</div>
+			) : null}
 		</main>
 	);
 }
