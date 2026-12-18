@@ -213,17 +213,6 @@ export function ContactForm({
 						{dict.privacyNote}
 					</p>
 				</div>
-				{state.ok ? (
-					<div
-						role="status"
-						className="border-accent/40 bg-surface rounded-xl border px-5 py-4"
-					>
-						<p className="u-label text-accent">{dict.successTitle}</p>
-						<p className="text-body text-text-secondary mt-2">
-							{dict.successBody}
-						</p>
-					</div>
-				) : null}
 				<p
 					className={pending ? "u-label text-text-dim" : "sr-only"}
 					aria-live="polite"

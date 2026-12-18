@@ -48,18 +48,6 @@ export function NewsletterForm({
 		}
 	}, [dict.successBody, dict.successTitle, locale, state]);
 
-	if (state.ok) {
-		return (
-			<div
-				role="status"
-				className="border-accent/40 bg-surface mt-8 rounded-xl border px-5 py-4"
-			>
-				<p className="u-label text-accent">{dict.successTitle}</p>
-				<p className="text-body text-text-secondary mt-2">{dict.successBody}</p>
-			</div>
-		);
-	}
-
 	return (
 		<form
 			action={formAction}
