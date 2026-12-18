@@ -1,5 +1,5 @@
 import { site } from '@/shared/lib/site'
-import { brandMarkPaths, brandMarkViewBox } from '@/shared/lib/brand-mark'
+import { brandMarkRects, brandMarkViewBox } from '@/shared/lib/brand-mark'
 
 export function BrandMark() {
   return (
@@ -7,13 +7,16 @@ export function BrandMark() {
       <svg
         aria-hidden
         viewBox={brandMarkViewBox}
-        className="h-8 w-auto overflow-visible"
+        className="h-6 w-auto overflow-visible"
+        shapeRendering="crispEdges"
       >
-        {brandMarkPaths.map((path) => (
-          <path
-            key={path.transform}
-            d={path.d}
-            transform={path.transform}
+        {brandMarkRects.map((rect) => (
+          <rect
+            key={`${rect.x}-${rect.y}`}
+            x={rect.x}
+            y={rect.y}
+            width={rect.width}
+            height={1}
             className="fill-accent transition-colors duration-300 group-hover:fill-text group-focus-visible:fill-text"
           />
         ))}
