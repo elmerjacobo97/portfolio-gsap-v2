@@ -81,7 +81,7 @@ Add an interactive SVG flowchart when the post explains a lifecycle, request/sec
 - **Reference implementation:** reuse `<FlowDiagram />` from `src/features/blog/components/flow-diagram.tsx` and add the new diagram spec in `src/features/blog/components/blog-flow-diagrams.tsx`.
 - **Stack:** zero new dependencies — `"use client"`, React state, `m` from `framer-motion` (`LazyMotion strict`) with `INTERACTION_TRANSITION`, `lucide-react`, and inline `<svg>`.
 - **Visual rules:** use only the site's semantic tokens (`bg-surface-inset`, `bg-surface`, `bg-surface-raised`, `border-rule`, `border-rule-strong`, `text-text`, `text-text-secondary`, `text-text-dim`, `text-accent`, `bg-accent-fill`, `text-on-accent`) and concentric radii (`rounded-2xl` outer, `rounded-xl` panels, `rounded-lg` buttons). No decorative eyebrow ("Diagrama interactivo"), no checkmarks (`✓`) or emojis inside nodes, and always put `select-none` on `<svg>` so text selection does not paint bone-on-bone over SVG `<text>` fills.
-- **Interaction & pacing:** auto-play at ~`2600ms` per step so each caption is readable, mode play buttons + Reset (no Pause button), and a caption panel below with `Paso X / Y` and `Anterior / Siguiente` controls.
+- **Interaction & pacing:** auto-play at ~`1800ms` per step so each caption is readable, mode play buttons + Reset (no Pause button), and a caption panel below with `Paso X / Y` and `Anterior / Siguiente` controls.
 - **Wiring & copy:** accept `{ locale }: { locale: Locale }` with humanized ES + EN copy, register it in `createMdxComponents` (`src/features/blog/components/mdx-components.tsx`), and embed `<ComponentName />` in both `es` and `en` MDX files.
 
 ## Steps
