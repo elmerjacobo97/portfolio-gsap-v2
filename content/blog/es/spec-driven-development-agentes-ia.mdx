@@ -1,0 +1,127 @@
+---
+title: 'Spec-driven development: cómo hacer que un agente planifique antes de programar'
+description: >-
+  Pedir una feature grande en un solo prompt deja decenas de decisiones ocultas
+  en el chat. Este flujo separa planificar de programar con specs en git,
+  aprobación manual y entregas por grupos.
+date: '2026-12-20'
+category: IA y Agentes
+tags:
+  - Spec-driven
+  - Claude Code
+  - Skills
+  - Flujo de trabajo
+---
+
+Le pides a Claude Code una feature grande en un solo prompt y en un minuto ya editó varios archivos. El código compila y la pantalla abre. El problema aparece al día siguiente, cuando abres otra sesión para ajustar algo y ves que el agente eligió nombres de tablas, formatos de error y ubicación del estado por su cuenta. Como tampoco recuerda por qué decidió eso, vuelve a improvisar en otra dirección.
+
+En [un artículo anterior](/es/blog/agente-ignora-instrucciones) hablé de por qué un agente ignora reglas del `CLAUDE.md` y qué conviene mover a hooks. Eso frena comandos que nunca deberían correr, pero no resuelve el paso previo: el agente empieza a programar antes de acordar qué va a construir.
+
+Para cortar eso pasé a trabajar con specs cortas versionadas en git. Ese flujo terminó en [Spec Flow Skills](https://github.com/elmerjacobo97/spec-flow-skills), un conjunto de 9 skills open source que uso todos los días en Claude Code.
+
+## Por qué falla el prompt largo
+
+Cuando tardas dos horas en escribir un módulo, tienes tiempo de notar una mala estructura. Cuando un agente genera ese mismo código en segundos, toma decenas de decisiones implícitas sin que las veas: dónde vive el estado, qué devuelve una función si falla, cómo se nombran las claves o qué se valida en el servidor. Cada una cuesta más revertirla en cuanto otro archivo depende de ella.
+
+El segundo problema es la memoria de sesión. Lo que acordaste solo en el chat se pierde al compactar el contexto o cerrar la terminal. Si vuelves al día siguiente a ampliar la feature, el agente arranca de cero y suele contradecir lo que escribió ayer.
+
+Una spec en `specs/NN-slug.md` cambia dos cosas: saca esas decisiones a la luz antes de tocar el código y deja un archivo en el repositorio que cualquier sesión futura puede leer de una sola vez.
+
+```mermaid title="Prompt directo vs flujo con spec"
+flowchart TD
+  subgraph bad ["Prompt directo"]
+    direction TB
+    P1["1 prompt largo"]:::info --> E1["Edita varios archivos"]:::warn --> X1["Improvisa en otra sesión"]:::danger
+  end
+
+  subgraph good ["Con spec y grupos"]
+    direction TB
+    P2["/spec"]:::info --> D2["specs/NN.md (Draft)"] --> A2["Aprobación manual"]:::warn --> G2["/spec-impl por grupos"]:::ok
+  end
+```
+
+## El ciclo: borrador, aprobación manual y grupos
+
+El flujo separa planificar y programar en cuatro momentos, con una pausa manual en el medio:
+
+1. `/spec` recibe el problema (no la solución ya armada), lee la memoria del proyecto (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md` o `README.md`) y los specs previos, hace rondas cortas de preguntas sobre lo ambiguo y arma el documento sección por sección. Al terminar guarda `specs/NN-slug.md` en estado `Draft` (o `Borrador`; las skills aceptan cualquier idioma mientras el repo sea consistente).
+2. Sales del chat, abres el archivo en tu editor, lo relees y cambias el estado a `Approved` (o `Aprobado`) a mano. El agente nunca aprueba su propia spec.
+3. `/spec-impl NN-slug` valida ese estado y se detiene si sigue en borrador. Si está aprobado, resuelve la rama (reutiliza tu rama activa de ticket o crea `spec-NN-slug`) e implementa un grupo del plan a la vez. Marca cada paso con `- [x]` dentro de la spec y para al cerrar el grupo para que revises el diff y hagas commit.
+4. Al cerrar el último grupo, `/spec-verify` corre una auditoría de solo lectura en dos frentes (cumplimiento de la spec y smells o estándares de código) sin editar nada. Cuando todo coincide, `/spec-close` cambia el estado a `Implementado` y propone ajustes mínimos a la memoria del proyecto, dejando el git en tus manos.
+
+La pausa manual entre `/spec` y `/spec-impl` importa más que cualquier sección del documento. Sin ella, el agente escribe una spec prolija y enseguida programa lo primero que le parece.
+
+## Qué lleva una spec que sí sirve
+
+Una spec larga que nadie relee estorba. El archivo que genera `/spec` sigue una estructura pensada para leerse en un par de minutos:
+
+```markdown
+# SPEC 04: Exportar reportes en CSV
+
+> **Estado:** Aprobado
+> **Fecha:** 2026-12-20
+> **Objetivo:** Permitir exportar los movimientos filtrados del mes en un CSV descargable desde el panel.
+
+## Alcance
+
+**Entra:**
+- Botón de exportación que respeta los filtros activos de fecha y categoría.
+- Descarga en streaming para evitar cargar todo en memoria.
+
+**No entra (specs futuras):**
+- Exportación a Excel (.xlsx) ni envío programado por correo.
+
+## Plan de implementación
+
+### Grupo 1: generador CSV y ruta protegida
+- [ ] 1.1 Crear `src/features/reports/utils/to-csv.ts` con escape de comillas y saltos de línea.
+- [ ] 1.2 Agregar `GET /api/reports/export` validando sesión y filtros con Zod.
+
+### Grupo 2: botón en el panel
+- [ ] 2.1 Conectar el botón en `ReportsToolbar` con estado de carga y error.
+
+## Criterios de aceptación
+
+**Testing seams:**
+- `toCsv()` y `GET /api/reports/export` cubren formato, escape y auth; el render del botón queda fuera.
+
+- [ ] Exportar sin sesión activa devuelve `401`.
+- [ ] Un campo con comas o comillas se escapa sin romper las columnas.
+- [ ] Con filtros activos, el CSV trae solo las filas de ese rango.
+```
+
+Cuatro detalles hacen que este documento sirva en la práctica.
+
+El objetivo cabe en una oración. Si necesitas dos, la feature es demasiado grande y conviene partirla antes de seguir.
+
+Lo que no entra pesa tanto como el alcance. Durante las preguntas siempre aparecen extras ("y ya que estamos, mandémoslo por correo"). Anotarlos como descartados evita que el agente los meta mientras programa.
+
+El plan va por grupos y cada paso deja el proyecto compilando. Revisar paso a paso vuelve la sesión eterna; revisar todo al final termina en un diff enorme donde un error temprano queda enterrado. El grupo es el tamaño que sí alcanzas a leer antes de commitear, y si se corta la sesión, las casillas sin marcar dicen exactamente dónde retomar.
+
+Los criterios de aceptación son comprobaciones de sí o no junto con los testing seams (la interfaz pública sobre la que `/spec-impl` escribe pruebas). Un criterio vago como "buena UX" no se puede probar; "sin sesión devuelve 401" sí. Al final también se guarda una lista corta de decisiones tomadas y descartadas con su motivo, que suele ser lo primero que buscas tres meses después.
+
+## Cuando cambia el alcance a mitad del camino
+
+Rara vez una feature termina igual a como empezó. En el grupo 2 ves un caso borde nuevo o cambias un nombre de columna.
+
+Lo más fácil es corregirlo en el chat y seguir programando, pero a partir de ahí el código dice una cosa y la spec otra. Cuando abras otra sesión o corras `/spec-verify`, el archivo dejó de reflejar la realidad.
+
+Así que paro el código y corro `/spec-edit NN-slug` con el cambio. La skill detecta qué secciones se ven afectadas (incluidos pasos ya marcados), muestra el diff exacto y aplica solo eso sin tocar la línea de estado. Si la spec estaba aprobada, la reviso otra vez y sigo.
+
+Para specs chicas donde pausar entre grupos estorba, `/spec-impl NN-slug --one-shot` ejecuta todo seguido. Y si la idea todavía está verde, `/spec-explore` compara dos o tres opciones contra el código actual sin crear archivos.
+
+## Cuándo usar una spec y cuándo no
+
+Aplicar esto a todo sería burocracia. Escribo una spec cuando el cambio toca más de dos archivos, implica decisiones caras de revertir (esquemas, contratos de API, formatos persistidos) o me va a tomar más de una sesión.
+
+Me la salto para un bug puntual, un refactor mecánico o un experimento rápido. La regla mental que uso es directa: si quiero abrir el modo plan, escribo una spec; si planificar la tarea me aburre, no la necesita.
+
+## Cómo probarlo
+
+Las 9 skills viven en [elmerjacobo97/spec-flow-skills](https://github.com/elmerjacobo97/spec-flow-skills) bajo licencia MIT. En Claude Code se instalan con un comando:
+
+```bash
+npx skills@latest add elmerjacobo97/spec-flow-skills
+```
+
+Para Cursor, Codex, Antigravity u OpenCode el repo trae `scripts/install-to-agent.sh <agente>`. Después crea la carpeta `specs/` en la raíz de tu proyecto y corre `/spec` en la siguiente feature que te vaya a tomar más de una hora. Cuando quieras ver qué specs siguen abiertas o a medio camino, `/spec-status` arma el tablero directo desde esa carpeta.
