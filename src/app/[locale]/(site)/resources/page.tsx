@@ -31,22 +31,11 @@ export async function generateMetadata({
 			siteName: site.shortName,
 			title: dict.resources.title,
 			description: dict.resources.lead,
-			images: [
-				{
-					url: `/${locale}/resources/opengraph-image`,
-					width: 1200,
-					height: 630,
-					alt: dict.resources.ogAlt,
-				},
-			],
 		},
 		twitter: {
 			card: "summary_large_image",
 			title: dict.resources.title,
 			description: dict.resources.lead,
-			images: [
-				{ url: `/${locale}/resources/opengraph-image`, alt: dict.resources.ogAlt },
-			],
 		},
 	};
 }

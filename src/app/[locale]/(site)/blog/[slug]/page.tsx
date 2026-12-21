@@ -74,16 +74,9 @@ export async function generateMetadata({
 		},
 	};
 
-	const ogImage = post.cover
+	const coverImages = post.cover
 		? [{ url: post.cover, alt: post.coverAlt ?? post.title }]
-		: [
-				{
-					url: `/${locale}/blog/${slug}/opengraph-image`,
-					width: 1200,
-					height: 630,
-					alt: post.title,
-				},
-			];
+		: null;
 
 	return {
 		title: post.title,
@@ -99,13 +92,13 @@ export async function generateMetadata({
 			publishedTime: post.date.toISOString(),
 			modifiedTime: (post.updated ?? post.date).toISOString(),
 			authors: [site.name],
-			images: ogImage,
+			...(coverImages ? { images: coverImages } : {}),
 		},
 		twitter: {
 			card: "summary_large_image",
 			title: post.title,
 			description: post.description,
-			images: ogImage,
+			...(coverImages ? { images: coverImages } : {}),
 		},
 	};
 }
@@ -154,10 +147,9 @@ export default async function BlogArticle({ params }: { params: Params }) {
 		headline: post.title,
 		description: post.description,
 		inLanguage: localeTag[locale],
-		image: new URL(
-			post.cover ?? `/${locale}/blog/${slug}/opengraph-image`,
-			site.url,
-		).toString(),
+		...(post.cover
+			? { image: new URL(post.cover, site.url).toString() }
+			: {}),
 		datePublished: isoDate,
 		dateModified: (post.updated ?? post.date).toISOString(),
 		author: { "@id": personId },

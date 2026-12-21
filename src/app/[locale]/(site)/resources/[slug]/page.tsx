@@ -47,20 +47,11 @@ export async function generateMetadata({
 			siteName: site.shortName,
 			title,
 			description,
-			images: [
-				{
-					url: `/${locale}/resources/opengraph-image`,
-					width: 1200,
-					height: 630,
-					alt: title,
-				},
-			],
 		},
 		twitter: {
 			card: "summary_large_image",
 			title,
 			description,
-			images: [{ url: `/${locale}/resources/opengraph-image`, alt: title }],
 		},
 	};
 }

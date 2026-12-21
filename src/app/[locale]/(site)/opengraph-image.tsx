@@ -5,6 +5,7 @@ import { defaultLocale, hasLocale, locales } from '@/shared/i18n/config'
 import { getDictionary } from '@/shared/i18n/get-dictionary'
 import { OgLogo } from './_components/og-logo'
 
+export const alt = `${site.shortName} — Full-Stack & Mobile Engineer`
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 

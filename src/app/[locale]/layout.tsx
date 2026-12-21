@@ -54,20 +54,11 @@ export async function generateMetadata({
 				alternateLocale: locales.flatMap((l) =>
 					l === locale ? [] : [localeTag[l].replace("-", "_")],
 				),
-				images: [
-					{
-						url: `/${locale}/opengraph-image`,
-						width: 1200,
-						height: 630,
-						alt: dict.meta.ogAlt,
-					},
-				],
 			},
 			twitter: {
 				card: "summary_large_image",
 				title: dict.meta.title,
 				description: dict.meta.description,
-				images: [{ url: `/${locale}/opengraph-image`, alt: dict.meta.ogAlt }],
 			},
 			robots: {
 				index: true,
