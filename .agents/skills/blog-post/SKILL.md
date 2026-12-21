@@ -74,15 +74,14 @@ Projects in `projects.ts` with `category: "experience"` belong to an employer or
 - Phrases like "en mis proyectos" or "las APIs que construyo" are fine when generic. If unsure whether a fact comes from company work, ask ONE short question.
 - Before step 5, run `grep -rniE "tarjetly|tlalo|pluviora|sismol|ibc|abeha|t-store|t-shop|sección de proyectos|projects section" content/blog` and fix any new hit. Also apply this to LinkedIn/TikTok captions drafted from the post.
 
-## Interactive flow diagrams (optional)
+## Mermaid diagrams (optional)
 
-Add an interactive SVG flowchart when the post explains a lifecycle, request/security flow, or loop where seeing the path makes the point faster than prose (e.g. React render/effect cycles, RLS checks, webhook retries, Server vs Client boundaries). Skip it when a diagram would just repeat a simple list or opinion.
+Add a fenced ` ```mermaid ` diagram when the post explains a lifecycle, request/security flow, or before-vs-after comparison where seeing both paths at once makes the point faster than prose. Skip it when a diagram would just repeat a simple list or opinion.
 
-- **Reference implementation:** reuse `<FlowDiagram />` from `src/features/blog/components/flow-diagram.tsx` and add the new diagram spec in `src/features/blog/components/blog-flow-diagrams.tsx`.
-- **Stack:** zero new dependencies — `"use client"`, React state, `m` from `framer-motion` (`LazyMotion strict`) with `INTERACTION_TRANSITION`, `lucide-react`, and inline `<svg>`.
-- **Visual rules:** use only the site's semantic tokens (`bg-surface-inset`, `bg-surface`, `bg-surface-raised`, `border-rule`, `border-rule-strong`, `text-text`, `text-text-secondary`, `text-text-dim`, `text-accent`, `bg-accent-fill`, `text-on-accent`) and concentric radii (`rounded-2xl` outer, `rounded-xl` panels, `rounded-lg` buttons). No decorative eyebrow ("Diagrama interactivo"), no checkmarks (`✓`) or emojis inside nodes, and always put `select-none` on `<svg>` so text selection does not paint bone-on-bone over SVG `<text>` fills.
-- **Interaction & pacing:** auto-play at ~`1800ms` per step so each caption is readable, mode play buttons + Reset (no Pause button), and a caption panel below with `Paso X / Y` and `Anterior / Siguiente` controls.
-- **Wiring & copy:** accept `{ locale }: { locale: Locale }` with humanized ES + EN copy, register it in `createMdxComponents` (`src/features/blog/components/mdx-components.tsx`), and embed `<ComponentName />` in both `es` and `en` MDX files.
+- **Rendering:** `remarkMermaid` (`src/features/blog/utils/remark-mermaid.ts`) turns fenced ` ```mermaid ` blocks into `<MermaidDiagram />` (`src/features/blog/components/mermaid-diagram.tsx`), rendered at build time with `beautiful-mermaid` (zero client JS, static SVG, dark and light theme tokens in `src/app/globals.css`).
+- **Title:** pass an optional `title="..."` on the fence (e.g. ` ```mermaid title="Direct prompt vs spec workflow" `) for a clean caption above the diagram.
+- **Semantic classes:** append `:::info` (input/caller), `:::warn` (pause/decision/risk), `:::danger` (failure/leak/duplicate), or `:::ok` (safe/protected/pass) to nodes — `<MermaidDiagram />` injects the matching dark/light `classDef` tokens automatically.
+- **Readability:** keep node labels short, always use quoted rectangle syntax (`A["..."]` instead of `A("...")` so parentheses inside labels never break the parser — `<MermaidDiagram />` rounds them to 8px automatically), and prefer `flowchart TD` with side-by-side `subgraph bad` + `subgraph good` (`direction TB`) so both paths render at full native size without shrinking to tiny text.
 
 ## Steps
 
