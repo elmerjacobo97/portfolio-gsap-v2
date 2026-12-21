@@ -152,7 +152,18 @@ If you truly need `security definer` — to read a roles table the user cannot q
 revoke execute on function public.monthly_total(date) from anon;
 ```
 
-<SupabaseRlsFlow />
+```mermaid title="Default view vs view with security_invoker"
+flowchart TD
+  subgraph bad ["Default view"]
+    direction TB
+    U1["User A (JWT)"]:::info --> V1["View runs as postgres"]:::warn --> L1["RLS skipped: sees A + B rows"]:::danger
+  end
+
+  subgraph good ["With security_invoker"]
+    direction TB
+    U2["User A (JWT)"]:::info --> V2["View keeps caller role"]:::warn --> L2["RLS policy: only A rows"]:::ok
+  end
+```
 
 ## The test before calling the table closed
 

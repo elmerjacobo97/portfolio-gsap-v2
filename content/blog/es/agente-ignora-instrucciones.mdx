@@ -94,7 +94,18 @@ Y a la inversa: si tienes hooks para cosas que son solo preferencias, bórralos 
 
 Para empezar, abre tu `CLAUDE.md` y busca la línea que más has repetido o puesto en mayúsculas. Esa es la candidata a hook.
 
-<AgentRulesFlow />
+```mermaid title="Regla en CLAUDE.md vs hook PreToolUse"
+flowchart TD
+  subgraph bad ["Solo en CLAUDE.md"]
+    direction TB
+    C1["CLAUDE.md (contexto)"]:::info --> M1["Modelo propone Bash"]:::warn --> B1["drop table se ejecuta"]:::danger
+  end
+
+  subgraph good ["Con hook PreToolUse"]
+    direction TB
+    C2["Modelo propone Bash"]:::info --> H2["Hook PreToolUse"]:::warn -->|exit 2 + stderr| B2["Comando bloqueado"]:::ok
+  end
+```
 
 ## Referencias
 

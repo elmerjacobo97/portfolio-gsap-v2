@@ -50,7 +50,18 @@ El `Map` vive en la memoria del proceso. En serverless no hay un proceso: hay in
 
 Si una IP manda ocho peticiones y caen cuatro en una instancia y cuatro en otra, ninguna llega a cinco. Pasan las ocho. Y no necesitas un atacante sofisticado: basta con que el tráfico se reparta, o con que una instancia nueva arranque en frío y olvide todo lo anterior.
 
-<RateLimitFlow />
+```mermaid title="Map en memoria vs contador atómico en Postgres"
+flowchart TD
+  subgraph bad ["Map en memoria"]
+    direction TB
+    R1["8 POST misma IP"]:::info --> I1["Instancia A: 4 · B: 4"]:::warn --> F1["Pasan los 8 correos"]:::danger
+  end
+
+  subgraph good ["Contador en Postgres"]
+    direction TB
+    R2["8 POST misma IP"]:::info --> P2["consume_rate_limit()"]:::warn --> F2["5 pasan · 3 bloqueados"]:::ok
+  end
+```
 
 Lo que lo hace difícil de notar es que a veces sí funciona. Si la misma instancia atiende todo, el límite se cumple. Un limitador que protege "casi siempre" no se puede probar de forma confiable, así que nadie descubre el hueco hasta que lo necesita.
 

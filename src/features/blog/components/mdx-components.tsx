@@ -9,14 +9,7 @@ import type { Locale } from "@/shared/i18n/config";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 import { Callout } from "./callout";
 import { CodeBlock } from "./code-block";
-import {
-	AgentRulesFlow,
-	PostgresIndexFlow,
-	RateLimitFlow,
-	ServerActionFlow,
-	StripeWebhookFlow,
-	SupabaseRlsFlow,
-} from "./blog-flow-diagrams";
+import { MermaidDiagram } from "./mermaid-diagram";
 import { UseEffectVisualizer } from "./use-effect-visualizer";
 
 /**
@@ -121,12 +114,7 @@ export function createMdxComponents(
 			/>
 		),
 		Callout,
+		MermaidDiagram,
 		UseEffectVisualizer: () => <UseEffectVisualizer locale={locale} />,
-		StripeWebhookFlow: () => <StripeWebhookFlow locale={locale} />,
-		ServerActionFlow: () => <ServerActionFlow locale={locale} />,
-		SupabaseRlsFlow: () => <SupabaseRlsFlow locale={locale} />,
-		AgentRulesFlow: () => <AgentRulesFlow locale={locale} />,
-		PostgresIndexFlow: () => <PostgresIndexFlow locale={locale} />,
-		RateLimitFlow: () => <RateLimitFlow locale={locale} />,
 	};
 }

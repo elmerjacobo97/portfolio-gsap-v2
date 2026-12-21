@@ -95,7 +95,18 @@ And the reverse: if you have hooks for things that are just preferences, delete 
 
 To start, open your `CLAUDE.md` and find the line you've repeated or capitalized the most. That's your hook candidate.
 
-<AgentRulesFlow />
+```mermaid title="Rule in CLAUDE.md vs PreToolUse hook"
+flowchart TD
+  subgraph bad ["CLAUDE.md only"]
+    direction TB
+    C1["CLAUDE.md (context)"]:::info --> M1["Model calls Bash"]:::warn --> B1["drop table runs"]:::danger
+  end
+
+  subgraph good ["With PreToolUse hook"]
+    direction TB
+    C2["Model calls Bash"]:::info --> H2["PreToolUse hook"]:::warn -->|exit 2 + stderr| B2["Command blocked"]:::ok
+  end
+```
 
 ## References
 

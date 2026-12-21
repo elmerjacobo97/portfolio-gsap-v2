@@ -152,7 +152,18 @@ Si de verdad necesitas `security definer` — por ejemplo, para leer una tabla d
 revoke execute on function public.monthly_total(date) from anon;
 ```
 
-<SupabaseRlsFlow />
+```mermaid title="Vista por defecto vs vista con security_invoker"
+flowchart TD
+  subgraph bad ["Vista por defecto"]
+    direction TB
+    U1["Usuario A (JWT)"]:::info --> V1["Vista corre como postgres"]:::warn --> L1["RLS ignorado: ve filas A + B"]:::danger
+  end
+
+  subgraph good ["Con security_invoker"]
+    direction TB
+    U2["Usuario A (JWT)"]:::info --> V2["Vista conserva rol del caller"]:::warn --> L2["Policy RLS: solo filas A"]:::ok
+  end
+```
 
 ## La prueba antes de dar la tabla por cerrada
 

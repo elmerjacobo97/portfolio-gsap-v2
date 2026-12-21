@@ -50,7 +50,18 @@ The `Map` lives in the process memory. On serverless there is no single process:
 
 If one IP sends eight requests and four land on one instance and four on another, neither reaches five. All eight go through. You don't need a sophisticated attacker for this: traffic just has to be split, or a new instance has to cold start and forget everything that came before.
 
-<RateLimitFlow />
+```mermaid title="In-memory Map vs atomic Postgres counter"
+flowchart TD
+  subgraph bad ["In-memory Map"]
+    direction TB
+    R1["8 POST same IP"]:::info --> I1["Instance A: 4 · B: 4"]:::warn --> F1["All 8 emails sent"]:::danger
+  end
+
+  subgraph good ["Postgres counter"]
+    direction TB
+    R2["8 POST same IP"]:::info --> P2["consume_rate_limit()"]:::warn --> F2["5 pass · 3 blocked"]:::ok
+  end
+```
 
 What makes it hard to notice is that it sometimes does work. If the same instance serves everything, the limit holds. A limiter that protects "most of the time" can't be tested reliably, so nobody finds the hole until they need it.
 

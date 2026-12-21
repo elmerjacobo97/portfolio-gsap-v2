@@ -21,6 +21,7 @@ import {
 	extractHeadings,
 	rehypeHeadingIds,
 } from "@/features/blog/utils/headings";
+import { remarkMermaid } from "@/features/blog/utils/remark-mermaid";
 import { buildAlternates } from "@/shared/lib/seo";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
@@ -288,7 +289,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 							components={mdxComponents}
 							options={{
 								mdxOptions: {
-									remarkPlugins: [remarkGfm],
+									remarkPlugins: [remarkGfm, remarkMermaid],
 									rehypePlugins: [
 										rehypeHeadingIds,
 										[

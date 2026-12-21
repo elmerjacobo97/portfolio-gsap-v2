@@ -343,8 +343,36 @@ html.light .post-body pre.shiki span {
 
 .post-body :not(pre) > code {
   font-family: var(--font-mono);
-  font-size: 0.85em;
+  font-size: 0.84em;
   color: var(--color-accent);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-rule);
+  border-radius: 0.375rem;
+  padding: 0.125rem 0.4rem;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+html.light .post-body :not(pre) > code {
+  background: var(--color-surface-inset);
+}
+
+html.light .post-body aside :not(pre) > code {
+  background: var(--color-surface);
+}
+
+/* Static build-time Mermaid diagrams rendered by beautiful-mermaid. */
+.mermaid-svg svg {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .mermaid-svg svg {
+    max-width: none;
+  }
 }
 
 .post-body img {
@@ -394,6 +422,18 @@ html.light .post-body pre.shiki span {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    --diagram-danger-bg: #2a1412;
+    --diagram-danger-border: #c44536;
+    --diagram-danger-text: #ffaba0;
+    --diagram-ok-bg: #11231b;
+    --diagram-ok-border: #2f855a;
+    --diagram-ok-text: #9ae6b4;
+    --diagram-warn-bg: #261f12;
+    --diagram-warn-border: #b88b3a;
+    --diagram-warn-text: #f3d59b;
+    --diagram-info-bg: #141d29;
+    --diagram-info-border: #4a78a8;
+    --diagram-info-text: #b7d4f5;
   }
 
   section[id],
@@ -417,6 +457,18 @@ html.light .post-body pre.shiki span {
     --color-accent-fill: #0a0a09;
     --color-on-accent: #f3f0e8;
     --color-scrim: #0a0a09;
+    --diagram-danger-bg: #fdebe8;
+    --diagram-danger-border: #c44536;
+    --diagram-danger-text: #8c2318;
+    --diagram-ok-bg: #e6f4ec;
+    --diagram-ok-border: #2f855a;
+    --diagram-ok-text: #14532d;
+    --diagram-warn-bg: #fbf3de;
+    --diagram-warn-border: #b88b3a;
+    --diagram-warn-text: #744d0e;
+    --diagram-info-bg: #e8f1fb;
+    --diagram-info-border: #3b6ea5;
+    --diagram-info-text: #1b4372;
     color-scheme: light;
   }
 

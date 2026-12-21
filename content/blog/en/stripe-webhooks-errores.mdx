@@ -105,7 +105,19 @@ Events stuck in `received` are the ones that failed. A cron job that reprocesses
   someone resends an event by hand.
 </Callout>
 
-<StripeWebhookFlow />
+```mermaid title="Slow handler before 200 vs event.id + after()"
+flowchart TD
+  subgraph bad ["No idempotency"]
+    direction TB
+    S1["Stripe evt_1042"]:::info --> W1["Slow work before 200"]:::warn -->|Timeout + retry| D1["Side effect runs x2"]:::danger
+  end
+
+  subgraph good ["With stripe_events + after()"]
+    direction TB
+    S2["Stripe evt_1042"]:::info --> K2["INSERT event.id PK"] --> R2["Fast 200 + after()"]:::ok
+    S2 -->|Retry| C2["on conflict: 200 skip"]:::warn
+  end
+```
 
 ## 4. You never tested the retry
 

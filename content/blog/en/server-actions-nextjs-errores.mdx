@@ -90,7 +90,18 @@ export async function deletePost(formData: FormData) {
 
 Shape validation and ownership checks are two separate steps. The schema answers "does the body have the expected shape?". The query answers "can this user touch this record?". You need both answers before writing to the database.
 
-<ServerActionFlow />
+```mermaid title="Page-only auth vs auth + owner inside the Action"
+flowchart TD
+  subgraph bad ["Auth only in /admin"]
+    direction TB
+    P1["Direct POST with other postId"]:::info --> A1["Skips /admin redirect"]:::warn --> D1["Deletes other user's post (IDOR)"]:::danger
+  end
+
+  subgraph good ["Auth + owner in Server Action"]
+    direction TB
+    P2["Direct POST with other postId"]:::info --> A2["auth() + Zod + authorId"]:::warn -->|Mismatch| D2["403 Forbidden · DB safe"]:::ok
+  end
+```
 
 ## 3. Putting "use server" in proxy.ts
 

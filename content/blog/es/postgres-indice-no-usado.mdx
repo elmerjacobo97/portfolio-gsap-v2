@@ -59,7 +59,18 @@ CREATE INDEX users_email_lower_idx ON users (lower(email));
 
 Si puedes, es mejor cambiar la consulta para que compare la columna sin transformarla. Para fechas, un rango (`created_at >= '2026-01-01' AND created_at < '2026-01-02'`) usa el índice normal sin crear otro.
 
-<PostgresIndexFlow />
+```mermaid title="Índice en email vs índice en lower(email)"
+flowchart TD
+  subgraph bad ["Índice solo en email"]
+    direction TB
+    Q1["WHERE lower(email)"]:::info --> P1["Planner descarta btree"]:::warn --> S1["Seq Scan: lee 1M filas"]:::danger
+  end
+
+  subgraph good ["Índice sobre lower(email)"]
+    direction TB
+    Q2["WHERE lower(email)"]:::info --> P2["Coincide con expresión"]:::warn --> S2["Index Scan: lee 1 fila"]:::ok
+  end
+```
 
 ## 2. Usas `LIKE '%texto%'`
 

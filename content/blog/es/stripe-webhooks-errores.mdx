@@ -105,7 +105,19 @@ Los eventos que se quedan en `received` son los que fallaron. Un cron que reproc
   reenvía un evento a mano.
 </Callout>
 
-<StripeWebhookFlow />
+```mermaid title="Procesar antes del 200 vs event.id + after()"
+flowchart TD
+  subgraph bad ["Sin idempotencia"]
+    direction TB
+    S1["Stripe evt_1042"]:::info --> W1["Trabajo lento sin 200"]:::warn -->|Timeout + reintento| D1["Cobro o acceso x2"]:::danger
+  end
+
+  subgraph good ["Con stripe_events + after()"]
+    direction TB
+    S2["Stripe evt_1042"]:::info --> K2["INSERT event.id PK"] --> R2["200 rápido + after()"]:::ok
+    S2 -->|Reintento| C2["on conflict: 200 e ignora"]:::warn
+  end
+```
 
 ## 4. Nunca probaste el reintento
 
