@@ -96,6 +96,7 @@ const es = {
       "Llevo más de {years} años construyendo productos web y móviles que se usan de verdad: paneles de control, plataformas con suscripción, pagos y herramientas internas. En mi trabajo actual lideré decisiones técnicas de una plataforma con más de 200 usuarios activos, actualicé su base técnica e integré pagos con Stripe.",
       "Puedo entrar para definir una primera versión, mejorar algo que ya tiene usuarios u ordenar un sistema que cada vez cuesta más cambiar. No necesitas tener todo resuelto; basta con contarme qué quieres lograr o qué te está frenando.",
     ],
+    cvCta: "Descargar CV",
     stats: [
       { value: "{years}+", label: "años construyendo" },
       { value: "380+", label: "usuarios activos" },
@@ -139,6 +140,81 @@ const es = {
         other: "Otros",
       },
     },
+  },
+
+  story: {
+    title: "Mi historia",
+    lead: "Cómo pasé de tenerle miedo a una computadora a trabajar como desarrollador full stack.",
+    cta: "Leer mi historia",
+    back: "Volver a Sobre mí",
+    nextTitle: "¿Estás aprendiendo?",
+    nextBody: "Comparto guías gratis de las herramientas que uso y artículos sobre lo que voy aprendiendo.",
+    resourcesCta: "Ver guías gratis",
+    blogCta: "Leer el blog",
+    sections: [
+      {
+        id: "before",
+        title: "Antes de programar",
+        paragraphs: [
+          "En la secundaria la tecnología no me llamaba la atención. Más bien me daba miedo: nos enseñaron lo básico de una computadora y yo sentía que no iba a saber usarla.",
+          "Había postulado a la universidad, pensando en Administración de Empresas y con otra carrera como segunda opción. No se dio. Nada de eso tenía que ver con programar.",
+          "Fue mi familia la que me animó a probar con la tecnología. Decían que era una buena carrera y que era \"fácil\" encontrar empleo. Lo de fácil lo pongo entre comillas, ya verás por qué.",
+          "Pensé en matricularme en un instituto de mi ciudad. Antes pedí la malla curricular, la revisé con un familiar y decidimos que podía empezar por mi cuenta.",
+        ],
+      },
+      {
+        id: "learning",
+        title: "Aprender desde cero",
+        paragraphs: [
+          "Empecé en 2020, en plena pandemia, con videos de YouTube y cursos de EDteam. Cuando digo desde cero, es desde cero: no sabía nada de programación.",
+          "El miedo a la computadora se me fue usándola. Empecé a moverme mejor con el mouse, a escribir más rápido y a explorar herramientas. Cuando me di cuenta, ya estaba escribiendo código.",
+          "El primer año fue difícil. Me costaba entender conceptos que hoy me parecen sencillos. Me aburría, me abrumaba y empecé a perder las ganas de entrar en este mundo. Aun así seguí.",
+          "Seguí porque necesitaba trabajar y porque mi familia me animaba. En ese tiempo tomé unos cursos de Cisco que daban certificados y se lo contaba a mi familia con orgullo. Me decían que iba por buen camino.",
+          "En el segundo año encontré en Udemy los cursos de Juan Pablo De la torre y se me abrieron los ojos. Lo veía construir proyectos reales con HTML, CSS y JavaScript, y cada vez me gustaba más. Ahí le agarré cariño a esto.",
+          "El primer proyecto que me hizo sentir orgulloso, si no recuerdo mal, fue un sitio de bienes raíces con casas en venta. Era de un curso y lo hice siguiendo el tutorial.",
+          "Luego intenté hacer algo parecido por mi cuenta. Me salió tan feo que lo terminé borrando, así que no te lo puedo enseñar. Después vinieron las librerías, los frameworks y más cursos.",
+        ],
+      },
+      {
+        id: "job-search",
+        title: "Un año buscando trabajo",
+        paragraphs: [
+          "Llegó un momento en que quería tener mi propio sueldo. No tenía un título universitario, así que apunté a empresas del extranjero. Tardé cerca de un año en encontrar empleo.",
+          "En ese tiempo me buscaron algunos clientes freelance para arreglar proyectos que ya existían. Era código de otra persona y yo corregía lo que no se veía bien: carruseles, sidebars, páginas que no se adaptaban al celular. Durante mucho tiempo ni lo conté como experiencia, pero lo fue.",
+          "También tuve muchas entrevistas, con empresas de Chile, Colombia y Panamá, entre otras. Varias no las pasé. Otras sí, pero no me volvieron a contactar. Con algunas quedábamos en hablar cierto día y ese día no pasaba nada.",
+          "De las que no pasé, recuerdo una prueba en vivo: consumir una API con React, mostrar los datos y darles estilos mientras me miraban trabajar. Ese día no me salió. Hoy me parece algo sencillo.",
+          "Todo eso me frustró. Llegué a pensar que esto no era para mí y que debí invertir esos años en otra cosa.",
+        ],
+      },
+      {
+        id: "first-job",
+        title: "Mi primer empleo",
+        paragraphs: [
+          "En 2023 me contactó ABEHA, una empresa de México que buscaba un desarrollador React Native. Hice el proceso, pasé y entré en junio.",
+          "Con mi primer sueldo me compré un monitor. Los que tenía cuando estudiaba los había vendido, y la pantalla de mi Mac me quedaba chica.",
+          "Los primeros días estaba nervioso. Había proyectos nuevos y otros que ya estaban en marcha, yo no dominaba Git y me daba miedo malograr algo. Fui ganando confianza a medida que me sentía más cómodo en la empresa.",
+          "Ese primer empleo me cambió la vida.",
+        ],
+      },
+      {
+        id: "today",
+        title: "Lo que hago hoy",
+        paragraphs: [
+          "Sigo en ABEHA. Entré para hacer apps móviles y poco a poco fui pasando a otras áreas: backend con Laravel, bases de datos y DevOps, con despliegues, servidores y certificados en Google Cloud y AWS.",
+          "Soy más bien introvertido: primero intento resolver las cosas por mi cuenta y, si no puedo, pido ayuda. La IA me ha servido mucho para eso, sobre todo para entender código ajeno. También trabajo más rápido con ella, pero me toca revisar qué cambió en el código, y para eso hay que conocer las bases.",
+          "En 2023 me daba miedo malograr algo con Git. Ahora tengo varios proyectos a cargo: otros desarrolladores me envían sus merge requests y yo los leo, los reviso y los apruebo.",
+        ],
+      },
+      {
+        id: "starting-out",
+        title: "Si estás empezando",
+        paragraphs: [
+          "Si sueñas con ser desarrollador full stack, sigue adelante. Yo empecé sin saber nada y con miedo a no saber usar una computadora.",
+          "Tampoco te voy a decir que es rápido. A mí me tomó mucho tiempo, entre estudiar y conseguir mi primer empleo. Hubo cursos que no entendía y entrevistas que no pasé, y más de una vez me pregunté si estaba perdiendo el tiempo.",
+          "A mí me ayudó encontrar a alguien que enseñara con proyectos reales y ponerme a construir los míos, aunque salieran feos. Si hoy tu primera página te parece horrible, vas igual que yo.",
+        ],
+      },
+    ],
   },
 
   services: {

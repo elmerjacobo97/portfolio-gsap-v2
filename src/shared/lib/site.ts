@@ -19,6 +19,11 @@ export const site = {
 		es: process.env.NEXT_PUBLIC_CAL_LINK ?? "elmer-jacobo-ck9x20/30min",
 		en: process.env.NEXT_PUBLIC_CAL_LINK_EN ?? "elmer-jacobo-ck9x20/30min-en",
 	},
+	/** Public CV per locale, served from `public/cv/`. */
+	cv: {
+		es: "/cv/elmer-jacobo-cv.pdf",
+		en: "/cv/elmer-jacobo-cv-en.pdf",
+	},
 	/** Blog comments live in GitHub Discussions; ids come from https://giscus.app. */
 	giscus: {
 		repo: "elmerjacobo97/portfolio-gsap-v2",

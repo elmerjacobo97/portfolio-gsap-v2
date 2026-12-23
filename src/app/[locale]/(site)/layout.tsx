@@ -57,6 +57,12 @@ export default async function SiteLayout({
 			title: link.label,
 			href: link.href,
 		})),
+		{
+			id: "nav-story",
+			group: "navigation",
+			title: dict.story.title,
+			href: `/${locale}/about`,
+		},
 		...resources.map((resource) => ({
 			id: `res-${resource.slug}`,
 			group: "resources" as const,

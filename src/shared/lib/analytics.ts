@@ -13,6 +13,7 @@ export const ANALYTICS_EVENTS = [
   'contact_cta_click',
   'resource_view',
   'resource_download',
+  'cv_download',
 ] as const
 
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number]

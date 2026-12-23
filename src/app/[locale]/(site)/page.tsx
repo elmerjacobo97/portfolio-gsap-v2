@@ -31,7 +31,7 @@ export default async function Home({
       <Process dict={dict.process} locale={locale} />
       <Experience dict={dict.experience} locale={locale} />
       <Projects dict={dict.projects} locale={locale} />
-      <About dict={dict.about}>
+      <About dict={dict.about} locale={locale} storyCta={dict.story.cta}>
         <GithubActivity dict={dict.about.activity} locale={locale} />
       </About>
       <Resources dict={dict.resources} locale={locale} />

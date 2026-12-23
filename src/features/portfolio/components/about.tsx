@@ -1,15 +1,25 @@
 import Image from "next/image";
+import { Download } from "lucide-react";
 
+import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { Counter } from "@/shared/components/motion/counter";
 import { MediaReveal, Reveal } from "@/shared/components/motion/reveal";
+import { ArrowLink } from "@/shared/components/ui/arrow-link";
+import { buttonClasses } from "@/shared/components/ui/button";
 import { SectionHeader } from "@/shared/components/ui/section-header";
+import { cn } from "@/shared/lib/cn";
+import { site } from "@/shared/lib/site";
 
 export function About({
 	dict,
+	locale,
+	storyCta,
 	children,
 }: {
 	dict: Dictionary["about"];
+	locale: Locale;
+	storyCta: string;
 	children?: React.ReactNode;
 }) {
 	return (
@@ -41,6 +51,26 @@ export function About({
 								{para}
 							</p>
 						))}
+					</div>
+
+					<div className="mt-8 flex flex-wrap items-center gap-3">
+						<a
+							href={site.cv[locale]}
+							download
+							data-analytics-event="cv_download"
+							data-analytics-source="about"
+							className={cn(buttonClasses("outline"), "u-meta gap-2")}
+						>
+							{dict.cvCta}
+							<Download aria-hidden size={16} strokeWidth={1.75} />
+						</a>
+						<ArrowLink
+							href={`/${locale}/about`}
+							tone="outline"
+							className="u-meta"
+						>
+							{storyCta}
+						</ArrowLink>
 					</div>
 
 					{/* gap-x-10 and min-w-0: at three equal columns inside a six-column

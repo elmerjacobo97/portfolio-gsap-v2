@@ -98,6 +98,7 @@ const en = {
       "I have spent more than {years} years building web and mobile products that people use every day: dashboards, subscription platforms, payments, and internal tools. In my current work I led technical decisions for a platform with more than 200 active users, updated its technical base, and integrated Stripe payments.",
       "I can join to define a first version, improve something that already has users, or bring order to a system that keeps getting harder to change. You do not need everything figured out; just tell me what you want to achieve or what is slowing you down.",
     ],
+    cvCta: "Download CV",
     stats: [
       { value: "{years}+", label: "years building" },
       { value: "380+", label: "active users" },
@@ -141,6 +142,81 @@ const en = {
         other: "Other",
       },
     },
+  },
+
+  story: {
+    title: "My story",
+    lead: "How I went from being afraid of computers to working as a full-stack developer.",
+    cta: "Read my story",
+    back: "Back to About",
+    nextTitle: "Are you learning?",
+    nextBody: "I share free guides to the tools I use and articles about what I learn along the way.",
+    resourcesCta: "See free guides",
+    blogCta: "Read the blog",
+    sections: [
+      {
+        id: "before",
+        title: "Before programming",
+        paragraphs: [
+          "In high school I had no interest in technology. If anything, it scared me: they taught us the basics of using a computer, and I felt I would never get the hang of it.",
+          "I had applied to university, with business administration in mind and another degree as my second choice. It didn't work out. None of that had anything to do with programming.",
+          "It was my family who encouraged me to try technology. They said it was a good career and that finding a job was \"easy\". I put easy in quotes, and you'll soon see why.",
+          "I thought about enrolling at a technical institute in my city. First I asked for the curriculum, went over it with a relative, and we decided I could start on my own.",
+        ],
+      },
+      {
+        id: "learning",
+        title: "Learning from scratch",
+        paragraphs: [
+          "I started in 2020, in the middle of the pandemic, with YouTube videos and courses from EDteam. When I say from scratch, I mean it: I knew nothing about programming.",
+          "I lost my fear of the computer by using it. I got better with the mouse, typed faster, and explored tools. Before I knew it, I was writing code.",
+          "The first year was hard. I struggled with concepts that seem simple to me today. I got bored, I felt overwhelmed, and I started to lose the desire to get into this world. Even so, I kept going.",
+          "I kept going because I needed to work and because my family encouraged me. Around that time I took some Cisco courses that gave certificates, and I was proud to tell my family about them. They said I was on the right track.",
+          "In my second year I found Juan Pablo De la torre's courses on Udemy, and they opened my eyes. I watched him build real projects with HTML, CSS, and JavaScript, and I liked it more each time. That's when I grew fond of this.",
+          "The first project that made me proud, if I remember correctly, was a real estate site with houses for sale. It was from a course, and I built it by following the tutorial.",
+          "Then I tried to make something similar on my own. It came out so ugly that I ended up deleting it, so I can't show it to you. After that came libraries, frameworks, and more courses.",
+        ],
+      },
+      {
+        id: "job-search",
+        title: "A year of job hunting",
+        paragraphs: [
+          "There came a point when I wanted to earn my own salary. I didn't have a university degree, so I looked at companies abroad. It took me about a year to find a job.",
+          "During that time a few freelance clients came to me to fix projects that already existed. It was someone else's code, and I fixed what didn't look right: carousels, sidebars, pages that didn't adapt to mobile. For a long time I didn't even count it as experience, but it was.",
+          "I also had many interviews, with companies in Chile, Colombia, and Panama, among others. Several I didn't pass. Others I did, but they never contacted me again. With some we agreed to talk on a certain day, and that day nothing happened.",
+          "Of the ones I didn't pass, I remember a live test: fetch data from an API with React, display it, and style it while they watched me work. That day I didn't pull it off. Today it seems simple to me.",
+          "All of it was frustrating. I came to think this wasn't for me and that I should have spent those years on something else.",
+        ],
+      },
+      {
+        id: "first-job",
+        title: "My first job",
+        paragraphs: [
+          "In 2023 ABEHA, a company in Mexico that was looking for a React Native developer, contacted me. I went through the process, passed, and started in June.",
+          "With my first paycheck I bought a monitor. I had sold the ones I had when I was studying, and my Mac's screen was too small for me.",
+          "I was nervous in those first days. Some projects were new and others were already up and running, I wasn't fluent in Git, and I was afraid of breaking something. My confidence grew as I felt more comfortable at the company.",
+          "That first job changed my life.",
+        ],
+      },
+      {
+        id: "today",
+        title: "What I do today",
+        paragraphs: [
+          "I'm still at ABEHA. I joined to build mobile apps and gradually moved into other areas: backend with Laravel, databases, and DevOps, with deployments, servers, and certificates on Google Cloud and AWS.",
+          "I'm more of an introvert: I try to solve things on my own first, and if I can't, I ask for help. AI has been very useful for that, especially for understanding other people's code. I also work faster with it, but it's my job to review what changed in the code, and for that you need to know the basics.",
+          "In 2023 I was afraid of breaking something with Git. Now I'm in charge of several projects: other developers send me their merge requests, and I read, review, and approve them.",
+        ],
+      },
+      {
+        id: "starting-out",
+        title: "If you are just starting",
+        paragraphs: [
+          "If you dream of becoming a full-stack developer, keep going. I started knowing nothing and afraid I would never learn to use a computer.",
+          "I won't tell you it's quick, either. It took me a long time, between studying and getting my first job. There were courses I didn't understand and interviews I didn't pass, and more than once I wondered if I was wasting my time.",
+          "What helped me was finding someone who taught with real projects, and building my own even when they came out ugly. If your first page looks horrible to you today, you're right where I was.",
+        ],
+      },
+    ],
   },
 
   services: {
