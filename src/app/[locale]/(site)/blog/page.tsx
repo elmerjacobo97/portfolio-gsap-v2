@@ -10,7 +10,7 @@ import { site } from "@/shared/lib/site";
 import { BlogSearch } from "@/features/blog/components/blog-search";
 import { PostCard } from "@/features/blog/components/post-card";
 import { PostList } from "@/features/blog/components/post-list";
-import { SectionHeader } from "@/shared/components/ui/section-header";
+import { PageHeader } from "@/shared/components/ui/page-header";
 import { NewsletterSignup } from "@/features/newsletter/components/newsletter-signup";
 
 export async function generateMetadata({
@@ -61,14 +61,15 @@ export default async function BlogIndex({
 
 	return (
 		<main id="main" className="pt-32 pb-[var(--spacing-section)] md:pt-44">
-			<h1 className="sr-only">{dict.blog.title}</h1>
-
 			<div className="grid-page">
-				<SectionHeader
-					index={dict.blog.index}
-					title={dict.blog.title}
-					lead={dict.blog.lead}
-				/>
+				<div className="col-span-12 lg:col-span-10 lg:col-start-2">
+					<PageHeader
+						backHref={`/${locale}`}
+						backLabel={dict.nav.backHome}
+						title={dict.blog.title}
+						lead={dict.blog.lead}
+					/>
+				</div>
 			</div>
 
 			{posts.length === 0 ? (

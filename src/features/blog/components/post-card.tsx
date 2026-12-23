@@ -57,7 +57,7 @@ export function PostCard({
 			</div>
 
 			<div className="relative mt-5 flex flex-1 flex-col">
-				<h3 className="text-h2 u-wide">
+				<h2 className="text-h2 u-wide">
 					<ViewTransition
 						name={`post-title-${post.slug}`}
 						share="morph"
@@ -70,7 +70,7 @@ export function PostCard({
 							{post.title}
 						</TransitionLink>
 					</ViewTransition>
-				</h3>
+				</h2>
 				<div className="mt-3 flex flex-1 items-end justify-between gap-6">
 					<p className="text-body text-text-secondary line-clamp-3 max-w-[54ch] self-start">
 						{post.description}

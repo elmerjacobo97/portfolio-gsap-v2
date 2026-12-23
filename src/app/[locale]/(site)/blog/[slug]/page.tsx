@@ -1,11 +1,10 @@
-import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeShiki from "@shikijs/rehype";
 import remarkGfm from "remark-gfm";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { hasLocale, locales, localeTag } from "@/shared/i18n/config";
 import { getDictionary } from "@/shared/i18n/get-dictionary";
@@ -25,6 +24,7 @@ import { remarkMermaid } from "@/features/blog/utils/remark-mermaid";
 import { buildAlternates } from "@/shared/lib/seo";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
+import { PageHeader } from "@/shared/components/ui/page-header";
 import { createMdxComponents } from "@/features/blog/components/mdx-components";
 import { AuthorBox } from "@/features/blog/components/author-box";
 import { PostComments } from "@/features/blog/components/post-comments";
@@ -35,7 +35,7 @@ import { Reactions } from "@/features/blog/components/reactions";
 import {
 	DesktopTableOfContents,
 	MobileTableOfContents,
-} from "@/features/blog/components/table-of-contents";
+} from "@/shared/components/layout/table-of-contents";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -168,7 +168,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 		>
 			{hasToc ? (
 				<MobileTableOfContents
-					title={dict.blog.tocTitle}
+					title={dict.nav.tocTitle}
 					headings={headings}
 				/>
 			) : null}
@@ -182,85 +182,69 @@ export default async function BlogArticle({ params }: { params: Params }) {
 				<div
 					className={
 						hasToc
-							? "col-span-12 lg:col-span-8 lg:col-start-1 xl:col-span-7 xl:col-start-2"
-							: "col-span-12 lg:col-span-8 lg:col-start-3"
+							? "reading-column col-span-12 lg:col-span-8 lg:col-start-1 xl:col-span-7 xl:col-start-2"
+							: "reading-column col-span-12 lg:col-span-10 lg:col-start-2"
 					}
 				>
-					<TransitionLink
-						href={`/${locale}/blog`}
-						preferBack
-						className="group u-label text-text-dim hover:text-accent hover:bg-surface-inset -ml-3 inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-2.5 transition-colors duration-200"
-					>
-						<ArrowLeft
-							aria-hidden
-							size={14}
-							strokeWidth={1.75}
-							className="transition-transform duration-200 group-hover:-translate-x-0.5"
-						/>
-						{dict.blog.backToBlog}
-					</TransitionLink>
-
-					<header className="mt-10">
-						<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-							<time dateTime={isoDate} className="u-meta text-accent">
-								{formatPostDate(post.date, locale)}
-							</time>
-							{updatedAt ? (
-								<>
+					<PageHeader
+						backHref={`/${locale}/blog`}
+						backLabel={dict.blog.backToBlog}
+						title={post.title}
+						titleTransitionName={`post-title-${slug}`}
+						lead={post.description}
+						meta={
+							<>
+								<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+									<time dateTime={isoDate} className="u-meta text-accent">
+										{formatPostDate(post.date, locale)}
+									</time>
+									{updatedAt ? (
+										<>
+											<span aria-hidden className="u-meta text-outline">
+												/
+											</span>
+											<span className="u-meta text-text-dim">
+												{dict.blog.updatedOn}{" "}
+												<time dateTime={updatedAt.toISOString()}>
+													{formatPostDate(updatedAt, locale)}
+												</time>
+											</span>
+										</>
+									) : null}
 									<span aria-hidden className="u-meta text-outline">
 										/
 									</span>
 									<span className="u-meta text-text-dim">
-										{dict.blog.updatedOn}{" "}
-										<time dateTime={updatedAt.toISOString()}>
-											{formatPostDate(updatedAt, locale)}
-										</time>
+										{post.readingMinutes} {dict.blog.readingUnit}
 									</span>
-								</>
-							) : null}
-							<span aria-hidden className="u-meta text-outline">
-								/
-							</span>
-							<span className="u-meta text-text-dim">
-								{post.readingMinutes} {dict.blog.readingUnit}
-							</span>
-							<PostViews
-								oneLabel={dict.blog.viewsOne}
-								manyLabel={dict.blog.viewsMany}
-								numberLocale={localeTag[locale]}
-							/>
-						</div>
+									<PostViews
+										oneLabel={dict.blog.viewsOne}
+										manyLabel={dict.blog.viewsMany}
+										numberLocale={localeTag[locale]}
+									/>
+								</div>
 
-						{post.category || tags.length > 0 ? (
-							<ul className="mt-4 flex flex-wrap gap-2">
-								{post.category ? (
-									<li>
-										<span className="u-label border-rule bg-surface-inset text-text-dim inline-flex rounded-md border px-3 py-1.5">
-											{post.category}
-										</span>
-									</li>
+								{post.category || tags.length > 0 ? (
+									<ul className="mt-4 flex flex-wrap gap-2">
+										{post.category ? (
+											<li>
+												<span className="u-label border-rule bg-surface-inset text-text-dim inline-flex rounded-md border px-3 py-1.5">
+													{post.category}
+												</span>
+											</li>
+										) : null}
+										{tags.map((tag) => (
+											<li key={tag}>
+												<span className="u-label border-rule bg-surface-inset text-text-dim inline-flex rounded-md border px-3 py-1.5">
+													{tag}
+												</span>
+											</li>
+										))}
+									</ul>
 								) : null}
-								{tags.map((tag) => (
-									<li key={tag}>
-										<span className="u-label border-rule bg-surface-inset text-text-dim inline-flex rounded-md border px-3 py-1.5">
-											{tag}
-										</span>
-									</li>
-								))}
-							</ul>
-						) : null}
-
-						<ViewTransition
-							name={`post-title-${slug}`}
-							share="morph"
-							default="none"
-						>
-							<h1 className="text-h1 u-wide mt-6 w-fit">{post.title}</h1>
-						</ViewTransition>
-						<p className="text-lead text-text-secondary mt-6 max-w-[58ch]">
-							{post.description}
-						</p>
-					</header>
+							</>
+						}
+					/>
 
 					{post.cover ? (
 						<Image
@@ -268,7 +252,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 							alt={post.coverAlt ?? ""}
 							width={1200}
 							height={630}
-							sizes="(max-width: 1024px) 100vw, 66vw"
+							sizes="(max-width: 767px) 100vw, 44rem"
 							priority
 							unoptimized={!post.cover.startsWith("/")}
 							className="border-rule mt-10 h-auto w-full rounded-2xl border"
@@ -391,7 +375,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 
 				{hasToc ? (
 					<DesktopTableOfContents
-						title={dict.blog.tocTitle}
+						title={dict.nav.tocTitle}
 						headings={headings}
 					/>
 				) : null}

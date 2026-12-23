@@ -175,7 +175,7 @@ export const services: readonly Service[] = [
 			en: "Custom systems",
 		},
 		pitch: {
-			es: "Paneles, herramientas internas y plataformas con suscripción que reemplazan hojas de cálculo y trabajo manual.",
+			es: "Paneles, herramientas internas y plataformas con suscripción en lugar de hojas de cálculo.",
 			en: "Panels, internal tools, and subscription platforms that replace spreadsheets and manual work.",
 		},
 		deliverables: {
@@ -247,21 +247,21 @@ export const services: readonly Service[] = [
 			en: "Payments, integrations, and internal systems",
 		},
 		pitch: {
-			es: "Cobros con Stripe, conexión con otros sistemas y un sistema interno ordenado, listo para crecer. También arreglo sistemas que ya cuesta cambiar.",
-			en: "Stripe payments, connections to other systems, and a well-organized internal system, ready to grow. I also fix systems that have become hard to change.",
+			es: "Cobros con Stripe, conexión con otros sistemas y arreglo de sistemas que ya cuesta cambiar.",
+			en: "Stripe payments, connections to other systems, and fixes for systems that are hard to change.",
 		},
 		deliverables: {
 			es: [
-				"Pasar tus datos a un sistema nuevo sin perderlos (Laravel, PostgreSQL)",
-				"Cobros con Stripe y pruebas automáticas antes de que un error llegue al usuario",
-				"Despliegue en servidores Linux/VM (Google Cloud o AWS por SSH), dominios, SSL y redirecciones",
-				"Revisión de arquitectura para que cambiar una parte no rompa otra",
+				"Migración de datos sin pérdidas (Laravel, PostgreSQL)",
+				"Cobros con Stripe cubiertos por pruebas automáticas",
+				"Servidores Linux en Google Cloud o AWS, dominios y SSL",
+				"Revisión de arquitectura para cambiar sin romper",
 			],
 			en: [
-				"Moving your data to a new system without losing it (Laravel, PostgreSQL)",
-				"Stripe billing and automated tests that catch errors before users see them",
-				"Linux/VM server setup (Google Cloud or AWS over SSH), domains, SSL certificates, and redirects",
-				"Architecture review so changing one part does not break another",
+				"Data migration without losses (Laravel, PostgreSQL)",
+				"Stripe billing covered by automated tests",
+				"Linux servers on Google Cloud or AWS, domains, and SSL",
+				"Architecture review so changes do not break other parts",
 			],
 		},
 		timeline: {
@@ -319,21 +319,21 @@ export const services: readonly Service[] = [
 			en: "AI for digital products",
 		},
 		pitch: {
-			es: "Integro IA en webs, apps o sistemas a medida para resolver una tarea concreta de tu negocio. Primero definimos el problema; después elegimos la solución más simple.",
-			en: "I integrate AI into websites, apps, or custom systems for one concrete task in your business. We define the problem first, then choose the simplest solution.",
+			es: "IA en tu web, app o sistema para resolver una tarea concreta con la solución más simple.",
+			en: "AI in your website, app, or system to solve one concrete task with the simplest solution.",
 		},
 		deliverables: {
 			es: [
-				"Funciones con IA integradas en tu web, app o panel (generación, clasificación o extracción de datos)",
-				"Salidas estructuradas y predecibles conectadas a los datos reales de tu producto",
-				"Límites claros, validaciones y revisión humana antes de ejecutar acciones críticas",
-				"Prompts versionados y documentación para mantenerlo sin depender de pruebas sueltas",
+				"Funciones que generan, clasifican o extraen datos",
+				"Respuestas estructuradas, conectadas a tus datos reales",
+				"Límites y revisión humana antes de acciones críticas",
+				"Prompts versionados y documentación para tu equipo",
 			],
 			en: [
-				"AI features integrated into your website, app, or dashboard (generation, classification, or data extraction)",
-				"Structured, predictable outputs wired to your product's real data",
-				"Clear guardrails, validation, and human review before critical actions",
-				"Versioned prompts and documentation so your team can maintain it cleanly",
+				"Features that generate, classify, or extract data",
+				"Structured outputs connected to your real data",
+				"Guardrails and human review before critical actions",
+				"Versioned prompts and documentation for your team",
 			],
 		},
 		timeline: {
@@ -391,21 +391,21 @@ export const services: readonly Service[] = [
 			en: "AI agent consulting",
 		},
 		pitch: {
-			es: "Sesiones prácticas 1-a-1 o para equipos para trabajar con agentes de IA en proyectos reales (Claude Code, OpenCode, Codex y similares): skills, MCP y flujos completos.",
-			en: "Hands-on 1-on-1 or team sessions to work with AI coding agents on real projects (Claude Code, OpenCode, Codex, and similar tools): skills, MCP, and end-to-end workflows.",
+			es: "Sesiones 1 a 1 o para equipos con Claude Code, OpenCode o Codex, sobre proyectos reales.",
+			en: "1-on-1 or team sessions with Claude Code, OpenCode, or Codex, working on real projects.",
 		},
 		deliverables: {
 			es: [
-				"Configuración de agentes, servidores MCP y permisos adaptados a tu stack y repositorio",
-				"Creación de skills propios, agentes personalizados e instrucciones versionadas en git",
-				"Flujo completo para planificar, auditar y programar sin depender de prompts improvisados",
-				"Práctica directa sobre tu proyecto real y guía documentada para reutilizar con tu equipo",
+				"Agentes, servidores MCP y permisos para tu repositorio",
+				"Skills, agentes propios e instrucciones versionadas en git",
+				"Flujo completo para planificar, auditar y programar",
+				"Práctica en tu proyecto y guía para tu equipo",
 			],
 			en: [
-				"Agent setup, MCP servers, and permissions tailored to your stack and repository",
-				"Authoring custom skills, specialized agents, and git-versioned instructions",
-				"End-to-end workflow to plan, verify, and ship code without improvised prompts",
-				"Live practice on your real codebase plus documented guides your team can reuse",
+				"Agents, MCP servers, and permissions for your repository",
+				"Custom skills, agents, and git-versioned instructions",
+				"A complete workflow to plan, verify, and ship code",
+				"Practice on your codebase and a guide for your team",
 			],
 		},
 		timeline: {

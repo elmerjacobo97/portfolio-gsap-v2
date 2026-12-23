@@ -8,7 +8,7 @@ import { ResourcesGrid } from "@/features/portfolio/components/resources-grid";
 import { ResourceSearch } from "@/features/portfolio/components/resource-search";
 import { buildAlternates } from "@/shared/lib/seo";
 import { site } from "@/shared/lib/site";
-import { SectionHeader } from "@/shared/components/ui/section-header";
+import { PageHeader } from "@/shared/components/ui/page-header";
 
 export async function generateMetadata({
 	params,
@@ -52,17 +52,18 @@ export default async function ResourcesIndex({
 
 	return (
 		<main id="main" className="pt-32 pb-[var(--spacing-section)] md:pt-44">
-			<h1 className="sr-only">{dict.resources.title}</h1>
-
 			<div className="grid-page">
-				<SectionHeader
-					index={dict.resources.index}
-					title={dict.resources.title}
-					lead={dict.resources.lead}
-				/>
+				<div className="col-span-12 lg:col-span-10 lg:col-start-2">
+					<PageHeader
+						backHref={`/${locale}#resources`}
+						backLabel={dict.nav.backHome}
+						title={dict.resources.title}
+						lead={dict.resources.lead}
+					/>
+				</div>
 			</div>
 
-			<div className="grid-page mt-16 md:mt-20">
+			<div className="grid-page mt-12 md:mt-16">
 				<div className="col-span-12 lg:col-span-10 lg:col-start-2">
 					<ResourceSearch
 						label={dict.resources.searchLabel}

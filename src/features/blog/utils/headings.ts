@@ -1,8 +1,4 @@
-export interface PostHeading {
-	id: string;
-	text: string;
-	level: 2 | 3;
-}
+import type { PageHeading } from "@/shared/components/layout/table-of-contents";
 
 /**
  * Deterministic, ASCII-safe slug for markdown headings (Spanish & English).
@@ -37,8 +33,8 @@ function createUniqueSlugger() {
 /**
  * Extracts h2 and h3 headings from raw MDX content, skipping fenced code blocks.
  */
-export function extractHeadings(markdown: string): PostHeading[] {
-	const headings: PostHeading[] = [];
+export function extractHeadings(markdown: string): PageHeading[] {
+	const headings: PageHeading[] = [];
 	const nextSlug = createUniqueSlugger();
 	let inFence = false;
 

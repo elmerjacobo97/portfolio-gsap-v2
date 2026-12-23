@@ -27,6 +27,8 @@ const en = {
     activateDark: "Activate dark mode",
     search: "Search site",
     backToTop: "Back to top",
+    backHome: "Back to home",
+    tocTitle: "On this page",
   },
 
   hero: {
@@ -171,11 +173,9 @@ const en = {
     index: "06",
     title: "Resources",
     lead: "PDF guides and cheatsheets I use day to day. Open them here or download them for free.",
-    previewLabel: "PDF preview",
     readGuideLabel: "Interactive guide",
     openLabel: "Open",
     downloadLabel: "Download",
-    closeLabel: "Close",
     formatLabel: "PDF",
     pagesUnit: "pp.",
     viewAllLabel: "View all resources",
@@ -284,7 +284,6 @@ const en = {
   },
 
   blog: {
-    index: "09",
     title: "Blog",
     lead: "I write about how digital products get built and kept alive: decisions, costs, and process for small and mid-sized businesses.",
     searchLabel: "Search articles",
@@ -296,7 +295,6 @@ const en = {
     readPost: "Read article",
     backToBlog: "Back to blog",
     readingUnit: "min read",
-    tocTitle: "On this page",
     copyCode: "Copy",
     copiedCode: "Copied",
     copyHeadingLink: "Link to this section",

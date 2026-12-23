@@ -25,6 +25,8 @@ const es = {
     activateDark: "Activar modo oscuro",
     search: "Buscar en el sitio",
     backToTop: "Volver arriba",
+    backHome: "Volver al inicio",
+    tocTitle: "En esta página",
   },
 
   hero: {
@@ -169,11 +171,9 @@ const es = {
     index: "06",
     title: "Recursos",
     lead: "Guías y cheatsheets en PDF que uso en mi día a día. Ábrelos aquí o descárgalos gratis.",
-    previewLabel: "Vista previa PDF",
     readGuideLabel: "Ver guía interactiva",
     openLabel: "Abrir",
     downloadLabel: "Descargar",
-    closeLabel: "Cerrar",
     formatLabel: "PDF",
     pagesUnit: "págs.",
     viewAllLabel: "Ver todos los recursos",
@@ -281,7 +281,6 @@ const es = {
   },
 
   blog: {
-    index: "09",
     title: "Blog",
     lead: "Escribo sobre cómo se construyen y se mantienen los productos digitales: decisiones, costos y procesos para negocios pequeños y medianos.",
     searchLabel: "Buscar artículos",
@@ -293,7 +292,6 @@ const es = {
     readPost: "Leer artículo",
     backToBlog: "Volver al blog",
     readingUnit: "min de lectura",
-    tocTitle: "En este artículo",
     copyCode: "Copiar",
     copiedCode: "Copiado",
     copyHeadingLink: "Enlace a esta sección",

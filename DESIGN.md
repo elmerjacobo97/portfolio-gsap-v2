@@ -70,7 +70,7 @@ The Elmer Jacobo portfolio uses a **dark-default modern editorial/technical syst
 
 Corners follow a restrained, concentric precision scale — never `rounded-full` pills on buttons or cards:
 
-- **`rounded-2xl` (16px):** Modals (`CaseStudyDialog`, `CommandPalette`, PDF preview, Cal booking), major cards & panels (`Experience`, `Process`, `Services`, `ResourceCard`, `PostCard`, `Faq` container, `Contact` channels panel), `MediaPlate` frames, and the `About` portrait.
+- **`rounded-2xl` (16px):** Modals (`CaseStudyDialog`, `CommandPalette`, Cal booking), major cards & panels (`Experience`, `Process`, `Services`, `ResourceCard`, `PostCard`, `Faq` container, `Contact` channels panel), `MediaPlate` frames, and the `About` portrait.
 - **`rounded-xl` (12px):** Nested containers inside cards (metric strips, form inputs, search bars, `ChannelRow`, hero step cells, code blocks, `TableOfContents`, `Callout`, cheatsheet tips, toasts).
 - **`rounded-lg` (8px):** Buttons, CTAs (`ArrowLink` action/outline, submit, details, download), nav links, theme/locale/search controls, `Pill` availability badge, category filters, FAQ toggle buttons.
 - **`rounded-md` (6px):** Compact metadata tags (tech stack chips, language badges, `<kbd>` keys, inline command tokens, code copy buttons).
@@ -80,6 +80,7 @@ Corners follow a restrained, concentric precision scale — never `rounded-full`
 
 - Major sections separate with a single top `border-t border-rule` on `<section>`.
 - `SectionHeader` sits cleanly in whitespace without a redundant horizontal rule beneath it.
+- Internal pages open with `PageHeader`: a link one level up, optional metadata, the title, and the lead stacked below it, all on the content's left edge (column 2 on desktop) and without a section number.
 - Cards and containers own their single `border border-rule`; lists inside containers (FAQ, Related Posts, metrics bands) use `divide-y` / `divide-x` without stacked outer rules.
 
 ## Typography Scale
@@ -93,7 +94,7 @@ Two companion Geist typefaces loaded on `<html>` (`src/app/[locale]/layout.tsx` 
 | --- | --- | --- |
 | `mega` | `clamp(3.25rem, 10.5vw, 10.5rem)` | Two-line Hero name |
 | `display` | `clamp(2.5rem, 6vw, 5.5rem)` | Closing Contact headline |
-| `h1` | `clamp(2rem, 4vw, 3.5rem)` | Section headings (`SectionHeader`) & detail page `<h1>` |
+| `h1` | `clamp(2rem, 4vw, 3.5rem)` | Section headings (`SectionHeader`) & internal page `<h1>` (`PageHeader`) |
 | `h2` | `clamp(1.375rem, 2.2vw, 2rem)` | Card titles across Services, Experience, Projects, Process, Resources, Blog & Footer marquee |
 | `h3` | `clamp(1.125rem, 1.45vw, 1.375rem)` | Row titles, tabs, FAQ questions, metric figures, prose `<h2>` |
 | `lead` | `clamp(1.0625rem, 1.5vw, 1.4375rem)` | Section leads & taglines |

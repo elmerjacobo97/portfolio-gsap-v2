@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, ChevronDown } from "lucide-react";
 
 import { services } from "../data/services";
@@ -25,7 +25,6 @@ export function Services({
 }) {
 	const [active, setActive] = useState(0);
 	const reduced = useReducedMotion();
-	const activeService = services[active];
 
 	const handleQuote = (
 		event: React.MouseEvent<HTMLAnchorElement>,
@@ -173,26 +172,39 @@ export function Services({
 					</div>
 				</div>
 
-				<div className="surface-sheen border-rule bg-surface-inset relative col-span-12 hidden overflow-hidden rounded-2xl border lg:col-span-7 lg:block lg:min-h-[36rem]">
-					<AnimatePresence mode="wait" initial={false}>
-						<m.article
-							key={activeService.code}
-							id={`service-panel-${activeService.code}-desktop`}
-							aria-labelledby={`service-button-${activeService.code}`}
-							initial={reduced ? false : { opacity: 0, y: 8 }}
-							animate={{ opacity: 1, y: 0 }}
-							exit={reduced ? undefined : { opacity: 0 }}
-							transition={{ duration: 0.25, ease: MOTION_EASE }}
-							className="flex flex-col p-6 sm:p-8 lg:p-10"
-						>
-							<ServiceDetails
-								service={activeService}
-								dict={dict}
-								locale={locale}
-								onQuote={handleQuote}
-							/>
-						</m.article>
-					</AnimatePresence>
+				<div className="surface-sheen border-rule bg-surface-inset relative col-span-12 hidden overflow-hidden rounded-2xl border lg:col-span-7 lg:grid">
+					{/* Every panel shares one grid cell, so the tallest sets a constant height. */}
+					{services.map((service, index) => {
+						const selected = index === active;
+
+						return (
+							<m.article
+								key={service.code}
+								id={`service-panel-${service.code}-desktop`}
+								aria-labelledby={`service-button-${service.code}`}
+								inert={!selected}
+								initial={false}
+								animate={selected ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+								transition={{
+									duration: reduced || !selected ? 0 : 0.25,
+									ease: MOTION_EASE,
+								}}
+								className={cn(
+									"col-start-1 row-start-1 flex min-w-0 flex-col p-6 sm:p-8 lg:p-10",
+									!selected && "invisible",
+								)}
+							>
+								{/* Remounting on selection replays the timeline bars. */}
+								<ServiceDetails
+									key={String(selected)}
+									service={service}
+									dict={dict}
+									locale={locale}
+									onQuote={handleQuote}
+								/>
+							</m.article>
+						);
+					})}
 				</div>
 			</Reveal>
 
@@ -248,7 +260,7 @@ function ServiceDetails({
 					{dict.modeLabel} / {service.code}
 				</p>
 
-				<h3 className="text-h2 u-wide mt-8 max-w-[18ch]">
+				<h3 className="text-h2 u-wide mt-8 max-w-[24ch]">
 					{t(service.title, locale)}
 				</h3>
 				<p className="text-lead text-text-secondary mt-5 max-w-[44ch]">
@@ -276,7 +288,7 @@ function ServiceDetails({
 				/>
 			</div>
 
-			<div className="relative z-10 mt-6">
+			<div className="relative z-10 mt-6 lg:mt-auto lg:pt-6">
 				<a
 					href="#contact"
 					onClick={(event) => onQuote?.(event, service.scopeIndex)}

@@ -144,6 +144,12 @@
   );
 }
 
+/* Long-form column: 65ch at `.post-body` size, so media and cards end where the text does. */
+@utility reading-column {
+  width: 100%;
+  max-width: calc(65ch * 1.125);
+}
+
 /* Subtle bottom vignette to ground photography and project plates against the canvas. */
 @utility media-scrim {
   background-image: linear-gradient(

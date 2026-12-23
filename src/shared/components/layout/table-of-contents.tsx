@@ -9,11 +9,16 @@ import {
 	INTERACTION_TRANSITION,
 	prefersReducedMotion,
 } from "@/shared/lib/motion";
-import type { PostHeading } from "../utils/headings";
+
+export interface PageHeading {
+	id: string;
+	text: string;
+	level: 2 | 3;
+}
 
 const ACTIVE_OFFSET_PX = 148;
 
-function useActiveHeading(headings: PostHeading[]) {
+function useActiveHeading(headings: PageHeading[]) {
 	const [activeId, setActiveId] = useState<string | null>(null);
 
 	useEffect(() => {
@@ -108,7 +113,7 @@ function navigateToHeading(
 
 interface TableOfContentsProps {
 	title: string;
-	headings: PostHeading[];
+	headings: PageHeading[];
 }
 
 export function MobileTableOfContents({
