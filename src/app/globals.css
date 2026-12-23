@@ -44,6 +44,9 @@
   --color-accent-fill: var(--color-bone-500);
   --color-on-accent: var(--color-ink-950);
   --color-scrim: var(--color-ink-950);
+  --color-print: var(--color-chalk-50); /* photo print paper, light in both themes */
+  --color-print-accent: var(--color-bone-500);
+  --color-on-print: var(--color-ink-950);
 
   /* ── TYPE ───────────────────────────────────────────────────────────── */
   --font-display: var(--font-geist-pixel), ui-monospace, "SF Mono", monospace;
@@ -463,6 +466,7 @@ html.light .post-body aside :not(pre) > code {
     --color-accent-fill: #0a0a09;
     --color-on-accent: #f3f0e8;
     --color-scrim: #0a0a09;
+    --color-print: #ffffff;
     --diagram-danger-bg: #fdebe8;
     --diagram-danger-border: #c44536;
     --diagram-danger-text: #8c2318;

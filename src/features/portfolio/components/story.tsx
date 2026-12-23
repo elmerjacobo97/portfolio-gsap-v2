@@ -30,57 +30,80 @@ function StoryParagraph({ text }: { text: string }) {
 	);
 }
 
-function StoryFigure({
+/** A photo mounted on paper, with its caption written on the margin. */
+function StoryPrint({
 	photo,
 	locale,
 	sizes,
+	captionFirst = false,
+	className,
 }: {
 	photo: StoryPhoto;
 	locale: Locale;
 	sizes: string;
+	captionFirst?: boolean;
+	className: string;
 }) {
 	return (
-		<figure>
+		<figure
+			className={`border-rule text-on-print flex rounded-lg border p-2 sm:p-3 ${captionFirst ? "flex-col-reverse" : "flex-col"} ${className}`}
+		>
 			<Image
 				src={photo.src}
 				alt={t(photo.alt, locale)}
 				{...STORY_PHOTO_SIZE}
 				sizes={sizes}
-				className="m-0! h-auto"
+				style={{ filter: `brightness(${photo.brightness})` }}
+				className="m-0! h-auto rounded-xs! border-0!"
 			/>
-			<figcaption className="u-meta text-text-dim mt-3">
+			<figcaption
+				className={`text-body px-1 leading-snug sm:text-lg ${captionFirst ? "pb-2 sm:pb-3" : "pt-2 sm:pt-3"}`}
+			>
 				{t(photo.caption, locale)}
 			</figcaption>
 		</figure>
 	);
 }
 
-/** Photos that follow the same paragraph share one row from `sm` up. */
-function StoryPhotoRow({
+/** One photo is a loose print; two after the same paragraph overlap as then and now. */
+function StoryPrints({
 	photos,
 	locale,
 }: {
 	photos: readonly StoryPhoto[];
 	locale: Locale;
 }) {
-	if (photos.length === 0) return null;
+	const [first, second] = photos;
+	if (!first) return null;
 
-	const isPair = photos.length > 1;
+	if (!second) {
+		return (
+			<div className="my-12!">
+				<StoryPrint
+					photo={first}
+					locale={locale}
+					sizes="(max-width: 767px) 90vw, 38rem"
+					className="bg-print mx-auto w-11/12 -rotate-2 sm:w-5/6"
+				/>
+			</div>
+		);
+	}
 
 	return (
-		<div className={`my-10! grid gap-6 ${isPair ? "sm:grid-cols-2" : ""}`}>
-			{photos.map((photo) => (
-				<StoryFigure
-					key={photo.src}
-					photo={photo}
-					locale={locale}
-					sizes={
-						isPair
-							? "(max-width: 639px) 100vw, (max-width: 767px) 50vw, 22rem"
-							: "(max-width: 767px) 100vw, 44rem"
-					}
-				/>
-			))}
+		<div className="my-12!">
+			<StoryPrint
+				photo={first}
+				locale={locale}
+				sizes="(max-width: 767px) 75vw, 31rem"
+				captionFirst
+				className="bg-print w-3/4 -rotate-3 sm:w-2/3"
+			/>
+			<StoryPrint
+				photo={second}
+				locale={locale}
+				sizes="(max-width: 767px) 75vw, 31rem"
+				className="bg-print-accent relative -mt-[16%] ml-auto w-3/4 rotate-2 sm:w-2/3"
+			/>
 		</div>
 	);
 }
@@ -106,7 +129,7 @@ export function Story({
 						return (
 							<Fragment key={paragraph}>
 								<StoryParagraph text={paragraph} />
-								<StoryPhotoRow photos={photos} locale={locale} />
+								<StoryPrints photos={photos} locale={locale} />
 							</Fragment>
 						);
 					})}

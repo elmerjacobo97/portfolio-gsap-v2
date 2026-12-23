@@ -76,6 +76,12 @@ Corners follow a restrained, concentric precision scale — never `rounded-full`
 - **`rounded-md` (6px):** Compact metadata tags (tech stack chips, language badges, `<kbd>` keys, inline command tokens, code copy buttons).
 - **`rounded-full` (9999px):** Reserved strictly for circular 6px–8px status dots.
 
+## Photo Prints
+
+- The `/about` story mounts its photos on paper (`print`, `print-accent`, `on-print` tokens; `rounded-lg` paper, `rounded-xs` photo) with the caption on the margin and a static tilt of 2–3 degrees.
+- One photo is a loose print. Two photos after the same paragraph overlap as then and now, the newer one on `print-accent`.
+- This treatment is only for personal memories; project and product media keep `MediaPlate`.
+
 ## Border Discipline
 
 - Major sections separate with a single top `border-t border-rule` on `<section>`.
