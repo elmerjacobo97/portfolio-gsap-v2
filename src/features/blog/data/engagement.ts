@@ -1,3 +1,5 @@
+import type { SocialIconName } from '@/shared/components/ui/social-links'
+
 export const REACTIONS = ['like', 'love', 'fire'] as const
 
 export type Reaction = (typeof REACTIONS)[number]
@@ -11,7 +13,7 @@ export const POSTS_PER_PAGE = 8
 
 interface ShareTarget {
 	id: string
-	label: string
+	label: SocialIconName
 	href: (share: { url: string; title: string }) => string
 }
 
