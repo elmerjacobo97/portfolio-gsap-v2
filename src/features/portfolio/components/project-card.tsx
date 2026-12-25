@@ -68,7 +68,7 @@ export function ProjectCard({
 			</MediaReveal>
 
 			<Reveal className="mt-6 flex flex-1 flex-col">
-				<div className="flex-1">
+				<div>
 					<h3 className="text-h2 u-wide">
 						{project.body.length > 0 ? (
 							<button
@@ -103,18 +103,25 @@ export function ProjectCard({
 					</p>
 				</div>
 
-				<div className="mt-6 flex flex-col">
+				<div className="mt-6 flex flex-1 flex-col">
 					{project.metrics.length > 0 ? (
 						<dl className="bg-surface-inset border-rule divide-rule grid grid-cols-1 divide-y overflow-hidden rounded-xl border sm:grid-flow-col sm:auto-cols-fr sm:divide-x sm:divide-y-0">
 							{project.metrics.map((metric) => (
 								<div
 									key={t(metric.label, locale)}
-									className="flex flex-col gap-1 px-4 py-3.5"
+									className="flex min-w-0 flex-col justify-between gap-1 px-4 py-3.5"
 								>
-									<dt className="u-label text-text-dim">
+									<dt className="u-label text-text-dim whitespace-nowrap">
 										{t(metric.label, locale)}
 									</dt>
-									<dd className="text-h3 u-wide text-accent">
+									<dd
+										className={cn(
+											"u-wide text-accent whitespace-nowrap",
+											index > 0
+												? "text-[clamp(0.8125rem,1vw,1rem)] leading-[1.28] tracking-[-0.015em]"
+												: "text-h3",
+										)}
+									>
 										{formatMetricValue(metric.value, locale)}
 									</dd>
 								</div>
@@ -142,7 +149,7 @@ export function ProjectCard({
 						</ul>
 					) : null}
 
-					<div className="flex flex-wrap items-center gap-3 pt-7">
+					<div className="mt-auto flex flex-wrap items-center gap-3 pt-7">
 					{project.body.length > 0 ? (
 						<button
 							type="button"
