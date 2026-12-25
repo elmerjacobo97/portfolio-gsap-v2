@@ -27,12 +27,11 @@
 
 ## Open Source & Personal Products
 
-- **Gastly**: Personal finance app (Next.js 16, Supabase, TanStack Query, Zod). https://github.com/elmerjacobo97/Gastly
-- **cmac**: Rust CLI for analyzing and safely cleaning macOS disk space with Homebrew distribution and an Agent Skill. https://github.com/elmerjacobo97/cmac
-- **Forge**: Developer workspace across web, CLI, and remote MCP (Next.js 16, InsForge). https://github.com/elmerjacobo97/forge
-- **Spec Flow Skills**: Eight open-source Agent Skills for spec-driven development across Claude Code, Cursor, Codex, Antigravity, and OpenCode. https://github.com/elmerjacobo97/spec-flow-skills
+- **Gastly**: Personal finance web app and npm CLI (`@codigoconelmer/gastly-cli`) built with Next.js 16, Supabase, Server Actions, Zod, and Recharts. In daily use. https://github.com/elmerjacobo97/Gastly
+- **cmac**: Rust CLI and tabbed TUI dashboard for analyzing and safely cleaning macOS disk space with undo, Homebrew distribution, and an Agent Skill. https://github.com/elmerjacobo97/cmac
+- **Forge**: Daily developer workspace (Today, Kanban, Work Log, Docs & Specs with shareable links, Posts, Resources) across Next.js 16, CLI, and remote Cloudflare Workers MCP with 7 Agent Skills over Supabase. https://github.com/elmerjacobo97/forge
+- **Spec Flow Skills**: Thirteen open-source Agent Skills for spec-driven development (plan, design, TDD implementation, QA, UI review, audit) across Claude Code, Cursor, Codex, Antigravity, and OpenCode. https://github.com/elmerjacobo97/spec-flow-skills
 - **Architecture Skills**: Open-source architecture rules for Next.js, React, Nuxt, and Flutter. https://github.com/elmerjacobo97/tech-architecture-skills
-- **DriftWatch**: Node.js schema-drift monitor with Telegram, Slack, and Discord alerts. https://github.com/elmerjacobo97/driftwatch
 
 ## Interactive Cheatsheets & PDF Resources
 

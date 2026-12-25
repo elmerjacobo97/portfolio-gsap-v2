@@ -67,7 +67,7 @@ const en = {
   projects: {
     index: "04",
     title: "Projects",
-    lead: "Personal and open-source projects. They show how I think and work when I build software.",
+    lead: "Personal and open-source tools I built to solve real problems in my daily workflow and use in real work.",
     openProject: "Open project",
     viewDetails: "View details",
     close: "Close",

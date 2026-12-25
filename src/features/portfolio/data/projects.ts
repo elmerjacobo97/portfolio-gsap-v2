@@ -45,7 +45,7 @@ export const projects: readonly Project[] = [
     year: 2026,
     client: { es: "Open source · Individual", en: "Open source · Individual" },
     repoUrl: "https://github.com/elmerjacobo97/cmac",
-    stack: ["Rust", "CLI", "macOS", "Homebrew", "Agent Skills"],
+    stack: ["Rust", "CLI", "TUI", "macOS", "Homebrew", "Agent Skills"],
     role: { es: "Autor · Mantenedor", en: "Author · Maintainer" },
     title: { es: "cmac", en: "cmac" },
     tagline: {
@@ -53,21 +53,21 @@ export const projects: readonly Project[] = [
       en: "Find what fills your Mac and free space safely.",
     },
     summary: {
-      es: "Herramienta de terminal en desarrollo que muestra qué ocupa espacio, limpia con tu confirmación y desinstala apps junto con los archivos que dejan.",
-      en: "A terminal tool in development that shows what takes up space, cleans with your approval, and uninstalls apps along with the files they leave behind.",
+      es: "CLI y dashboard TUI en Rust que analiza qué ocupa espacio en macOS, limpia con confirmación y desinstala apps junto con los archivos que dejan. Lo uso a diario para mantener mi Mac limpia.",
+      en: "Rust CLI and TUI dashboard that analyzes macOS disk usage, cleans with confirmation, and uninstalls apps with their leftover files. I use it daily to keep my Mac clean.",
     },
     metrics: [
       { value: "Rust", label: { es: "lenguaje", en: "language" } },
-      { value: "macOS", label: { es: "plataforma", en: "platform" } },
-      { value: "MIT", label: { es: "licencia", en: "license" } },
+      { value: "CLI + TUI", label: { es: "interfaz", en: "interface" } },
+      { value: { es: "Diario", en: "Daily" }, label: { es: "uso real", en: "real use" } },
     ],
     cover: {
       src: "/images/projects/cmac.webp",
-      width: 3172,
-      height: 1984,
+      width: 1586,
+      height: 992,
       alt: {
-        es: "Repositorio de cmac en GitHub y su README, con la instalación por Homebrew",
-        en: "cmac GitHub repository and README, with the Homebrew install command",
+        es: "Repositorio de cmac en GitHub en modo oscuro junto a su terminal TUI ejecutando cmac stats y limpieza segura",
+        en: "cmac GitHub repository in dark mode alongside its TUI terminal running cmac stats and safe cleanup",
       },
     },
     gallery: [],
@@ -80,20 +80,20 @@ export const projects: readonly Project[] = [
         kind: "list",
         items: [
           {
-            es: "Analiza carpetas y agrupa el espacio recuperable por categoría y nivel de riesgo.",
-            en: "Analyzes folders and groups reclaimable space by category and risk level.",
+            es: "Analiza carpetas y agrupa el espacio recuperable por categoría y nivel de riesgo, desde la terminal o en un dashboard TUI con pestañas (cmac ui).",
+            en: "Analyzes folders and groups reclaimable space by category and risk level, from the CLI or a tabbed TUI dashboard (cmac ui).",
           },
           {
-            es: "No borra nada sin --apply y lo que quita va a la Papelera.",
-            en: "Removes nothing without --apply, and removed items go to the Trash.",
+            es: "Dry run por defecto: no borra nada sin --apply, mueve los archivos a la Papelera y permite revertir la limpieza con cmac undo.",
+            en: "Dry run by default: removes nothing without --apply, moves items to the Trash, and lets you revert cleanups with cmac undo.",
           },
           {
-            es: "Desinstala apps con sus archivos residuales y encuentra duplicados.",
-            en: "Uninstalls apps with their leftover files and finds duplicates.",
+            es: "Desinstala apps con sus residuos en ~/Library, detecta huérfanos, encuentra duplicados con BLAKE3 (y clones APFS) y revisa launch agents.",
+            en: "Uninstalls apps with their ~/Library leftovers, detects orphans, finds duplicates via BLAKE3 (and APFS clones), and audits launch agents.",
           },
           {
-            es: "Responde en JSON e incluye una skill para asistentes de IA.",
-            en: "Outputs JSON and ships a skill for AI assistants.",
+            es: "Arquitectura hexagonal en 4 crates de Rust, salida --json estable, distribución por Homebrew y skill para asistentes de IA.",
+            en: "Hexagonal architecture across 4 Rust crates, stable --json output, Homebrew distribution, and an AI agent skill.",
           },
         ],
       },
@@ -111,33 +111,33 @@ export const projects: readonly Project[] = [
       "React",
       "TypeScript",
       "Supabase",
+      "Cloudflare Workers",
+      "MCP",
       "Tailwind CSS",
-      "Node.js",
-      "Claude Code",
-      "Cursor",
+      "Node.js CLI",
     ],
     role: { es: "Autor · Mantenedor", en: "Author · Maintainer" },
     title: { es: "Forge", en: "Forge" },
     tagline: {
-      es: "Un espacio de trabajo para programadores, en web y terminal.",
-      en: "A workspace for developers, on the web and in the terminal.",
+      es: "Mi espacio de trabajo diario en web, terminal e IA.",
+      en: "My daily dev workspace on web, terminal, and AI.",
     },
     summary: {
-      es: "Tablero de tareas, reuniones, ideas y recursos en una sola cuenta, con herramientas para usarlo desde la terminal o con un asistente de IA.",
-      en: "A task board, meetings, ideas, and resources in one account, with tools to use it from the terminal or with an AI assistant.",
+      es: "Workspace en producción que uso cada día: vista Today, Kanban con timers, Work Log, Docs & Specs con enlaces compartibles, calendario de posts y recursos, conectado por Web, CLI y MCP remoto.",
+      en: "Production workspace I use every day: Today home, Kanban with timers, Work Log, Docs & Specs with shareable review links, content calendar, and resources across Web, CLI, and remote MCP.",
     },
     metrics: [
       { value: "6", label: { es: "herramientas web", en: "web tools" } },
-      { value: "3", label: { es: "interfaces", en: "interfaces" } },
-      { value: "MIT", label: { es: "licencia", en: "license" } },
+      { value: "Web · CLI · MCP", label: { es: "interfaces", en: "interfaces" } },
+      { value: { es: "Diario", en: "Daily" }, label: { es: "uso real", en: "real use" } },
     ],
     cover: {
       src: "/images/projects/forge.webp",
-      width: 3172,
-      height: 1984,
+      width: 1586,
+      height: 992,
       alt: {
-        es: "Repositorio de Forge en GitHub y su README, con las herramientas del workspace",
-        en: "Forge GitHub repository and README, with the workspace tools",
+        es: "Repositorio de Forge en GitHub en modo oscuro junto a la interfaz web Today del workspace",
+        en: "Forge GitHub repository in dark mode alongside the Today web workspace interface",
       },
     },
     gallery: [],
@@ -149,8 +149,8 @@ export const projects: readonly Project[] = [
       {
         kind: "para",
         text: {
-          es: "Un workspace personal que junta lo que rodea cada entrega: tareas, notas de reuniones, ideas, enlaces de programación, webhooks y monitoreo. Web, CLI y MCP leen y escriben los mismos datos.",
-          en: "A personal workspace that gathers everything around a delivery: tasks, meeting notes, ideas, programming links, webhooks, and monitoring. Web, CLI, and MCP read and write the same data.",
+          es: "Un workspace personal que uso todos los días para organizar mi trabajo real: tareas, tiempos, bitácora semanal, specs técnicas, enlaces de revisión para clientes, calendario de contenido y recursos. Web, CLI y MCP remoto leen y escriben sobre el mismo backend en Supabase.",
+          en: "A personal workspace I use every day to run my real work: tasks, time sessions, weekly logs, technical specs, client review links, content calendar, and developer bookmarks. Web, CLI, and remote MCP read and write the same Supabase backend.",
         },
       },
       {
@@ -161,20 +161,24 @@ export const projects: readonly Project[] = [
         kind: "list",
         items: [
           {
-            es: "Dev Board con proyectos, tickets y prioridades. Meetings e Ideas guardan notas, decisiones y pendientes.",
-            en: "Dev Board with projects, tickets, and priorities. Meetings and Ideas keep notes, decisions, and open items.",
+            es: "Today y Projects (Dev Board): vista diaria con tickets activos, Review Inbox, Kanban multi-proyecto con timers, sesiones editables de tiempo, handoffs y analítica.",
+            en: "Today and Projects (Dev Board): daily home with active tickets, Review Inbox, multi-project Kanban with timers, editable time sessions, handoffs, and analytics.",
           },
           {
-            es: "Webhook Inspector y Uptime Monitor para inspeccionar peticiones y vigilar endpoints.",
-            en: "Webhook Inspector and Uptime Monitor to inspect requests and watch endpoints.",
+            es: "Work Log y reporte semanal: registra trabajo fuera de tickets (reuniones, code reviews, soporte, hitos) y exporta el resumen de la semana en Markdown en un clic.",
+            en: "Work Log and weekly summary: tracks off-ticket work (meetings, reviews, support, milestones) and exports a one-click Markdown weekly summary.",
           },
           {
-            es: "Resources para guardar enlaces de programación, documentación y snippets.",
-            en: "Resources to save programming links, documentation, and snippets.",
+            es: "Docs & Specs: notas, specs, minutas y decisiones en Markdown con enlaces públicos de solo lectura (/s/[token]) y comentarios de clientes.",
+            en: "Docs & Specs: Markdown notes, specs, meeting notes, and decisions with read-only public review links (/s/[token]) and client comments.",
           },
           {
-            es: "forge-cli y un MCP remoto operan proyectos, tickets, ideas y recursos sobre el mismo backend. Hay skills para Claude Code, Cursor, Codex, OpenCode y Antigravity.",
-            en: "forge-cli and a remote MCP operate projects, tickets, ideas, and resources on the same backend. Skills ship for Claude Code, Cursor, Codex, OpenCode, and Antigravity.",
+            es: "Posts y Resources: calendario de contenido para TikTok (título, descripción y comentario fijado listos para copiar) y gestor de recursos técnicos categorizados.",
+            en: "Posts and Resources: TikTok content calendar (copy-ready title, caption, and pinned comment) plus categorized developer bookmarks.",
+          },
+          {
+            es: "CLI, MCP remoto y 7 skills: @codigoconelmer/forge-cli, servidor MCP en Cloudflare Workers con GitHub OAuth 2.1 y 7 agent skills para Claude Code, Cursor, Codex, OpenCode y Antigravity.",
+            en: "CLI, remote MCP, and 7 skills: @codigoconelmer/forge-cli, Cloudflare Workers MCP server with GitHub OAuth 2.1, and 7 agent skills for Claude Code, Cursor, Codex, OpenCode, and Antigravity.",
           },
         ],
       },
@@ -186,12 +190,12 @@ export const projects: readonly Project[] = [
         kind: "list",
         items: [
           {
-            es: "Monorepo con Next.js, React, TypeScript estricto, Tailwind CSS, shadcn/ui y Supabase (Postgres con RLS, auth y realtime).",
-            en: "Monorepo with Next.js, React, strict TypeScript, Tailwind CSS, shadcn/ui, and Supabase (Postgres with RLS, auth, and realtime).",
+            es: "Monorepo con Next.js 16 (App Router, Server Components y Server Actions), React 19, TypeScript estricto, Tailwind CSS 4, shadcn/ui, Supabase (Postgres con RLS, auth y RPCs transaccionales) y Cloudflare Workers.",
+            en: "Monorepo with Next.js 16 (App Router, Server Components, and Server Actions), React 19, strict TypeScript, Tailwind CSS 4, shadcn/ui, Supabase (Postgres with RLS, auth, and transactional RPCs), and Cloudflare Workers.",
           },
           {
-            es: "Cada feature nace de una spec versionada y se cubre con tests de Vitest. Construido con Claude Code y Cursor.",
-            en: "Every feature starts from a versioned spec and is covered by Vitest tests. Built with Claude Code and Cursor.",
+            es: "Cada feature nace de una spec versionada y cuenta con tests de Vitest en core, web, CLI y MCP.",
+            en: "Every feature starts from a versioned spec and is covered by Vitest tests across core, web, CLI, and MCP.",
           },
         ],
       },
@@ -212,21 +216,21 @@ export const projects: readonly Project[] = [
       en: "A method for AI assistants to plan before they code.",
     },
     summary: {
-      es: "Ocho instrucciones open source que separan planificar, aprobar y programar, para que el asistente no improvise decisiones de producto.",
-      en: "Eight open-source instructions that separate planning, approval, and coding, so the assistant does not improvise product decisions.",
+      es: "Trece skills open source que uso a diario para que la IA planifique, diseñe, implemente con TDD por grupos, pruebe y audite sin improvisar decisiones de producto.",
+      en: "Thirteen open-source skills I use daily so AI plans, designs, implements group by group with TDD, tests, and audits without improvising product decisions.",
     },
     metrics: [
-      { value: "8", label: { es: "skills", en: "skills" } },
+      { value: "13", label: { es: "skills", en: "skills" } },
       { value: "5+", label: { es: "agentes", en: "agents" } },
-      { value: "MIT", label: { es: "licencia", en: "license" } },
+      { value: { es: "Diario", en: "Daily" }, label: { es: "uso real", en: "real use" } },
     ],
     cover: {
       src: "/images/projects/spec-flow-skills.webp",
-      width: 3172,
-      height: 1984,
+      width: 1586,
+      height: 992,
       alt: {
-        es: "Repositorio de Spec Flow Skills en GitHub y su README, con el flujo de specs",
-        en: "Spec Flow Skills GitHub repository and README, with the spec workflow",
+        es: "Repositorio de Spec Flow Skills en GitHub y su README en modo oscuro con las 13 skills del flujo de specs",
+        en: "Spec Flow Skills GitHub repository and dark-mode README with the 13 spec-driven skills",
       },
     },
     gallery: [],
@@ -250,20 +254,24 @@ export const projects: readonly Project[] = [
         kind: "list",
         items: [
           {
-            es: "/spec hace preguntas, documenta decisiones y guarda un Draft versionado en git. /product-spec y /spec-explore aclaran el caso de negocio y las opciones antes.",
-            en: "/spec asks questions, documents decisions, and saves a Draft versioned in git. /product-spec and /spec-explore clarify the business case and options first.",
+            es: "/spec-init, /spec-explore y /product-spec fijan la base del proyecto, exploran opciones contra el código real y definen el caso de negocio antes de diseñar.",
+            en: "/spec-init, /spec-explore, and /product-spec set the project foundation, explore tradeoffs against real code, and define the business case first.",
+          },
+          {
+            es: "/spec y /spec-design documentan decisiones, testing seams, diseño de pantallas (DESIGN.md y prototipo HTML) y guardan un Draft versionado en git.",
+            en: "/spec and /spec-design document decisions, testing seams, screen specs (DESIGN.md and HTML prototype), and save a git-versioned Draft.",
           },
           {
             es: "La aprobación ocurre fuera del chat y requiere que una persona cambie el estado a Approved.",
             en: "Approval happens outside chat and requires a person to change the status to Approved.",
           },
           {
-            es: "/spec-impl valida ese estado e implementa grupo por grupo, con pausa para revisar y commitear cada uno.",
-            en: "/spec-impl validates that state and implements group by group, pausing to review and commit each one.",
+            es: "/spec-impl valida ese estado e implementa grupo por grupo con TDD vertical, con pausa para revisar y commitear cada entrega.",
+            en: "/spec-impl validates that state and implements group by group with vertical-slice TDD, pausing to review and commit each delivery.",
           },
           {
-            es: "/spec-edit, /spec-verify, /spec-status y /spec-close mantienen la spec viva: editar, auditar contra el código, ver el tablero y cerrar.",
-            en: "/spec-edit, /spec-verify, /spec-status, and /spec-close keep the spec alive: edit, audit against code, view the board, and close.",
+            es: "/spec-qa, /spec-ui-review, /spec-verify, /spec-edit, /spec-status, /spec-close y /spec-retro cubren QA de aceptación, revisión visual en navegador real, auditoría contra código/estándares y cierre.",
+            en: "/spec-qa, /spec-ui-review, /spec-verify, /spec-edit, /spec-status, /spec-close, and /spec-retro cover black-box QA, real-browser UI review, code/standards audits, and closing.",
           },
           {
             es: "Se instala con un comando en Claude Code, Cursor, Codex, Antigravity y OpenCode.",
@@ -296,13 +304,13 @@ export const projects: readonly Project[] = [
       en: "Rules for organizing code, set once per technology.",
     },
     summary: {
-      es: "Instrucciones open source que fijan cómo organizar código, estado, rutas y pruebas en Next.js, React, Nuxt y Flutter, sin que la IA improvise.",
-      en: "Open-source instructions that set how to organize code, state, routes, and tests in Next.js, React, Nuxt, and Flutter, so AI does not improvise.",
+      es: "Instrucciones open source que uso en proyectos reales para fijar cómo organizar código, estado, rutas y pruebas en Next.js, React, Nuxt y Flutter, sin que la IA improvise.",
+      en: "Open-source instructions I use on real projects to lock how code, state, routes, and tests are organized in Next.js, React, Nuxt, and Flutter, without AI improvising.",
     },
     metrics: [
       { value: "4", label: { es: "stacks", en: "stacks" } },
-      { value: "5", label: { es: "agentes", en: "agents" } },
-      { value: "MIT", label: { es: "licencia", en: "license" } },
+      { value: "5+", label: { es: "agentes", en: "agents" } },
+      { value: { es: "Activo", en: "Active" }, label: { es: "en proyectos reales", en: "on real projects" } },
     ],
     cover: {
       src: "/images/projects/tech-architecture-skills.webp",
@@ -348,86 +356,6 @@ export const projects: readonly Project[] = [
           {
             es: "Carga bajo demanda o como slash command (/next-architecture, /flutter-architecture) y se combina directo con Spec Flow Skills.",
             en: "Loads on demand or as a slash command (/next-architecture, /flutter-architecture) and pairs directly with Spec Flow Skills.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "driftwatch",
-    category: "project",
-    order: 6,
-    year: 2026,
-    client: { es: "Open source · Individual", en: "Open source · Individual" },
-    liveUrl: "https://www.npmjs.com/package/@codigoconelmer/driftwatch",
-    repoUrl: "https://github.com/elmerjacobo97/driftwatch",
-    stack: [
-      "TypeScript",
-      "Node.js",
-      "Telegram API",
-      "Slack API",
-      "Discord API",
-      "Docker",
-    ],
-    role: { es: "Autor · Mantenedor", en: "Author · Maintainer" },
-    title: { es: "DriftWatch", en: "DriftWatch" },
-    tagline: {
-      es: "Detecta a tiempo cambios que rompen tu aplicación.",
-      en: "Detect schema changes before they break your app.",
-    },
-    summary: {
-      es: "Programa que vigila servicios externos y avisa por Telegram, Slack o Discord cuando cambia la forma de sus respuestas.",
-      en: "A program that watches external services and alerts you on Telegram, Slack, or Discord when the shape of their responses changes.",
-    },
-    metrics: [
-      { value: "Node.js", label: { es: "runtime", en: "runtime" } },
-      { value: "3", label: { es: "canales de alerta", en: "alert channels" } },
-      { value: "MIT", label: { es: "licencia", en: "license" } },
-    ],
-    cover: {
-      src: "/images/projects/driftwatch-showcase.webp",
-      width: 3172,
-      height: 1984,
-      alt: {
-        es: "Repositorio de GitHub y paquete npm de DriftWatch con una alerta de cambios de schema",
-        en: "DriftWatch GitHub repository and npm package with a schema-change alert",
-      },
-    },
-    gallery: [],
-    body: [
-      {
-        kind: "heading",
-        text: { es: "El problema", en: "The problem" },
-      },
-      {
-        kind: "para",
-        text: {
-          es: "Una API externa puede renombrar una key o cambiar un tipo sin aviso. La aplicación falla en producción antes de que el equipo se entere.",
-          en: "An external API can rename a key or change a type without notice. The application fails in production before the team finds out.",
-        },
-      },
-      {
-        kind: "heading",
-        text: { es: "Cómo funciona", en: "How it works" },
-      },
-      {
-        kind: "list",
-        items: [
-          {
-            es: "Extrae keys y tipos de cada respuesta, nunca sus valores.",
-            en: "It extracts keys and types from each response, never their values.",
-          },
-          {
-            es: "Compara snapshots y muestra exactamente qué se añadió, eliminó o cambió.",
-            en: "It compares snapshots and shows exactly what was added, removed, or changed.",
-          },
-          {
-            es: "Corre como daemon, proceso en background o contenedor Docker sin SDK en la app.",
-            en: "It runs as a daemon, background process, or Docker container without an SDK in the app.",
-          },
-          {
-            es: "Envía el diff por Telegram, Slack o Discord.",
-            en: "It sends the diff through Telegram, Slack, or Discord.",
           },
         ],
       },
@@ -602,10 +530,10 @@ export const projects: readonly Project[] = [
       "React",
       "TypeScript",
       "Supabase",
-      "TanStack Query",
       "Tailwind CSS",
       "Recharts",
       "Zod",
+      "Node.js CLI",
     ],
     role: { es: "Fundador y desarrollador", en: "Solo founder · Full Stack" },
     title: { es: "Gastly", en: "Gastly" },
@@ -614,27 +542,27 @@ export const projects: readonly Project[] = [
       en: "Personal finance designed around real daily use.",
     },
     summary: {
-      es: "Aplicación para controlar transacciones, presupuestos, préstamos, cuotas, ahorro y pagos recurrentes en un solo sistema.",
-      en: "An application for managing transactions, budgets, loans, installments, savings, and recurring payments in one system.",
+      es: "Aplicación web y CLI para controlar transacciones, presupuestos, préstamos, cuotas, ahorro, pagos recurrentes y reportes en un solo sistema. En uso diario.",
+      en: "Web app and CLI to manage transactions, budgets, loans, installments, savings, recurring payments, and reports in one system. In daily use.",
     },
     metrics: [
       {
         value: "11",
         label: { es: "módulos financieros", en: "finance modules" },
       },
-      { value: "Vercel", label: { es: "deploy", en: "deployment" } },
+      { value: "Web + CLI", label: { es: "interfaces", en: "interfaces" } },
       {
         value: { es: "Diario", en: "Daily" },
-        label: { es: "frecuencia de uso", en: "usage frequency" },
+        label: { es: "uso real", en: "real use" },
       },
     ],
     cover: {
       src: "/images/projects/gastly.webp",
-      width: 3172,
-      height: 1984,
+      width: 1586,
+      height: 992,
       alt: {
-        es: "Repositorio de Gastly en GitHub y su README, con la instalación del CLI",
-        en: "Gastly GitHub repository and README, with the CLI install command",
+        es: "Repositorio de Gastly en GitHub en modo oscuro junto al panel web de finanzas personales y su CLI",
+        en: "Gastly GitHub repository in dark mode alongside the personal finance web dashboard and CLI",
       },
     },
     gallery: [],
@@ -646,8 +574,8 @@ export const projects: readonly Project[] = [
       {
         kind: "para",
         text: {
-          es: "Las apps existentes requerían demasiada configuración o no representaban cómo organizo cuotas, préstamos, gastos fijos y presupuestos por categoría. Construí la herramienta que necesitaba usar.",
-          en: "Existing apps required too much setup or did not match how I manage installments, loans, fixed expenses, and category budgets. I built the tool I needed to use.",
+          es: "Las apps existentes requerían demasiada configuración o no representaban cómo organizo cuotas, préstamos, gastos fijos y presupuestos por categoría. Construí la herramienta que uso cada día.",
+          en: "Existing apps required too much setup or did not match how I manage installments, loans, fixed expenses, and category budgets. I built the tool I use every day.",
         },
       },
       {
@@ -658,16 +586,16 @@ export const projects: readonly Project[] = [
         kind: "list",
         items: [
           {
-            es: "Next.js con App Router y estructura feature-based por dominio.",
-            en: "Next.js with App Router and a domain-based feature structure.",
+            es: "Monorepo con pnpm y Turborepo: app web en Next.js 16 (App Router, Server Components y Server Actions) y CLI publicado en npm (@codigoconelmer/gastly-cli) con skill para agentes de IA.",
+            en: "pnpm + Turborepo monorepo: Next.js 16 web app (App Router, Server Components, and Server Actions) and an npm-published CLI (@codigoconelmer/gastly-cli) with an AI agent skill.",
           },
           {
             es: "Supabase para base de datos y autenticación, separado entre browser, server y proxy.",
             en: "Supabase for database and authentication, split across browser, server, and proxy clients.",
           },
           {
-            es: "TanStack Query para estado del servidor y Zod en formularios y acceso a datos.",
-            en: "TanStack Query for server state and Zod in forms and the data-access layer.",
+            es: "Validación con Zod y React Hook Form, reportes con Recharts, exportación a PDF y soporte multimoneda (PEN, USD y MXN).",
+            en: "Validation with Zod and React Hook Form, Recharts reporting, PDF export, and multi-currency support (PEN, USD, and MXN).",
           },
           {
             es: "Sistema de diseño propio con tokens documentados para color, tipografía y espaciado.",

@@ -65,7 +65,7 @@ const es = {
   projects: {
     index: "04",
     title: "Proyectos",
-    lead: "Proyectos personales y open source. Aquí puedes ver cómo pienso y cómo trabajo al construir software.",
+    lead: "Herramientas propias y open source que construí para problemas reales de mi día a día y que uso en trabajo real.",
     openProject: "Abrir proyecto",
     viewDetails: "Ver detalles",
     close: "Cerrar",
