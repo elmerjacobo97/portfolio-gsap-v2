@@ -107,7 +107,6 @@ const es = {
       label: "Actividad en GitHub",
       summary: "contribuciones en el último año",
       cta: "Ver perfil en GitHub",
-      updatedHint: "Datos públicos · actualización diaria",
       tabs: {
         trend: "Tendencia",
         calendar: "Calendario",

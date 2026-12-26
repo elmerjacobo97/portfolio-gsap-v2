@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { locales, type Locale } from "@/shared/i18n/config";
@@ -23,13 +24,9 @@ export function LocaleSwitcher({
 	const href = segments.join("/") || `/${other}`;
 
 	return (
-		/*
-		 * Full document navigation on locale swap: `[locale]/layout.tsx` is the
-		 * root layout (`<html>`), so a client-side transition remounts `ThemeProvider`
-		 * and triggers React 19's warning on `next-themes`'s inline `<script>`.
-		 */
-		<a
+		<Link
 			href={href}
+			scroll={false}
 			className="u-meta text-text-dim hover:text-accent hover:bg-surface-inset inline-flex items-center rounded-lg px-2.5 py-2 transition-colors duration-200"
 		>
 			{/*
@@ -60,6 +57,6 @@ export function LocaleSwitcher({
 				EN
 			</span>
 			<span className="sr-only"> — {label}</span>
-		</a>
+		</Link>
 	);
 }

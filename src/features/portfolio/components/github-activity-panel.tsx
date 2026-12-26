@@ -151,16 +151,13 @@ export function GithubActivityPanel({
 				/>
 			)}
 
-			<div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-				{profileUrl ? (
+			{profileUrl && (
+				<div className="mt-6 flex flex-wrap items-center gap-4">
 					<ArrowLink href={profileUrl} external tone="outline" className="u-meta">
 						{dict.cta}
 					</ArrowLink>
-				) : (
-					<span />
-				)}
-				<p className="u-label text-text-dim">{dict.updatedHint}</p>
-			</div>
+				</div>
+			)}
 		</div>
 	);
 }

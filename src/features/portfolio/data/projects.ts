@@ -92,8 +92,8 @@ export const projects: readonly Project[] = [
             en: "Uninstalls apps with their ~/Library leftovers, detects orphans, finds duplicates via BLAKE3 (and APFS clones), and audits launch agents.",
           },
           {
-            es: "Arquitectura hexagonal en 4 crates de Rust, salida --json estable, distribución por Homebrew y skill para asistentes de IA.",
-            en: "Hexagonal architecture across 4 Rust crates, stable --json output, Homebrew distribution, and an AI agent skill.",
+            es: "Arquitectura hexagonal modular en Rust, salida --json estable, distribución por Homebrew y skill para asistentes de IA.",
+            en: "Modular hexagonal architecture in Rust, stable --json output, Homebrew distribution, and an AI agent skill.",
           },
         ],
       },
@@ -127,7 +127,7 @@ export const projects: readonly Project[] = [
       en: "Production workspace I use every day: Today home, Kanban with timers, Work Log, Docs & Specs with shareable review links, content calendar, and resources across Web, CLI, and remote MCP.",
     },
     metrics: [
-      { value: "6", label: { es: "herramientas web", en: "web tools" } },
+      { value: "Next.js + Supabase", label: { es: "stack", en: "stack" } },
       { value: "Web · CLI · MCP", label: { es: "interfaces", en: "interfaces" } },
       { value: { es: "Diario", en: "Daily" }, label: { es: "uso real", en: "real use" } },
     ],
@@ -177,8 +177,8 @@ export const projects: readonly Project[] = [
             en: "Posts and Resources: TikTok content calendar (copy-ready title, caption, and pinned comment) plus categorized developer bookmarks.",
           },
           {
-            es: "CLI, MCP remoto y 7 skills: @codigoconelmer/forge-cli, servidor MCP en Cloudflare Workers con GitHub OAuth 2.1 y 7 agent skills para Claude Code, Cursor, Codex, OpenCode y Antigravity.",
-            en: "CLI, remote MCP, and 7 skills: @codigoconelmer/forge-cli, Cloudflare Workers MCP server with GitHub OAuth 2.1, and 7 agent skills for Claude Code, Cursor, Codex, OpenCode, and Antigravity.",
+            es: "CLI, MCP remoto y agent skills: @codigoconelmer/forge-cli, servidor MCP en Cloudflare Workers con GitHub OAuth 2.1 y agent skills para Claude Code, Cursor, Codex, OpenCode y Antigravity.",
+            en: "CLI, remote MCP, and agent skills: @codigoconelmer/forge-cli, Cloudflare Workers MCP server with GitHub OAuth 2.1, and agent skills for Claude Code, Cursor, Codex, OpenCode, and Antigravity.",
           },
         ],
       },
@@ -202,9 +202,85 @@ export const projects: readonly Project[] = [
     ],
   },
   {
-    slug: "spec-flow-skills",
+    slug: "code-base",
     category: "project",
     order: 4,
+    year: 2026,
+    client: { es: "Producto personal", en: "Personal product" },
+    liveUrl: "https://codebase.elmerjacobo.dev/",
+    stack: [
+      "Astro",
+      "TypeScript",
+      "Tailwind CSS",
+      "Pagefind",
+      "Shiki",
+      "Mermaid",
+      "Agent Skills",
+    ],
+    role: { es: "Autor · Mantenedor", en: "Author · Maintainer" },
+    title: { es: "Code Base", en: "Code Base" },
+    tagline: {
+      es: "La IA escribe código. Tú debes entenderlo.",
+      en: "AI writes code. You need to understand it.",
+    },
+    summary: {
+      es: "Manual técnico personal en Astro con notas sobre mecanismos internos, errores comunes y checklists de revisión, además de agent skills y reglas destiladas para IA.",
+      en: "Personal technical handbook in Astro with notes on internals, common pitfalls, and review checklists, plus agent skills and distilled rules for AI.",
+    },
+    metrics: [
+      { value: "Astro", label: { es: "sitio estático", en: "static site" } },
+      { value: "Web + Skills", label: { es: "formato", en: "format" } },
+      { value: { es: "Diario", en: "Daily" }, label: { es: "uso real", en: "real use" } },
+    ],
+    cover: {
+      src: "/images/projects/code-base.webp",
+      width: 1586,
+      height: 992,
+      alt: {
+        es: "Portada de Code Base en modo oscuro junto a una nota de TypeScript con navegación lateral y tabla de contenidos",
+        en: "Code Base dark-mode home page alongside a TypeScript note with sidebar navigation and table of contents",
+      },
+    },
+    gallery: [],
+    body: [
+      {
+        kind: "heading",
+        text: { es: "Por qué existe", en: "Why it exists" },
+      },
+      {
+        kind: "para",
+        text: {
+          es: "Usar IA para programar no reemplaza entender cómo funcionan los lenguajes y herramientas. Construí un manual propio para estudiar fundamentos, revisar código con criterio y compartir esas mismas reglas con mis agentes.",
+          en: "Using AI to code does not replace understanding how languages and tools work. I built my own handbook to study fundamentals, review code with judgment, and share those same rules with my agents.",
+        },
+      },
+      {
+        kind: "heading",
+        text: { es: "Qué incluye", en: "What is included" },
+      },
+      {
+        kind: "list",
+        items: [
+          {
+            es: "Notas técnicas organizadas por tema (JavaScript, TypeScript, CSS, Tailwind CSS, React, Next.js, Accesibilidad, Laravel, PostgreSQL, Git y conceptos de ingeniería) con búsqueda instantánea vía Pagefind.",
+            en: "Technical notes organized by topic (JavaScript, TypeScript, CSS, Tailwind CSS, React, Next.js, Accessibility, Laravel, PostgreSQL, Git, and engineering concepts) with instant Pagefind search.",
+          },
+          {
+            es: "Agent skills generadas automáticamente desde las notas y endpoints /rules/<sección>.md, llms.txt y llms-full.txt para que Claude Code, Codex, Cursor u OpenCode apliquen el mismo estándar.",
+            en: "Agent skills automatically distilled from the notes plus /rules/<section>.md, llms.txt, and llms-full.txt endpoints so Claude Code, Codex, Cursor, or OpenCode apply the same standard.",
+          },
+          {
+            es: "Sitio 100% estático en Astro sin frameworks de UI: resaltado Shiki con marcadores Good/Bad, diagramas Mermaid, imágenes OG generadas con Satori y validación de esquemas con Zod.",
+            en: "100% static Astro site with zero UI frameworks: Shiki highlighting with Good/Bad markers, Mermaid diagrams, Satori-generated OG images, and Zod schema validation.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "spec-flow-skills",
+    category: "project",
+    order: 5,
     year: 2026,
     client: { es: "Open source · Individual", en: "Open source · Individual" },
     repoUrl: "https://github.com/elmerjacobo97/spec-flow-skills",
@@ -216,11 +292,11 @@ export const projects: readonly Project[] = [
       en: "A method for AI assistants to plan before they code.",
     },
     summary: {
-      es: "Trece skills open source que uso a diario para que la IA planifique, diseñe, implemente con TDD por grupos, pruebe y audite sin improvisar decisiones de producto.",
-      en: "Thirteen open-source skills I use daily so AI plans, designs, implements group by group with TDD, tests, and audits without improvising product decisions.",
+      es: "Skills open source que uso a diario para que la IA planifique, diseñe, implemente con TDD por grupos, pruebe y audite sin improvisar decisiones de producto.",
+      en: "Open-source skills I use daily so AI plans, designs, implements group by group with TDD, tests, and audits without improvising product decisions.",
     },
     metrics: [
-      { value: "13", label: { es: "skills", en: "skills" } },
+      { value: "Spec-driven", label: { es: "flujo", en: "workflow" } },
       { value: "5+", label: { es: "agentes", en: "agents" } },
       { value: { es: "Diario", en: "Daily" }, label: { es: "uso real", en: "real use" } },
     ],
@@ -229,8 +305,8 @@ export const projects: readonly Project[] = [
       width: 1586,
       height: 992,
       alt: {
-        es: "Repositorio de Spec Flow Skills en GitHub y su README en modo oscuro con las 13 skills del flujo de specs",
-        en: "Spec Flow Skills GitHub repository and dark-mode README with the 13 spec-driven skills",
+        es: "Repositorio de Spec Flow Skills en GitHub y su README en modo oscuro con las skills del flujo de specs",
+        en: "Spec Flow Skills GitHub repository and dark-mode README with the spec-driven skills",
       },
     },
     gallery: [],
@@ -284,7 +360,7 @@ export const projects: readonly Project[] = [
   {
     slug: "tech-architecture-skills",
     category: "project",
-    order: 5,
+    order: 6,
     year: 2026,
     client: { es: "Open source · Individual", en: "Open source · Individual" },
     repoUrl: "https://github.com/elmerjacobo97/tech-architecture-skills",
@@ -308,7 +384,7 @@ export const projects: readonly Project[] = [
       en: "Open-source instructions I use on real projects to lock how code, state, routes, and tests are organized in Next.js, React, Nuxt, and Flutter, without AI improvising.",
     },
     metrics: [
-      { value: "4", label: { es: "stacks", en: "stacks" } },
+      { value: "Web + Mobile", label: { es: "cobertura", en: "coverage" } },
       { value: "5+", label: { es: "agentes", en: "agents" } },
       { value: { es: "Activo", en: "Active" }, label: { es: "en proyectos reales", en: "on real projects" } },
     ],
@@ -387,7 +463,7 @@ export const projects: readonly Project[] = [
       en: "A platform in development to manage suppliers, payment requests, approvals, treasury, income, and the profit and loss statement of each event.",
     },
     metrics: [
-      { value: "12", label: { es: "módulos planificados", en: "planned modules" } },
+      { value: "Laravel + React", label: { es: "arquitectura", en: "architecture" } },
       {
         value: "2026",
         label: { es: "en desarrollo desde", en: "in development since" },
@@ -436,7 +512,7 @@ export const projects: readonly Project[] = [
     year: 2025,
     client: { es: "Tarjetly · plataforma B2B con suscripción", en: "Tarjetly · B2B SaaS" },
     liveUrl: "https://tarjetly.com",
-    stack: ["React", "TypeScript", "Laravel", "PostgreSQL", "Groq", "Stripe", "GCP"],
+    stack: ["React", "TypeScript", "Laravel", "PostgreSQL", "AI", "Stripe", "GCP"],
     role: { es: "Desarrollador full stack", en: "Full Stack Developer" },
     title: { es: "Tarjetly", en: "Tarjetly" },
     tagline: {
@@ -454,7 +530,7 @@ export const projects: readonly Project[] = [
         label: { es: "en producción desde", en: "in production since" },
       },
       {
-        value: "2",
+        value: { es: "Stripe + IA", en: "Stripe + AI" },
         label: { es: "integraciones clave", en: "core integrations" },
       },
     ],
@@ -496,8 +572,8 @@ export const projects: readonly Project[] = [
             en: "Laravel API with Sanctum, team roles, and idempotent Stripe webhooks.",
           },
           {
-            es: "Groq usa datos estructurados del perfil para generar bios y sugerencias predecibles.",
-            en: "Groq uses structured profile data to generate predictable bios and suggestions.",
+            es: "IA integrada que usa datos estructurados del perfil para generar bios y sugerencias predecibles.",
+            en: "Integrated AI that uses structured profile data to generate predictable bios and suggestions.",
           },
           {
             es: "Playwright cubre los caminos críticos de registro y pago.",
@@ -547,8 +623,8 @@ export const projects: readonly Project[] = [
     },
     metrics: [
       {
-        value: "11",
-        label: { es: "módulos financieros", en: "finance modules" },
+        value: "Next.js",
+        label: { es: "plataforma", en: "platform" },
       },
       { value: "Web + CLI", label: { es: "interfaces", en: "interfaces" } },
       {
@@ -629,8 +705,8 @@ export const projects: readonly Project[] = [
         label: { es: "tipo de producto", en: "product type" },
       },
       {
-        value: "4",
-        label: { es: "tecnologías núcleo", en: "core technologies" },
+        value: "Laravel + React",
+        label: { es: "stack", en: "stack" },
       },
       {
         value: { es: "Producción", en: "Production" },
