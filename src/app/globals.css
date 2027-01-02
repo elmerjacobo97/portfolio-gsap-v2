@@ -116,6 +116,10 @@
   --spacing-section: clamp(5rem, 10vw, 10rem);
   --spacing-hair: 1px;
 
+  /* The page grid: one square dot per cell, behind everything. */
+  --spacing-grid-cell: 24px;
+  --spacing-grid-dot: 2px;
+
   /* ── MOTION ─────────────────────────────────────────────────────────── */
   --ease-motion: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-brutal: cubic-bezier(0.22, 1, 0.36, 1);
@@ -406,7 +410,14 @@ html.light .shiki-code pre.shiki span {
 @layer base {
   html {
     font-synthesis: none;
-    background: var(--color-canvas);
+    background-color: var(--color-canvas);
+    /* Only the top-left quadrant of the conic is painted, which makes the dot square. */
+    background-image: conic-gradient(
+      at var(--spacing-grid-dot) var(--spacing-grid-dot),
+      transparent 75%,
+      color-mix(in srgb, var(--color-text) 7%, transparent) 0
+    );
+    background-size: var(--spacing-grid-cell) var(--spacing-grid-cell);
     color-scheme: dark;
     scroll-behavior: auto;
     -webkit-font-smoothing: antialiased;
@@ -884,22 +895,31 @@ dialog::backdrop {
   margin-block: 0.75rem;
 }
 
-/* Injected with the guide HTML: the CSS twin of an outline `sm` button. */
+/* Injected with the guide HTML: the CSS twin of a `soft` `icon` button. */
 .cheatsheet-body .cs-pre-copy {
   position: absolute;
   top: 0.625rem;
   right: 0.625rem;
   z-index: 1;
-  font-size: var(--text-micro);
-  letter-spacing: var(--text-micro--letter-spacing);
-  font-weight: 500;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
   color: var(--color-text);
   background: var(--color-control);
   border-radius: 0.5rem;
-  min-height: 2.25rem;
-  padding: 0.375rem 0.75rem;
   cursor: pointer;
   transition: color 150ms, background-color 150ms;
+}
+
+/* The second icon is the check, shown only right after copying. */
+.cheatsheet-body .cs-pre-copy svg:last-child,
+.cheatsheet-body .cs-pre-copy[data-copied="true"] svg:first-child {
+  display: none;
+}
+
+.cheatsheet-body .cs-pre-copy[data-copied="true"] svg:last-child {
+  display: block;
 }
 
 .cheatsheet-body .cs-pre-copy:hover {
@@ -916,7 +936,8 @@ dialog::backdrop {
   background: var(--color-surface-inset);
   border: 1px solid var(--color-rule);
   border-radius: 0.75rem;
-  padding: 2.5rem 1.25rem 1rem;
+  /* The right padding lets a long line scroll clear of the copy button. */
+  padding: 1rem 3.5rem 1rem 1.25rem;
   font-size: 0.8125rem;
   line-height: 1.65;
   color: var(--color-text);

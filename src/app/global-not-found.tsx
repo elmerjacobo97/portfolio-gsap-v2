@@ -34,7 +34,7 @@ export default async function GlobalNotFound() {
 			className={fontVariables}
 			suppressHydrationWarning
 		>
-			<body className="bg-canvas text-text">
+			<body className="text-text">
 				<ThemeProvider>
 					<NotFoundContent copy={dict.notFound} href={`/${defaultLocale}`} />
 					<ThemedToaster />

@@ -15,6 +15,14 @@ function decodeHtmlEntities(input: string): string {
 		.replace(/&amp;/g, "&");
 }
 
+/** Lucide `copy` and `check`, inlined because the guide body is an HTML string. */
+const COPY_ICONS = ['<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>', '<path d="M20 6 9 17l-5-5"/>']
+	.map(
+		(paths) =>
+			`<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`,
+	)
+	.join("");
+
 function escapeAttr(input: string): string {
 	return input
 		.replace(/&/g, "&amp;")
@@ -70,7 +78,7 @@ export async function getCheatsheetHtml(
 		(_match, inner: string) => {
 			const plain = stripTags(inner);
 			if (!plain) return `<pre>${inner}</pre>`;
-			return `<div class="cs-pre-wrap"><button type="button" class="cs-pre-copy" data-copy="${escapeAttr(plain)}">${escapeAttr(copyLabel)}</button><pre>${inner}</pre></div>`;
+			return `<div class="cs-pre-wrap"><button type="button" class="cs-pre-copy" data-copy="${escapeAttr(plain)}" aria-label="${escapeAttr(copyLabel)}" title="${escapeAttr(copyLabel)}">${COPY_ICONS}</button><pre>${inner}</pre></div>`;
 		},
 	);
 

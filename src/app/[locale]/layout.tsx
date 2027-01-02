@@ -91,7 +91,7 @@ export default async function RootLayout({
 			// React hydrates. Suppressing here covers only this element.
 			suppressHydrationWarning
 		>
-			<body className="bg-canvas text-text">
+			<body className="text-text">
 				<ThemeProvider>
 					<MotionProvider>
 						{/* Guarantees visible content for no-JS visitors and crawlers. */}

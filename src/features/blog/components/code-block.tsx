@@ -65,19 +65,21 @@ export function CodeBlock({
 			<Button
 				onClick={handleCopy}
 				tone={copied ? "action" : "soft"}
-				size="sm"
-				className="absolute top-2 right-2 z-10"
+				size="icon"
+				aria-label={copied ? copiedLabel : copyLabel}
+				title={copied ? copiedLabel : copyLabel}
+				className="absolute top-3 right-3 z-10"
 			>
-				<span>{copied ? copiedLabel : copyLabel}</span>
 				{copied ? (
 					<Check aria-hidden size={14} strokeWidth={1.75} />
 				) : (
 					<Copy aria-hidden size={14} strokeWidth={1.75} />
 				)}
 			</Button>
+			{/* The end of the first line scrolls clear of the button. */}
 			<pre
 				ref={preRef}
-				className={`!pt-12 ${className ?? ""}`.trim()}
+				className={`[&_.line:first-child]:pr-12 ${className ?? ""}`.trim()}
 				{...props}
 			>
 				{children}

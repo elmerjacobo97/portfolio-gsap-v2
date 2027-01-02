@@ -81,6 +81,7 @@ The Elmer Jacobo portfolio is the personal home of the **Eskala** brand and uses
 - **Charts:** data is drawn in countable pixels, never in smooth bars. A month is a pile where each square is a fixed number of contributions, and languages are a strip where each square is 1%; the legend always says what a square is worth. The series is neutral (`outline`, `text-dim`) and only the active month or leading item takes the accent. Piles and strips use `accent-fill` in both themes, because `accent` turns brown in large areas on light and every value is also written next to its drawing. The contribution calendar is the exception: its scale is one hue, in `accent`. Labels are `u-label` HTML text, not SVG text, so they stay readable on phones.
 - **Errors:** `alert-500` is for form errors only.
 - **No glows:** no gradients, ambient washes, or colored shadows behind content. The only gradient left is the neutral media scrim.
+- **Page grid:** the canvas carries one square `--spacing-grid-dot` dot every `--spacing-grid-cell`, in the text color at 7%. It is a flat texture on `html` only: cards and other surfaces stay solid, and it never gets stronger than that.
 
 ## The Climb
 
